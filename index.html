@@ -757,4 +757,188 @@ function calcHASBLED(){logAudit('HAS-BLED');var ids=['hbH','hbR','hbL','hbS','hb
 function calcCrCl(){var age=+document.getElementById('crA').value;var wt=+document.getElementById('crW').value;var s=+document.getElementById('crS').value;var x=document.getElementById('crX').value;if(!age||!wt||!s)return;var c=((140-age)*wt)/(72*s);if(x==='female')c*=0.85;var n=c>=90?'Normal':c>=60?'Mild':c>=30?'Moderate':c>=15?'Severe':'Failure';document.getElementById('crR').innerHTML='<div class="res"><div>CrCl: <strong>'+c.toFixed(1)+' mL/min</strong></div><div>'+n+'</div></div>'}
 function calcChildPugh(){logAudit('Child-Pugh');var ids=['cpBili','cpAlb','cpInr','cpAsc','cpEnc'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var cls,c;if(t<=6){cls='Class A';c='b-ok'}else if(t<=9){cls='Class B';c='b-wn'}else{cls='Class C';c='b-dg'}document.getElementById('cpR').innerHTML='<strong>Child-Pugh: '+t+'/15</strong> <span class="badge '+c+'">'+cls+'</span>'}
 function calcBMI(){var w=+document.getElementById('bW').value;var hcm=+document.getElementById('bH').value;var h=hcm/100;if(!w||!h)return;var bmi=w/(h*h);var bsa=Math.sqrt((hcm*w)/3600);var c=bmi<18.5?'Under':bmi<25?'Normal':bmi<30?'Over':bmi<35?'Obese I':bmi<40?'Obese II':'Obese III';document.getElementById('bR').innerHTML='<div class="res"><div>BMI: <strong>'+bmi.toFixed(1)+'</strong> — '+c+'</div><div>BSA: <strong>'+bsa.toFixed(2)+' m²</strong></div></div>'}
-function calcPeds(){var age=+document.getElementById('pA').value;var wt=+document.getElementById('pW').value;var auto=!document.getElementById('pW').value;if(!wt){if(age<1)wt=8;else if(age<=10)wt=(age+4)*2;else wt=age*3}var hr=age<1?'100-160':age<3?'90-150':age<6?'80-140':'70-120';var rr=age<1?'30-60':age<3?'24-40':age<6?'22-34':'18-30';document.getElementById('pR').innerHTML='<div class="res"><div>Weight: <strong>'+wt.toFixed(1)+' kg</strong> '+(auto?'(APLS)':'')+'</div><div>HR: <strong>'+hr+'</strong></div><div>RR: <strong>'+rr+'</strong></div><div style="margin-top:6px;
+function calcPeds(){var age=+document.getElementById('pA').value;var wt=+document.getElementById('pW').value;var auto=!document.getElementById('pW').value;if(!wt){if(age<1)wt=8;else if(age<=10)wt=(age+4)*2;else wt=age*3}var hr=age<1?'100-160':age<3?'90-150':age<6?'80-140':'70-120';var rr=age<1?'30-60':age<3?'24-40':age<6?'22-34':'18-30';document.getElementById('pR').innerHTML='<div class="res"><div>Weight: <strong>'+wt.toFixed(1)+' kg</strong> '+(auto?'(APLS)':'')+'</div><div>HR: <strong>'+hr+'</strong></div><div>RR: <strong>'+rr+'</strong></div><div style="margin-top:6px;font-size:.8rem">Epi: <strong>'+(wt*0.01).toFixed(2)+' mg</strong></div><div style="font-size:.8rem">Defib: <strong>'+(wt*2).toFixed(0)+' J</strong> → '+(wt*4).toFixed(0)+' J</div><div style="font-size:.8rem">Fluids: <strong>'+(wt*20).toFixed(0)+' mL</strong></div></div>'}
+function calcIns(){var b=+document.getElementById('insB').value;if(!b)return;var u=0,n='';if(b<70){n='⚠️ Hypoglycemia'}else if(b<150){n='No correction'}else if(b<200){u=2;n='Low'}else if(b<250){u=4;n='Moderate'}else if(b<300){u=6;n='High'}else if(b<350){u=8;n='Very high'}else if(b<400){u=10;n='Severe'}else{u=12;n='Critical'}document.getElementById('insR').innerHTML='<div class="res"><div>Correction: <strong>'+u+' units</strong></div><div style="font-size:.8rem;color:var(--mt)">'+n+'</div></div>'}
+function calcAG(){var n=+document.getElementById('agN').value;var c=+document.getElementById('agC').value;var h=+document.getElementById('agH').value;if(!n||!c||!h)return;var ag=n-(c+h);var nt=ag>12?'High anion gap — MUDPILES':ag<8?'Low (rare)':'Normal (8–12)';document.getElementById('agR').innerHTML='<div class="res"><div>AG: <strong>'+ag.toFixed(1)+' mEq/L</strong></div><div style="font-size:.8rem">'+nt+'</div></div>'}
+function calcBraden(){logAudit('Braden');var ids=['brS','brM','brA','brMb','brN','brF'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var lv,c;if(t>=19){lv='لا خطر';c='b-ok'}else if(t>=15){lv='خفيف';c='b-wn'}else if(t>=13){lv='متوسط';c='b-wn'}else{lv='مرتفع';c='b-dg'}document.getElementById('brR').innerHTML='<strong>Braden: '+t+'/23</strong> <span class="badge '+c+'">'+lv+'</span>'}
+function calcMorse(){logAudit('Morse Fall');var ids=['mfH','mfD','mfA','mfI','mfG','mfM'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var lv,c;if(t===0){lv='لا خطر';c='b-ok'}else if(t<25){lv='منخفض';c='b-ok'}else if(t<=45){lv='متوسط';c='b-wn'}else{lv='مرتفع';c='b-dg'}document.getElementById('mfR').innerHTML='<strong>Morse: '+t+'/125</strong> <span class="badge '+c+'">'+lv+'</span>'}
+function swPain(m){document.getElementById('pain-nrs').style.display=m==='nrs'?'block':'none';document.getElementById('pain-fcs').style.display=m==='fcs'?'block':'none';document.getElementById('nrsP').classList.toggle('active',m==='nrs');document.getElementById('fcsP').classList.toggle('active',m==='fcs')}
+function calcNRS(){var v=+document.getElementById('nrsS').value;var tx,c;if(v===0){tx='لا ألم';c='b-ok'}else if(v<=3){tx='خفيف';c='b-ok'}else if(v<=6){tx='متوسط';c='b-wn'}else{tx='شديد';c='b-dg'}document.getElementById('nrsR').innerHTML='<strong>NRS: '+v+'/10</strong> <span class="badge '+c+'">'+tx+'</span>'}
+function calcFaces(){var v=+document.getElementById('fcsS').value;var tx,c;if(v===0){tx='لا ألم';c='b-ok'}else if(v<=4){tx='خفيف';c='b-ok'}else if(v<=6){tx='متوسط';c='b-wn'}else{tx='شديد';c='b-dg'}document.getElementById('fcsR').innerHTML='<strong>Faces: '+v+'/10</strong> <span class="badge '+c+'">'+tx+'</span>'}
+function calcAPGAR(){var ids=['apC','apP','apG','apA','apR'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var tx,c;if(t>=7){tx='مطمئن';c='b-ok'}else if(t>=4){tx='متوسط';c='b-wn'}else{tx='منخفض';c='b-dg'}document.getElementById('apR2').innerHTML='<strong>APGAR: '+t+'/10</strong> <span class="badge '+c+'">'+tx+'</span>'}
+function updU(){var t=document.getElementById('uT').value;var m={temp:['°C','°F'],weight:['kg','lb'],length:['cm','in'],glucose:['mg/dL','mmol/L'],creat:['mg/dL','µmol/L'],pressure:['mmHg','kPa']};document.getElementById('uFL').textContent=m[t][0];document.getElementById('uTL').textContent=m[t][1];convU()}
+function convU(){var t=document.getElementById('uT').value;var v=+document.getElementById('uF').value;if(isNaN(v)){document.getElementById('uTo').value='';return}var o;switch(t){case'temp':o=v*9/5+32;break;case'weight':o=v*2.20462;break;case'length':o=v/2.54;break;case'glucose':o=v/18.016;break;case'creat':o=v*88.4;break;case'pressure':o=v*0.133322;break}document.getElementById('uTo').value=o.toFixed(2);document.getElementById('uR').innerHTML='<div class="res">'+v+' → <strong>'+o.toFixed(2)+'</strong></div>'}
+
+// ==== FIRST AID ====
+var FA=[
+{id:'arrest',t:'توقف القلب',tE:'Cardiac Arrest',i:'❤️‍🩹',l:'critical',lT:'حرج',lTE:'Critical',d:'فقدان استجابة مع غياب تنفس.',dE:'Unresponsive, no breathing.',s:['أمّن المكان + PPE','افحص الاستجابة','فعّل 997/AED','ضغطات 100-120/min عمق 5-6','AED'],dn:['لا تؤخر CPR','لا توقف الضغطات'],cl:'997 فورًا',n:'للأطفال خطوات مختلفة',src:'AHA 2025'},
+{id:'choke',t:'الاختناق',tE:'Choking',i:'🫁',l:'critical',lT:'حرج',lTE:'Critical',d:'عدم القدرة على الكلام.',dE:'Cannot speak.',s:['شجعه على السعال','5 ضربات ظهر + 5 بطنية','كرر','فقدان وعي: CPR'],dn:['لا blind finger','لا ماء/طعام'],cl:'997 عند الشدة',n:'يختلف للرضّع',src:'AHA 2025'},
+{id:'bleed',t:'النزيف الشديد',tE:'Severe Bleeding',i:'🩸',l:'critical',lT:'حرج',lTE:'Critical',d:'نزيف غزير أو مستمر.',dE:'Heavy bleeding.',s:['قفازات','ضغط مباشر','أضف شاش فوقها','عاصبة (إذا مدرب)'],dn:['لا تنزع الشاش','لا تنزع جسمًا مغروسًا'],cl:'997',n:'العاصبة تحتاج تدريبًا',src:'AHA 2024'},
+{id:'anaph',t:'الحساسية المفرطة',tE:'Anaphylaxis',i:'⚠️',l:'critical',lT:'حرج',lTE:'Critical',d:'صعوبة تنفس/تورم/هبوط ضغط.',dE:'Breathing diff/swelling.',s:['اتصل 997','Epi IM منتصف الفخذ','استلقاء + رفع الساقين','كرر Epi'],dn:['مضاد الهيستامين ليس بديلًا','لا تسمح بالوقوف'],cl:'997 فورًا',n:'حاقن المريض فقط',src:'AHA 2024'},
+{id:'stroke',t:'السكتة',tE:'Stroke',i:'🧠',l:'high',lT:'مرتفع',lTE:'High',d:'ضعف مفاجئ وجه/ذراع/كلام.',dE:'Sudden weakness.',s:['FAST','اتصل 997','سجّل وقت البداية','راقب مجرى الهواء'],dn:['لا طعام/شراب/أسبرين','لا تنتظر'],cl:'997 + وقت البداية',n:'يحتاج تصوير',src:'AHA 2024'},
+{id:'seiz',t:'التشنجات',tE:'Seizure',i:'⚡',l:'high',lT:'مرتفع',lTE:'High',d:'حركات لا إرادية + وعي.',dE:'Involuntary movements.',s:['أبعد الأشياء الصلبة','وسادة تحت الرأس','سجّل الوقت','بعد النوبة: إفاقة'],dn:['لا شيء في الفم','لا تقيّد'],cl:'997 إذا >5 دقائق',n:'اتبع خطة المريض',src:'AHA 2024'},
+{id:'hypo',t:'هبوط السكر',tE:'Hypoglycemia',i:'🍬',l:'high',lT:'مرتفع',lTE:'High',d:'تعرق، رجفة، ارتباك.',dE:'Sweating, confusion.',s:['قيّم الوعي','واعٍ: 15-20g سكر','أعد القياس 15د','بعد التحسن: وجبة','فاقد وعي: طوارئ'],dn:['لا شيء بالفم إذا فاقد وعي','لا تتركه'],cl:'997 إذا فقد وعي',n:'Glucagon فقط إذا موصوف',src:'AHA 2024'},
+{id:'burn',t:'الحروق',tE:'Burns',i:'🔥',l:'moderate',lT:'متوسط',lTE:'Moderate',d:'إصابة بالحرارة/السوائل.',dE:'Thermal injury.',s:['أوقف المصدر','برّد ماء جارٍ 20د','أزل الخواتم','ضماد نظيف','قيّم العمق'],dn:['لا ثلج/زيوت','لا تفقأ الفقاعات'],cl:'997 للحروق الواسعة',n:'الكيميائية خاصة',src:'AHA 2024'},
+{id:'shock',t:'الصدمة',tE:'Shock',i:'🫀',l:'high',lT:'مرتفع',lTE:'High',d:'شحوب، برودة، تعرق.',dE:'Pale, cool, sweaty.',s:['997','عالج السبب','استلقاء','حافظ على الدفء','راقب'],dn:['لا طعام/شراب','لا ترفع الساقين عند إصابة'],cl:'997 فورًا',n:'لا تشخّص النوع',src:'AHA 2024'},
+{id:'fx',t:'الكسور',tE:'Fractures',i:'🦴',l:'moderate',lT:'متوسط',lTE:'Moderate',d:'ألم/تورم/تشوه.',dE:'Pain, swelling.',s:['لا تحرك الطرف','دعامة مبطنة','غطّ الجرح','افحص الإحساس','كمادة باردة'],dn:['لا تحاول إعادة العظم','لا تدفع العظم البارز'],cl:'997 إذا تشوه',n:'يحتاج تدريبًا',src:'AHA 2024'},
+{id:'faint',t:'الإغماء',tE:'Fainting',i:'💫',l:'moderate',lT:'متوسط',lTE:'Moderate',d:'فقدان وعي قصير.',dE:'Brief LOC.',s:['استلقاء','ارفع الساقين','تهوية','اجلس تدريجيًا'],dn:['لا رش ماء','لا شراب قبل الوعي'],cl:'997 إذا لم يستعد',n:'التكرار يحتاج تقييمًا',src:'AHA 2024'},
+{id:'nose',t:'الرعاف',tE:'Nosebleed',i:'👃',l:'low',lT:'أقل',lTE:'Low',d:'نزيف من الأنف.',dE:'Nosebleed.',s:['اجلس + رأس للأمام','ضغط 10-15د','تنفس من الفم','ابصق الدم'],dn:['لا تُرجع الرأس','لا تحشو بعمق'],cl:'إذا غزير أو بعد إصابة',n:'مميعات → تقييم مبكر',src:'AHA 2024'},
+{id:'pois',t:'التسمم',tE:'Poisoning',i:'☠️',l:'high',lT:'مرتفع',lTE:'High',d:'اشتباه مادة ضارة.',dE:'Suspected poisoning.',s:['أمّن المكان','اتصل السموم','جلد: اغسل','عين: اغسل','راقب'],dn:['لا تحفّز القيء','لا حليب/فحم'],cl:'997 لصعوبة تنفس',n:'اتبع مركز السموم',src:'AHA 2024'},
+{id:'drown',t:'الغرق',tE:'Drowning',i:'🌊',l:'critical',lT:'حرج',lTE:'Critical',d:'ضيق تنفس بعد الغمر.',dE:'Respiratory distress.',s:['لا تدخل بدون تدريب','وسيلة إنقاذ','قيّم الاستجابة','CPR + أنفاس','AED'],dn:['لا تعرّض نفسك','لا تخرج الماء'],cl:'997 لكل حالة',n:'حسب العمر',src:'AHA 2025'},
+{id:'chest',t:'ألم الصدر',tE:'Chest Pain',i:'💔',l:'high',lT:'مرتفع',lTE:'High',d:'ضغط بالصدر قد يمتد.',dE:'Chest pressure.',s:['راحة','997 فورًا','سجّل الوقت','راقب','CPR + AED'],dn:['لا يقيادة السيارة','لا تؤخر الاتصال'],cl:'997 فورًا',n:'أعراض غير نمطية',src:'AHA 2024'},
+{id:'heat',t:'ضربة الحرارة',tE:'Heat Stroke',i:'🌡️',l:'critical',lT:'حرج',lTE:'Critical',d:'حرارة + ارتباك/تشنج.',dE:'High temp + confusion.',s:['الظل + 997','بلّل + تهوية','كمادات ثلج','أزل الملابس','راقب'],dn:['لا تنتظر قياس','لا سوائل إذا مشوش'],cl:'997 فورًا',n:'فرق عن الإجهاد',src:'AHA 2024'}
+];
+var FAL='all';
+function faCard(c){
+return '<button class="fa-cs" onclick="openFA(\''+c.id+'\')"><div class="fa-ct"><span class="fa-ci">'+c.i+'</span><span class="fa-lv '+c.l+'">'+(LANG==='ar'?c.lT:c.lTE)+'</span></div><h4>'+(LANG==='ar'?c.t:c.tE)+'</h4><p>'+(LANG==='ar'?c.d:c.dE)+'</p><div class="fa-cf"><span>'+(LANG==='ar'?c.tE:c.t)+'</span><span>→</span></div></button>';
+}
+function renderFA(){
+var g=document.getElementById('faGrid');if(!g)return;
+document.getElementById('faC').textContent=FA.length;
+document.getElementById('faT').textContent=FA.length;
+var html='';for(var i=0;i<FA.length;i++)html+=faCard(FA[i]);
+g.innerHTML=html;
+}
+function faFilter(){
+var q=(document.getElementById('faQ')?document.getElementById('faQ').value:'').trim().toLowerCase();
+var g=document.getElementById('faGrid');
+var filtered=[];
+for(var i=0;i<FA.length;i++){var c=FA[i];var lv=FAL==='all'||c.l===FAL;var txt=(c.t+' '+c.tE+' '+c.d+' '+c.dE).toLowerCase();if(lv&&txt.indexOf(q)>=0)filtered.push(c)}
+document.getElementById('faC').textContent=filtered.length;
+if(!filtered.length){g.innerHTML='<div class="empty">No results</div>';return}
+var html='';for(var j=0;j<filtered.length;j++)html+=faCard(filtered[j]);
+g.innerHTML=html;
+}
+function faLvl(l,el){FAL=l;var fs=document.querySelectorAll('.fa-fl');for(var i=0;i<fs.length;i++)fs[i].classList.remove('active');el.classList.add('active');faFilter()}
+function openFA(id){
+logAudit('First Aid: '+id);
+var c=null;for(var i=0;i<FA.length;i++)if(FA[i].id===id)c=FA[i];
+if(!c)return;
+document.getElementById('faML').className='fa-lv '+c.l;
+document.getElementById('faML').textContent=LANG==='ar'?c.lT:c.lTE;
+document.getElementById('faMT').textContent=c.i+' '+(LANG==='ar'?c.t:c.tE);
+document.getElementById('faMS').textContent=(LANG==='ar'?c.tE:c.t)+' • '+(LANG==='ar'?c.d:c.dE);
+function lst(a){var h='<ul>';for(var i=0;i<a.length;i++)h+='<li>'+a[i]+'</li>';return h+'</ul>'}
+document.getElementById('faMB').innerHTML='<div class="dsec"><h3>🧭 '+(LANG==='ar'?'الخطوات':'Steps')+'</h3>'+lst(c.s)+'</div><div class="dwarn"><strong>⛔ '+(LANG==='ar'?'تجنّب':'Avoid')+'</strong>'+lst(c.dn)+'</div><div class="dsec"><h3>📞 '+(LANG==='ar'?'متى الطوارئ؟':'When to call?')+'</h3><p style="font-size:.8rem;line-height:1.7;margin:0">'+c.cl+'</p></div><div class="dsec"><h3>🩺 '+(LANG==='ar'?'ملاحظة':'Note')+'</h3><p style="font-size:.78rem;color:var(--mt);margin:0">'+c.n+'</p></div><div class="dsec"><h3>📚 '+(LANG==='ar'?'المرجع':'Source')+'</h3><p style="font-size:.75rem;color:var(--pr);margin:0">'+c.src+'</p></div>';
+document.getElementById('faMod').classList.add('open');
+document.body.style.overflow='hidden';
+}
+function closeFADetail(){document.getElementById('faMod').classList.remove('open');document.body.style.overflow=''}
+
+// ==== AUDIO ====
+var ac=null,st=null;
+var SND=[{id:'nh',t:'نبض طبيعي S1-S2',tE:'Normal Heart',d:'72/min',dE:'72/min'},{id:'wh',t:'أزيز Wheezing',tE:'Wheezing',d:'أزيز عالي التردد',dE:'High-pitch'},{id:'cr',t:'خرخرة Crackles',tE:'Crackles',d:'فرقعة متقطعة',dE:'Intermittent'},{id:'sd',t:'صرير Stridor',tE:'Stridor',d:'صوت حاد — طوارئ',dE:'Harsh — emergency'}];
+function renderSnd(){
+var el=document.getElementById('soundList');if(!el)return;
+var html='';
+for(var i=0;i<SND.length;i++){var s=SND[i];
+html+='<div class="res" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><strong>'+(LANG==='ar'?s.t:s.tE)+'</strong><div style="font-size:.8rem;color:var(--mt)">'+(LANG==='ar'?s.d:s.dE)+'</div></div><button class="btn sm" onclick="playSnd(\''+s.id+'\')">▶</button></div>';
+}
+el.innerHTML=html;
+}
+function stopSnd(){if(st)clearInterval(st);st=null}
+function playSnd(type){
+logAudit('Audio: '+type);
+stopSnd();
+try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){alert('Audio not supported');return}
+var beat=function(){
+var now=ac.currentTime;
+if(type==='nh'){
+var o1=ac.createOscillator(),g1=ac.createGain();
+o1.connect(g1);g1.connect(ac.destination);
+o1.frequency.setValueAtTime(65,now);
+g1.gain.setValueAtTime(0.4,now);
+g1.gain.exponentialRampToValueAtTime(0.001,now+0.14);
+o1.start(now);o1.stop(now+0.15);
+var o2=ac.createOscillator(),g2=ac.createGain();
+o2.connect(g2);g2.connect(ac.destination);
+o2.frequency.setValueAtTime(85,now+0.26);
+g2.gain.setValueAtTime(0.32,now+0.26);
+g2.gain.exponentialRampToValueAtTime(0.001,now+0.38);
+o2.start(now+0.26);o2.stop(now+0.4);
+}else if(type==='wh'){
+var o3=ac.createOscillator(),g3=ac.createGain();
+o3.connect(g3);g3.connect(ac.destination);
+o3.type='sawtooth';
+o3.frequency.setValueAtTime(420,now);
+o3.frequency.linearRampToValueAtTime(520,now+0.6);
+g3.gain.setValueAtTime(0.08,now);
+g3.gain.exponentialRampToValueAtTime(0.001,now+0.7);
+o3.start(now);o3.stop(now+0.72);
+}else if(type==='cr'){
+for(var i=0;i<6;i++){
+var o4=ac.createOscillator(),g4=ac.createGain();
+o4.connect(g4);g4.connect(ac.destination);
+o4.type='square';
+o4.frequency.setValueAtTime(900+Math.random()*600,now+i*0.08);
+g4.gain.setValueAtTime(0.08,now+i*0.08);
+g4.gain.exponentialRampToValueAtTime(0.001,now+i*0.08+0.03);
+o4.start(now+i*0.08);o4.stop(now+i*0.08+0.035);
+}
+}else if(type==='sd'){
+var o5=ac.createOscillator(),g5=ac.createGain();
+o5.connect(g5);g5.connect(ac.destination);
+o5.type='triangle';
+o5.frequency.setValueAtTime(680,now);
+g5.gain.setValueAtTime(0.18,now);
+g5.gain.exponentialRampToValueAtTime(0.001,now+0.55);
+o5.start(now);o5.stop(now+0.56);
+}
+};
+beat();
+st=setInterval(beat,type==='nh'?850:1400);
+}
+
+// ==== SBAR ====
+var SBK=['sP','sV','sS','sB','sA','sR'];
+function saveSBAR(){var d={};for(var i=0;i<SBK.length;i++){var e=document.getElementById(SBK[i]);if(e)d[SBK[i]]=e.value}try{localStorage.setItem('pn_sbar',JSON.stringify(d))}catch(e){}}
+function loadSBAR(){try{var r=localStorage.getItem('pn_sbar');if(!r)return;var d=JSON.parse(r);for(var i=0;i<SBK.length;i++){var e=document.getElementById(SBK[i]);if(e&&d[SBK[i]])e.value=d[SBK[i]]}}catch(e){}}
+function clearSBAR(){if(!confirm('مسح النموذج؟'))return;for(var i=0;i<SBK.length;i++){var e=document.getElementById(SBK[i]);if(e)e.value=''}localStorage.removeItem('pn_sbar')}
+function copySBAR(){
+var txt='SBAR\nPatient: '+document.getElementById('sP').value+'\nVitals: '+document.getElementById('sV').value+'\nS: '+document.getElementById('sS').value+'\nB: '+document.getElementById('sB').value+'\nA: '+document.getElementById('sA').value+'\nR: '+document.getElementById('sR').value;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('تم النسخ')},function(){fbCopy(txt)})}else{fbCopy(txt)}
+}
+function fbCopy(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('تم النسخ')}catch(e){alert('Copy failed')}document.body.removeChild(ta)}
+
+// ==== CODE BLUE ====
+var cbStart=null,cbInt=null,metroInt=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function openCB(){document.getElementById('cbMod').classList.add('open');logAudit('Code Blue Opened')}
+function closeCB(){document.getElementById('cbMod').classList.remove('open')}
+function toggleCB(){if(cbInt){clearInterval(cbInt);cbInt=null}else{if(!cbStart){cbStart=Date.now();logCB('🚨 Code Blue started')}cbInt=setInterval(function(){var s=Math.floor((Date.now()-cbStart)/1000);document.getElementById('cbT').textContent=fmt(s)},500)}}
+function resetCB(){clearInterval(cbInt);cbInt=null;clearInterval(metroInt);metroInt=null;cbStart=null;document.getElementById('cbT').textContent='00:00';document.getElementById('cbLog').innerHTML='سجل جاهز…';document.getElementById('mBtn').style.background='#f59e0b'}
+function logCB(m){var box=document.getElementById('cbLog');if(box.textContent.indexOf('جاهز')>=0)box.innerHTML='';var s=cbStart?Math.floor((Date.now()-cbStart)/1000):0;box.innerHTML='<div><strong>['+fmt(s)+']</strong> '+m+'</div>'+box.innerHTML}
+function toggleMetro(){if(metroInt){clearInterval(metroInt);metroInt=null;document.getElementById('mBtn').style.background='#f59e0b';return}try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}document.getElementById('mBtn').style.background='#10b981';metroInt=setInterval(function(){var now=ac.currentTime;var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.setValueAtTime(880,now);g.gain.setValueAtTime(0.25,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.06);o.start(now);o.stop(now+0.07)},545)}
+function toggleACLS(){var b=document.getElementById('aclsB');b.style.display=b.style.display==='none'?'block':'none'}
+
+// ==== ESC key ====
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeFADetail();closeCB()}});
+
+// ==== INIT ====
+(function(){
+applyTheme();
+loadUser();
+renderFA();
+renderSnd();
+loadSBAR();
+checkLogin();
+showDiscIf();
+loadReviewer();
+calcBraden();
+calcMorse();
+calcNRS();
+calcAPGAR();
+calcGCS();
+calcN2();
+// Diagnostic
+setTimeout(function(){
+var required=['loginName','userTxt','themeBtn','sfdaQ','fdaQ','ivV','brR','faGrid','soundList','sP','cbT','cbLog'];
+var missing=[];
+for(var i=0;i<required.length;i++)if(!document.getElementById(required[i]))missing.push(required[i]);
+if(missing.length)console.warn('Missing IDs:',missing);
+else console.log('✅ Pocket Nurse v6.0 loaded — all elements present');
+},100);
+})();
+</script>
+</body>
+</html>
