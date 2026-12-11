@@ -2,734 +2,621 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>English Missions — تعلّم الإنجليزية بطريقة جديدة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلوك بيلدر — سوِّ موقعك بدون سطر كود</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#080b14; --bg-2:#0f1424;
-  --card:rgba(255,255,255,.04); --card-hover:rgba(255,255,255,.08);
-  --border:rgba(255,255,255,.1);
-  --gold:#f5b400; --gold-2:#ffd166;
-  --text:#e5e7eb; --muted:#9ca3af;
-  --primary:#6366f1; --primary-2:#818cf8;
-  --success:#10b981; --danger:#ef4444; --warn:#f59e0b;
+  --bg:#080c14; --bg2:#0d1320; --card:#111a2b; --line:#1e2b45;
+  --txt:#e8eefc; --muted:#8b9ab5; --acc:#00d4a0; --acc2:#4a7dff;
+  --grad:linear-gradient(135deg,#00d4a0,#4a7dff);
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  font-family:'Tajawal',system-ui,sans-serif;
-  background:radial-gradient(ellipse at top,#1a1f3a 0%,var(--bg) 60%);
-  color:var(--text); min-height:100vh; line-height:1.6;
-  -webkit-font-smoothing:antialiased;
+  margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);
+  background-image:radial-gradient(900px 500px at 80% -10%,rgba(74,125,255,.18),transparent 60%),
+                   radial-gradient(800px 500px at 10% 0%,rgba(0,212,160,.14),transparent 60%);
 }
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:1rem}
-input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 
-/* Header */
-.header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 28px;border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:50;
-  background:rgba(8,11,20,.8);backdrop-filter:blur(12px);
+/* NAV */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,12,20,.75);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.logo .dot{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-size:18px;color:#04121a}
+.navlinks{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.navlinks a:hover{color:var(--txt)}
+.btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;border-radius:12px;
+  padding:12px 24px;font-size:15px;transition:.2s;display:inline-flex;align-items:center;gap:8px;
 }
-.logo{font-size:1.3rem;font-weight:900;cursor:pointer;letter-spacing:-.5px}
-.logo span{color:var(--gold)}
-.header nav{display:flex;gap:6px}
-.header nav button{padding:8px 14px;border-radius:8px;color:var(--muted);font-weight:500;transition:.2s}
-.header nav button:hover{background:var(--card-hover);color:var(--text)}
-.user-bar{display:flex;align-items:center;gap:12px}
-.coins{background:rgba(245,180,0,.12);border:1px solid rgba(245,180,0,.3);padding:6px 14px;border-radius:99px;font-weight:700;color:var(--gold-2);font-size:.9rem}
-.user-chip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--border);cursor:pointer;transition:.2s}
-.user-chip:hover{background:var(--card-hover)}
-.user-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff}
+.btn-p{background:var(--grad);color:#04121a}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,212,160,.3)}
+.btn-g{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn-g:hover{border-color:var(--acc);color:var(--acc)}
 
-/* Buttons */
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;transition:.2s}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(99,102,241,.4)}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1200;padding:10px 20px;border-radius:10px;font-weight:900;transition:.2s}
-.btn-gold:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(245,180,0,.4)}
-.btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:10px;font-weight:600;transition:.2s}
-.btn-ghost:hover{background:var(--card-hover)}
-.btn-lg{padding:14px 28px;font-size:1.05rem;border-radius:12px}
-.btn-block{width:100%}
+/* HERO */
+header{padding:90px 0 70px;text-align:center}
+.badge{display:inline-block;padding:7px 18px;border-radius:999px;background:rgba(0,212,160,.1);
+  border:1px solid rgba(0,212,160,.3);color:var(--acc);font-size:13px;font-weight:700;margin-bottom:24px}
+h1.hero{font-size:clamp(34px,6vw,62px);line-height:1.15;margin:0 0 20px;font-weight:900}
+h1.hero span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin:0 auto 34px;line-height:1.8}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:44px;justify-content:center;margin-top:60px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:14px}
 
-/* Views */
-main{padding:0;max-width:1200px;margin:0 auto}
-.view{display:none;padding:40px 24px 80px;animation:fadeIn .3s}
-.view.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* SECTION */
+section{padding:70px 0}
+.sec-title{text-align:center;margin-bottom:44px}
+.sec-title h2{font-size:clamp(26px,4vw,40px);margin:0 0 12px;font-weight:900}
+.sec-title p{color:var(--muted);margin:0;font-size:16px}
 
-/* Hero */
-.hero{text-align:center;padding:60px 20px 40px;max-width:800px;margin:0 auto}
-.hero h1{font-size:3rem;font-weight:900;line-height:1.2;margin-bottom:16px;letter-spacing:-1px}
-.hero h1 .gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
-.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* BUILDER */
+.builder{
+  display:grid;grid-template-columns:230px 1fr 280px;gap:18px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto}
+.panel h3{margin:0 0 14px;font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+.palette{display:flex;flex-direction:column;gap:8px}
+.p-item{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;
+  background:#0e1727;border:1px solid var(--line);cursor:grab;font-size:14px;font-weight:600;transition:.15s;
+}
+.p-item:hover{border-color:var(--acc);background:#0f1d2e;transform:translateX(-3px)}
+.p-item .ic{width:26px;height:26px;border-radius:7px;background:rgba(74,125,255,.15);
+  display:grid;place-items:center;font-size:13px;color:var(--acc2)}
 
-/* Features */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px;margin:0 auto}
-.feature{background:var(--card);border:1px solid var(--border);padding:24px;border-radius:16px;text-align:center;transition:.2s}
-.feature:hover{background:var(--card-hover);transform:translateY(-2px)}
-.feature .emoji{font-size:2.2rem;margin-bottom:8px}
-.feature h3{font-size:1.05rem;margin-bottom:4px}
-.feature p{color:var(--muted);font-size:.9rem}
+.canvas-wrap{display:flex;flex-direction:column;gap:12px}
+.canvas-bar{display:flex;gap:8px;flex-wrap:wrap}
+.canvas-bar .btn{padding:9px 16px;font-size:13px}
+.phone{
+  background:#0b1120;border:1px solid var(--line);border-radius:26px;padding:14px;
+  flex:1;display:flex;justify-content:center;
+}
+.screen{
+  width:100%;max-width:380px;min-height:520px;background:#ffffff;border-radius:18px;
+  padding:22px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;
+}
+.screen:empty::after{
+  content:"اسحب بلوك هنا أو اضغط عليه من اليمين";
+  color:#94a3b8;font-size:14px;text-align:center;margin:auto;display:block;
+}
+.c-item{padding:8px;border-radius:10px;border:2px dashed transparent;cursor:grab;position:relative;transition:.15s}
+.c-item:hover{border-color:rgba(74,125,255,.35);background:rgba(74,125,255,.04)}
+.c-item.sel{border-color:var(--acc2);background:rgba(74,125,255,.08)}
+.c-item.drag{opacity:.35}
 
-/* Section head */
-.section-head{margin-bottom:28px}
-.section-head.center{text-align:center}
-.section-head h2{font-size:2rem;font-weight:900;margin-bottom:6px;letter-spacing:-.5px}
-.section-head p{color:var(--muted)}
+.props{display:flex;flex-direction:column;gap:14px}
+.props .empty{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;color:var(--muted);font-weight:700}
+.field textarea,.field input[type=text]{
+  background:#0e1727;border:1px solid var(--line);border-radius:9px;color:var(--txt);
+  padding:10px;font-family:inherit;font-size:13px;resize:vertical;
+}
+.field textarea:focus,.field input:focus{outline:none;border-color:var(--acc2)}
+.field input[type=color]{width:100%;height:36px;background:#0e1727;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.align-btns{display:flex;gap:6px}
+.align-btns button{
+  flex:1;padding:9px;border-radius:9px;background:#0e1727;border:1px solid var(--line);
+  color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;
+}
+.align-btns button.on{background:rgba(0,212,160,.15);border-color:var(--acc);color:var(--acc)}
+.props-actions{display:flex;gap:6px;margin-top:4px}
+.props-actions button{
+  flex:1;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0e1727;
+  color:var(--txt);cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;
+}
+.props-actions button:hover{border-color:var(--acc2)}
+.props-actions .del{color:#ff6b81}
+.props-actions .del:hover{border-color:#ff6b81}
 
-/* Missions grid */
-.missions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.mission-card{background:var(--card);border:1px solid var(--border);padding:22px;border-radius:18px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
-.mission-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--gold));opacity:0;transition:.3s}
-.mission-card:hover{background:var(--card-hover);transform:translateY(-3px);border-color:rgba(99,102,241,.4)}
-.mission-card:hover::before{opacity:1}
-.mission-card.locked{opacity:.55;cursor:not-allowed}
-.mission-card.locked:hover{transform:none;border-color:var(--border)}
-.mission-emoji{font-size:2.4rem;margin-bottom:10px}
-.mission-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
-.mission-desc{color:var(--muted);font-size:.9rem;margin-bottom:14px;min-height:2.6em}
-.mission-meta{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding-top:14px;border-top:1px solid var(--border)}
-.mission-rewards{display:flex;gap:12px;color:var(--muted)}
-.mission-rewards span{color:var(--gold-2);font-weight:700}
-.level-badge{padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700;background:rgba(99,102,241,.15);color:var(--primary-2);border:1px solid rgba(99,102,241,.3)}
+/* FEATURES */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.2s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(0,212,160,.4)}
+.feat .ic{width:48px;height:48px;border-radius:13px;background:rgba(0,212,160,.12);
+  display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.feat h3{margin:0 0 8px;font-size:18px}
+.feat p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
 
-/* Play view */
-.play-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.play-head h2{flex:1;font-size:1.4rem;font-weight:900}
-.play-progress{width:120px;height:6px;background:var(--card);border-radius:99px;overflow:hidden}
-#playProgress{height:100%;background:linear-gradient(90deg,var(--primary),var(--gold));border-radius:99px;transition:.4s;width:0}
-.chat{background:var(--bg-2);border:1px solid var(--border);border-radius:20px;padding:24px;min-height:400px;max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
-.msg{max-width:80%;padding:12px 16px;border-radius:16px;line-height:1.5;animation:slideIn .3s;font-size:.95rem}
-@keyframes slideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.msg.bot{background:var(--card);border:1px solid var(--border);align-self:flex-start;border-bottom-right-radius:4px}
-.msg.user{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
-.msg.correct{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fcd34d;align-self:flex-start;font-size:.85rem}
-.msg.correct strong{color:var(--gold-2)}
-.msg.success{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7;align-self:flex-start;font-size:.85rem}
+/* PRICING */
+.grid-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start}
+.price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.price.hot{border-color:var(--acc);box-shadow:0 0 60px rgba(0,212,160,.15);position:relative}
+.price.hot::before{content:"الأكثر طلباً";position:absolute;top:-13px;right:24px;background:var(--grad);
+  color:#04121a;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px}
+.price h3{margin:0 0 6px;font-size:18px}
+.price .amt{font-size:40px;font-weight:900;margin:14px 0 4px}
+.price .amt small{font-size:15px;color:var(--muted);font-weight:600}
+.price ul{list-style:none;padding:0;margin:20px 0 24px;display:flex;flex-direction:column;gap:11px}
+.price li{font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:flex-start}
+.price li::before{content:"✓";color:var(--acc);font-weight:900}
+.price .btn{width:100%;justify-content:center}
 
-.input-area{display:flex;gap:10px}
-.input-area input{flex:1;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:1rem;outline:none;transition:.2s}
-.input-area input:focus{border-color:var(--primary);background:var(--card-hover)}
-.input-area input::placeholder{color:var(--muted)}
-.hint-bar{margin-top:12px;padding:12px 16px;background:rgba(99,102,241,.08);border:1px dashed rgba(99,102,241,.3);border-radius:10px;font-size:.9rem;color:var(--muted)}
-.hint-bar strong{color:var(--primary-2)}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
 
-/* Pricing */
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1000px;margin:0 auto}
-.price-card{background:var(--card);border:1px solid var(--border);padding:32px 26px;border-radius:20px;position:relative;transition:.2s}
-.price-card:hover{transform:translateY(-3px)}
-.price-card.popular{border-color:var(--gold);background:linear-gradient(180deg,rgba(245,180,0,.08),var(--card))}
-.popular-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1200;padding:4px 14px;border-radius:99px;font-size:.75rem;font-weight:900}
-.price-name{font-size:1.3rem;font-weight:900;margin-bottom:8px}
-.price-amount{font-size:2.5rem;font-weight:900;color:var(--gold-2);line-height:1;margin-bottom:4px}
-.price-period{color:var(--muted);font-size:.9rem;margin-bottom:20px}
-.price-features{list-style:none;margin-bottom:24px}
-.price-features li{padding:8px 0;color:var(--text);font-size:.92rem;display:flex;align-items:center;gap:8px}
-.price-features li::before{content:'✓';color:var(--success);font-weight:900}
+/* TOAST */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);
+  background:var(--acc);color:#04121a;padding:14px 26px;border-radius:12px;
+  font-weight:800;font-size:14px;transition:.35s;z-index:999;
+}
+#toast.show{transform:translate(-50%,0)}
 
-/* Profile */
-.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:32px}
-.stat-card{background:var(--card);border:1px solid var(--border);padding:20px;border-radius:16px}
-.stat-label{color:var(--muted);font-size:.85rem;margin-bottom:4px}
-.stat-value{font-size:1.8rem;font-weight:900;color:var(--gold-2)}
-.profile-section{background:var(--card);border:1px solid var(--border);padding:24px;border-radius:16px;margin-bottom:16px}
-.profile-section h3{margin-bottom:14px;font-size:1.1rem}
-.plan-badge{display:inline-block;padding:6px 16px;border-radius:99px;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;margin-right:8px}
-.plan-badge.gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1200}
-
-/* Modal */
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex;animation:fadeIn .2s}
-.modal-content{background:var(--bg-2);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:420px;position:relative;animation:popIn .3s}
-@keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
-.modal-content h2{margin-bottom:18px;font-size:1.4rem;font-weight:900}
-.modal-content input{width:100%;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);margin-bottom:12px;font-size:.95rem;outline:none}
-.modal-content input:focus{border-color:var(--primary)}
-.modal-close{position:absolute;top:12px;left:12px;font-size:1.6rem;color:var(--muted);line-height:1;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.modal-close:hover{background:var(--card-hover);color:var(--text)}
-.center{text-align:center}
-.tabs{display:flex;gap:8px;margin-bottom:16px;background:var(--card);padding:4px;border-radius:10px}
-.tab{flex:1;padding:8px;border-radius:8px;color:var(--muted);font-weight:600;transition:.2s}
-.tab.active{background:var(--primary);color:#fff}
-
-/* Reward modal */
-.reward-emoji{font-size:4rem;margin-bottom:12px}
-.reward-details{margin:20px 0;display:flex;flex-direction:column;gap:8px}
-.reward-row{display:flex;justify-content:space-between;padding:10px 16px;background:var(--card);border-radius:10px}
-.reward-row strong{color:var(--gold-2);font-weight:900}
-
-/* Toast */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--bg-2);border:1px solid var(--border);padding:12px 24px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;transition:.3s;z-index:200;font-weight:600}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-.muted{color:var(--muted)}
-.small{font-size:.85rem}
-
-@media(max-width:700px){
-  .header{padding:12px 16px;flex-wrap:wrap;gap:8px}
-  .header nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}
-  .header nav button{padding:6px 10px;font-size:.85rem}
-  .hero h1{font-size:2rem}
-  .hero p{font-size:1rem}
-  .view{padding:24px 16px 60px}
-  .chat{min-height:340px;max-height:50vh;padding:16px}
-  .msg{max-width:90%}
-  .section-head h2{font-size:1.5rem}
+@media(max-width:900px){
+  .builder{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .stats{gap:28px}
 }
 </style>
 </head>
 <body>
 
-<header class="header">
-  <div class="logo" onclick="navigate('home')">🎯 English<span>Missions</span></div>
-  <nav>
-    <button onclick="navigate('home')">الرئيسية</button>
-    <button onclick="navigate('missions')">المهام</button>
-    <button onclick="navigate('pricing')">الاشتراكات</button>
-    <button onclick="navigate('profile')">حسابي</button>
-  </nav>
-  <div class="user-bar" id="userBar"></div>
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="dot">▦</div> بلوك بيلدر</div>
+    <div class="navlinks">
+      <a href="#builder">المحرر</a>
+      <a href="#features">الميزات</a>
+      <a href="#pricing">الأسعار</a>
+    </div>
+    <a href="#builder" class="btn btn-p">ابدأ مجانًا</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="badge">بدون كود · بالعربي · يشتغل على الجوال</div>
+    <h1 class="hero">سوِّ موقعك<br><span>بسحب البلوكات</span></h1>
+    <p class="hero-sub">
+      اسحب، أفلت، عدّل، وصدّر موقع جاهز بملف HTML واحد. بدون برمجة، بدون تعقيد،
+      وبدون ما تدفع لمبرمج.
+    </p>
+    <div class="hero-btns">
+      <a href="#builder" class="btn btn-p">جرّب المحرر الآن</a>
+      <a href="#pricing" class="btn btn-g">شوف الأسعار</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>٧</b><span>بلوكات جاهزة</span></div>
+      <div class="stat"><b>HTML</b><span>تصدير مباشر</span></div>
+      <div class="stat"><b>٠</b><span>سطر كود</span></div>
+    </div>
+  </div>
 </header>
 
-<main>
-  <section id="view-home" class="view active">
-    <div class="hero">
-      <h1>تعلّم الإنجليزية عبر <span class="gold">مهام حقيقية</span></h1>
-      <p>مشاهد تفاعلية، محادثات ذكية، وتصحيح فوري. بدون حفظ ممل، بدون دروس تقليدية.</p>
-      <div class="hero-actions">
-        <button class="btn-primary btn-lg" onclick="navigate('missions')">ابدأ مهمتك الأولى 🚀</button>
-        <button class="btn-ghost btn-lg" onclick="navigate('pricing')">شاهد الاشتراكات</button>
+<section id="builder">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>المحرر — جرّبه الحين</h2>
+      <p>اضغط على أي بلوك من اليمين عشان ينزل، أو اسحبه. اضغط عليه في اللوحة عشان تعدّله.</p>
+    </div>
+
+    <div class="builder">
+      <!-- Palette -->
+      <div class="panel">
+        <h3>البلوكات</h3>
+        <div class="palette" id="palette"></div>
       </div>
-    </div>
-    <div class="features">
-      <div class="feature"><div class="emoji">🎭</div><h3>مواقف واقعية</h3><p>كافيه، مقابلة عمل، مطار</p></div>
-      <div class="feature"><div class="emoji">🤖</div><h3>محادثة ذكية</h3><p>تصحيح فوري وتلميحات</p></div>
-      <div class="feature"><div class="emoji">🪙</div><h3>مكافآت ذهبية</h3><p>اكسب ذهب مع كل مهمة</p></div>
-      <div class="feature"><div class="emoji">📈</div><h3>تطور مستواك</h3><p>XP، مستويات، وسلسلة</p></div>
-    </div>
-  </section>
 
-  <section id="view-missions" class="view">
-    <div class="section-head">
-      <h2>المهام المتاحة</h2>
-      <p id="dailyStatus" class="muted"></p>
-    </div>
-    <div class="missions-grid" id="missionsGrid"></div>
-  </section>
-
-  <section id="view-play" class="view">
-    <div class="play-head">
-      <button class="btn-ghost" onclick="exitMission()">← خروج</button>
-      <h2 id="playTitle"></h2>
-      <div class="play-progress"><div id="playProgress"></div></div>
-    </div>
-    <div class="chat" id="chatBox"></div>
-    <div class="input-area">
-      <input type="text" id="chatInput" placeholder="اكتب إجابتك بالإنجليزية..." onkeydown="if(event.key==='Enter')sendMsg()">
-      <button class="btn-primary" onclick="sendMsg()">إرسال</button>
-    </div>
-    <div class="hint-bar" id="hintBar"></div>
-  </section>
-
-  <section id="view-pricing" class="view">
-    <div class="section-head center">
-      <h2>اختر خطتك</h2>
-      <p>ابدأ مجاناً — وارتقِ حين تريد</p>
-    </div>
-    <div class="pricing-grid" id="pricingGrid"></div>
-  </section>
-
-  <section id="view-profile" class="view">
-    <div id="profileContent"></div>
-  </section>
-</main>
-
-<div class="modal" id="authModal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal('authModal')">×</button>
-    <h2 id="authTitle">تسجيل الدخول</h2>
-    <div class="tabs">
-      <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">دخول</button>
-      <button class="tab" id="tabSignup" onclick="switchAuthTab('signup')">حساب جديد</button>
-    </div>
-    <input type="text" id="authName" placeholder="اسمك" style="display:none">
-    <input type="email" id="authEmail" placeholder="البريد الإلكتروني">
-    <input type="password" id="authPassword" placeholder="كلمة المرور">
-    <button class="btn-primary btn-lg btn-block" onclick="doAuth()">متابعة</button>
-    <p class="muted small" id="authMsg" style="margin-top:10px;text-align:center"></p>
-  </div>
-</div>
-
-<div class="modal" id="payModal">
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeModal('payModal')">×</button>
-    <h2>إتمام الاشتراك</h2>
-    <p id="paySummary" class="muted" style="margin-bottom:16px"></p>
-    <input placeholder="اسم حامل البطاقة" id="cardName">
-    <input placeholder="1234 5678 9012 3456" id="cardNum" maxlength="19" oninput="fmtCard(this)">
-    <div style="display:flex;gap:10px">
-      <input placeholder="MM/YY" id="cardExp" maxlength="5">
-      <input placeholder="CVV" id="cardCvv" maxlength="4">
-    </div>
-    <button class="btn-gold btn-lg btn-block" onclick="confirmPay()">ادفع الآن</button>
-    <p class="muted small center" style="margin-top:10px">🔒 بيئة تجريبية — لن يتم خصم أي مبلغ فعلي</p>
-  </div>
-</div>
-
-<div class="modal" id="rewardModal">
-  <div class="modal-content center">
-    <div class="reward-emoji">🎉</div>
-    <h2>أكملت المهمة!</h2>
-    <div id="rewardDetails" class="reward-details"></div>
-    <button class="btn-primary btn-lg btn-block" onclick="closeModal('rewardModal');navigate('missions')">المهمة التالية</button>
-  </div>
-</div>
-
-<div id="toast" class="toast"></div>
-
-<script>
-/* ============ Data ============ */
-const MISSIONS = [
-  {
-    id:'cafe', title:'اطلب قهوة في الكافيه', emoji:'☕', level:'مبتدئ', xp:50, coins:10,
-    desc:'تدرّب على طلب مشروب والتعامل مع الباريستا',
-    steps:[
-      {bot:"Hi there! Welcome to Star Coffee. What can I get for you today?", keywords:['coffee','latte','cappuccino','espresso','tea','mocha','americano'], hint:'اطلب مشروباً: "I would like a latte"'},
-      {bot:"Great choice! What size would you like? Small, medium, or large?", keywords:['small','medium','large'], hint:'اختر الحجم: "Medium, please"'},
-      {bot:"Would you like anything to eat with that? We have croissants and muffins.", keywords:['no','nothing','yes','croissant','muffin','cake','cookie'], hint:'أضف أو ارفض: "No thanks" أو "A croissant, please"'},
-      {bot:"Sure! Anything else? Your total is $6.50.", keywords:['no','nothing','all','that is','that\'s'], hint:'أنهِ الطلب: "No, that\'s all"'},
-      {bot:"Perfect! Cash or card?", keywords:['card','cash','credit','debit'], hint:'اختر الدفع: "By card"'},
-      {bot:"Awesome! Here is your receipt. Your order will be ready in 3 minutes. Enjoy!", keywords:[], final:true}
-    ]
-  },
-  {
-    id:'meeting', title:'مقابلة عمل', emoji:'💼', level:'متوسط', xp:100, coins:25,
-    desc:'قدّم نفسك في مقابلة عمل باللغة الإنجليزية',
-    steps:[
-      {bot:"Good morning! Thanks for coming. Could you tell me a little about yourself?", keywords:['my name','i am','i\'m','work','study','experience','graduate'], hint:'قدّم نفسك: "My name is..."'},
-      {bot:"Interesting! What are your main strengths?", keywords:['good','team','hard','work','leadership','communication','organized','creative','i am','i\'m'], hint:'اذكر مهاراتك: "I am a good team player"'},
-      {bot:"Great. Why do you want to work with us?", keywords:['because','i like','i want','grow','learn','company','opportunity','interested'], hint:'اشرح سبب رغبتك'},
-      {bot:"And where do you see yourself in 5 years?", keywords:['manager','leader','grow','senior','learn','develop','position','expert'], hint:'تحدث عن طموحك'},
-      {bot:"Do you have any questions for me?", keywords:['yes','team','culture','when','salary','start','training','could you'], hint:'اسأل سؤالاً'},
-      {bot:"Excellent. We'll be in touch soon. Thank you for your time!", keywords:[], final:true}
-    ]
-  },
-  {
-    id:'airport', title:'في المطار', emoji:'✈️', level:'متوسط', xp:80, coins:20,
-    desc:'تحقق من حجزك واطلب معلومات رحلتك',
-    steps:[
-      {bot:"Good evening! Passport and ticket, please.", keywords:['here','sure','passport','ticket','here you'], hint:'قدّم وثائقك: "Here you are"'},
-      {bot:"Thank you. Are you checking any bags today?", keywords:['yes','no','one','two','bag','suitcase','three'], hint:'أجب: "Yes, one bag" أو "No"'},
-      {bot:"Alright. Would you prefer a window or aisle seat?", keywords:['window','aisle','middle'], hint:'اختر مقعدك'},
-      {bot:"Your gate is B12. Boarding starts at 8:30 PM. Any questions?", keywords:['no','yes','where','when','gate','time','thank'], hint:'اسأل أو أكد'},
-      {bot:"Have a safe flight! Enjoy your trip.", keywords:[], final:true}
-    ]
-  }
-];
-
-const PLANS = [
-  {id:'free', name:'مجاني', price:0, period:'', features:['3 مهام يومياً','محادثة كتابية','تصحيح أساسي'], limit:3},
-  {id:'plus', name:'Plus', price:39, period:'/شهر', popular:true, features:['10 مهام يومياً','محادثة صوتية','تحليل النطق','بدون إعلانات'], limit:10},
-  {id:'pro', name:'Pro', price:79, period:'/شهر', features:['مهام غير محدودة','محاكي مقابلات','تقارير مفصلة','شهادة معتمدة'], limit:9999}
-];
-
-/* ============ State & Storage ============ */
-let state = { currentMissionId:null, currentStepIndex:0 };
-
-function getUsers(){ return JSON.parse(localStorage.getItem('em_users')||'[]'); }
-function saveUsers(u){ localStorage.setItem('em_users', JSON.stringify(u)); }
-function getCurrentUser(){
-  const email = localStorage.getItem('em_current');
-  if(!email) return null;
-  return getUsers().find(u => u.email === email) || null;
-}
-function saveUser(user){
-  const users = getUsers();
-  const i = users.findIndex(u => u.email === user.email);
-  if(i>=0) users[i]=user; else users.push(user);
-  saveUsers(users);
-  localStorage.setItem('em_current', user.email);
-}
-function logout(){ localStorage.removeItem('em_current'); updateUserBar(); navigate('home'); }
-function checkDailyReset(user){
-  const today = new Date().toDateString();
-  if(user.dailyDate !== today){
-    user.dailyDate = today;
-    user.dailyMissionsUsed = 0;
-    saveUser(user);
-  }
-  return user;
-}
-
-/* ============ Nav ============ */
-function navigate(view){
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const el = document.getElementById('view-'+view);
-  if(el) el.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(view==='missions') renderMissions();
-  if(view==='pricing') renderPricing();
-  if(view==='profile') renderProfile();
-}
-
-/* ============ User bar ============ */
-function updateUserBar(){
-  const bar = document.getElementById('userBar');
-  const user = getCurrentUser();
-  if(!user){
-    bar.innerHTML = `
-      <div class="coins">🪙 0</div>
-      <button class="btn-primary" onclick="openAuth()">دخول / تسجيل</button>
-    `;
-  } else {
-    const initial = user.name.charAt(0).toUpperCase();
-    const planLabel = user.plan==='free'?'مجاني':user.plan==='plus'?'Plus':'Pro';
-    bar.innerHTML = `
-      <div class="coins">🪙 ${user.coins||0}</div>
-      <div class="user-chip" onclick="navigate('profile')">
-        <div class="user-avatar">${initial}</div>
-        <span>${user.name}</span>
-        <span class="small muted">(${planLabel})</span>
-      </div>
-    `;
-  }
-}
-
-/* ============ Auth ============ */
-let authMode = 'login';
-function openAuth(){ openModal('authModal'); }
-function switchAuthTab(mode){
-  authMode = mode;
-  document.getElementById('authName').style.display = mode==='signup'?'block':'none';
-  document.getElementById('tabLogin').classList.toggle('active', mode==='login');
-  document.getElementById('tabSignup').classList.toggle('active', mode==='signup');
-  document.getElementById('authTitle').textContent = mode==='login'?'تسجيل الدخول':'حساب جديد';
-  document.getElementById('authMsg').textContent = '';
-}
-function doAuth(){
-  const name = document.getElementById('authName').value.trim();
-  const email = document.getElementById('authEmail').value.trim().toLowerCase();
-  const pass = document.getElementById('authPassword').value;
-  const msg = document.getElementById('authMsg');
-  if(!email || !pass){ msg.textContent='أدخل البريد وكلمة المرور'; return; }
-  const users = getUsers();
-  if(authMode==='signup'){
-    if(!name){ msg.textContent='أدخل اسمك'; return; }
-    if(users.find(u=>u.email===email)){ msg.textContent='البريد مسجل مسبقاً'; return; }
-    const user = {
-      name, email, password: pass, plan:'free',
-      coins: 50, xp: 0, level:1, streak:0,
-      dailyDate: new Date().toDateString(), dailyMissionsUsed:0,
-      completed: [], lastMissionDate: null, createdAt: Date.now()
-    };
-    saveUser(user);
-    toast('🎉 مرحباً! حصلت على 50 ذهب هدية');
-  } else {
-    const user = users.find(u=>u.email===email);
-    if(!user || user.password !== pass){ msg.textContent='بيانات خاطئة'; return; }
-    localStorage.setItem('em_current', user.email);
-    toast(`أهلاً ${user.name} 👋`);
-  }
-  closeModal('authModal');
-  updateUserBar();
-  document.getElementById('authEmail').value='';
-  document.getElementById('authPassword').value='';
-  document.getElementById('authName').value='';
-}
-
-/* ============ Missions ============ */
-function renderMissions(){
-  const grid = document.getElementById('missionsGrid');
-  const status = document.getElementById('dailyStatus');
-  const user = getCurrentUser();
-  let limit = 3, used = 0;
-  if(user){
-    checkDailyReset(user);
-    const plan = PLANS.find(p=>p.id===user.plan) || PLANS[0];
-    limit = plan.limit;
-    used = user.dailyMissionsUsed || 0;
-    status.textContent = `استخدمت ${used} من ${limit === 9999 ? '∞' : limit} مهام اليوم • 🪙 ${user.coins} ذهب`;
-  } else {
-    status.textContent = 'سجّل دخولك لتبدأ المهام';
-  }
-  grid.innerHTML = MISSIONS.map(m => {
-    const locked = user && used >= limit;
-    return `
-      <div class="mission-card ${locked?'locked':''}" onclick="${locked?'toast(\'وصلت الحد اليومي. ارتقِ للاستمرار!\')':'startMission(\''+m.id+'\')'}">
-        <div class="mission-emoji">${m.emoji}</div>
-        <div class="mission-title">${m.title}</div>
-        <div class="mission-desc">${m.desc}</div>
-        <div class="mission-meta">
-          <span class="level-badge">${m.level}</span>
-          <div class="mission-rewards">
-            <span>🪙 +${m.coins}</span>
-            <span>⭐ +${m.xp}</span>
-          </div>
+      <!-- Canvas -->
+      <div class="canvas-wrap">
+        <div class="canvas-bar">
+          <button class="btn btn-p" onclick="exportHTML()">⬇ تصدير HTML</button>
+          <button class="btn btn-g" onclick="preview()">👁 معاينة</button>
+          <button class="btn btn-g" onclick="clearCanvas()">🗑 مسح</button>
+        </div>
+        <div class="phone">
+          <div class="screen" id="screen"></div>
         </div>
       </div>
-    `;
-  }).join('');
-}
 
-function startMission(id){
-  const user = getCurrentUser();
-  if(!user){ openAuth(); return; }
-  checkDailyReset(user);
-  const plan = PLANS.find(p=>p.id===user.plan) || PLANS[0];
-  if((user.dailyMissionsUsed||0) >= plan.limit){
-    toast('وصلت الحد اليومي. ارتقِ للاستمرار!');
-    navigate('pricing');
-    return;
-  }
-  const mission = MISSIONS.find(m=>m.id===id);
-  state.currentMissionId = id;
-  state.currentStepIndex = 0;
-  document.getElementById('playTitle').textContent = mission.title;
-  const chat = document.getElementById('chatBox');
-  chat.innerHTML = '';
-  document.getElementById('chatInput').value = '';
-  navigate('play');
-  addBotMessage(mission.steps[0].bot);
-  showHint(mission.steps[0].hint);
-  updateProgress();
-}
+      <!-- Properties -->
+      <div class="panel">
+        <h3>الخصائص</h3>
+        <div class="props" id="props">
+          <div class="empty">اختر بلوك من اللوحة<br>عشان تعدّل خصائصه</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-function addBotMessage(text){
-  const chat = document.getElementById('chatBox');
-  const el = document.createElement('div');
-  el.className = 'msg bot';
-  el.textContent = text;
-  chat.appendChild(el);
-  chat.scrollTop = chat.scrollHeight;
-}
-function addUserMessage(text){
-  const chat = document.getElementById('chatBox');
-  const el = document.createElement('div');
-  el.className = 'msg user';
-  el.textContent = text;
-  chat.appendChild(el);
-  chat.scrollTop = chat.scrollHeight;
-}
-function addCorrection(text){
-  const chat = document.getElementById('chatBox');
-  const el = document.createElement('div');
-  el.className = 'msg correct';
-  el.innerHTML = `💡 <strong>تلميح:</strong> ${text}`;
-  chat.appendChild(el);
-  chat.scrollTop = chat.scrollHeight;
-}
-function showHint(text){
-  const bar = document.getElementById('hintBar');
-  if(!text){ bar.style.display='none'; return; }
-  bar.style.display='block';
-  bar.innerHTML = `💡 <strong>جرّب:</strong> ${text}`;
-}
-function updateProgress(){
-  const mission = MISSIONS.find(m=>m.id===state.currentMissionId);
-  if(!mission) return;
-  const pct = (state.currentStepIndex / (mission.steps.length-1)) * 100;
-  document.getElementById('playProgress').style.width = Math.min(pct,100)+'%';
-}
+<section id="features">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>ليش بلوك بيلدر؟</h2>
+      <p>مبني للسوق العربي، مو مترجم من الإنجليزي.</p>
+    </div>
+    <div class="grid3">
+      <div class="feat"><div class="ic">🧩</div><h3>سحب وإفلات</h3><p>رتب الصفحة زي ما تبي بالسحب. كل بلوك تقدر تحركه فوق أو تحت بضغطة.</p></div>
+      <div class="feat"><div class="ic">🎨</div><h3>تحكم كامل</h3><p>ألوان، محاذاة، حجم الخط، ونصوص — كلها من لوحة الخصائص بدون كود.</p></div>
+      <div class="feat"><div class="ic">📱</div><h3>متوافق مع الجوال</h3><p>المعاينة على إطار جوال مباشرة، والموقع النهائي يشتغل على كل شاشة.</p></div>
+      <div class="feat"><div class="ic">⬇️</div><h3>تصدير HTML</h3><p>ملف واحد جاهز تنشره على أي استضافة. ملكك بالكامل، بدون قيود.</p></div>
+      <div class="feat"><div class="ic">⚡</div><h3>سريع</h3><p>ما يحتاج تثبيت ولا حساب. افتح وابدأ في نفس الثانية.</p></div>
+      <div class="feat"><div class="ic">🔒</div><h3>بياناتك عندك</h3><p>ما نرفع شيء على سيرفر. كل شي يصير في متصفحك.</p></div>
+    </div>
+  </div>
+</section>
 
-function sendMsg(){
-  const input = document.getElementById('chatInput');
-  const text = input.value.trim();
-  if(!text) return;
-  const user = getCurrentUser();
-  if(!user){ openAuth(); return; }
-  const mission = MISSIONS.find(m=>m.id===state.currentMissionId);
-  const step = mission.steps[state.currentStepIndex];
-  addUserMessage(text);
-  input.value = '';
-  const lower = text.toLowerCase();
-  const matched = step.keywords.some(k => lower.includes(k));
-
-  if(matched){
-    const nextIdx = state.currentStepIndex + 1;
-    if(nextIdx >= mission.steps.length){
-      completeMission(mission, user);
-    } else {
-      state.currentStepIndex = nextIdx;
-      updateProgress();
-      setTimeout(()=>{
-        addBotMessage(mission.steps[nextIdx].bot);
-        showHint(mission.steps[nextIdx].hint || '');
-      }, 450);
-    }
-  } else {
-    setTimeout(()=> addCorrection(step.hint), 450);
-  }
-}
-
-function completeMission(mission, user){
-  user.dailyMissionsUsed = (user.dailyMissionsUsed||0) + 1;
-  user.coins = (user.coins||0) + mission.coins;
-  user.xp = (user.xp||0) + mission.xp;
-  user.completed = user.completed || [];
-  user.completed.push({id: mission.id, date: Date.now()});
-  const today = new Date().toDateString();
-  const yesterday = new Date(Date.now()-86400000).toDateString();
-  if(user.lastMissionDate !== today){
-    user.streak = (user.lastMissionDate===yesterday) ? (user.streak||0)+1 : 1;
-    user.lastMissionDate = today;
-  }
-  user.level = Math.floor((user.xp||0)/200) + 1;
-  saveUser(user);
-  updateUserBar();
-
-  document.getElementById('rewardDetails').innerHTML = `
-    <div class="reward-row"><span>🪙 ذهب</span><strong>+${mission.coins}</strong></div>
-    <div class="reward-row"><span>⭐ XP</span><strong>+${mission.xp}</strong></div>
-    <div class="reward-row"><span>🔥 سلسلة</span><strong>${user.streak} أيام</strong></div>
-    <div class="reward-row"><span>📊 المستوى</span><strong>${user.level}</strong></div>
-  `;
-  openModal('rewardModal');
-  setTimeout(()=> addBotMessage(mission.steps[mission.steps.length-1].bot), 100);
-}
-
-function exitMission(){
-  state.currentMissionId = null;
-  navigate('missions');
-}
-
-/* ============ Pricing ============ */
-function renderPricing(){
-  const grid = document.getElementById('pricingGrid');
-  const user = getCurrentUser();
-  grid.innerHTML = PLANS.map(p=>{
-    const isCurrent = user && user.plan === p.id;
-    return `
-      <div class="price-card ${p.popular?'popular':''}">
-        ${p.popular?'<div class="popular-tag">الأكثر شعبية</div>':''}
-        <div class="price-name">${p.name}</div>
-        <div class="price-amount">${p.price===0?'مجاناً':p.price+' ر.س'}</div>
-        <div class="price-period">${p.period||'للأبد'}</div>
-        <ul class="price-features">
-          ${p.features.map(f=>`<li>${f}</li>`).join('')}
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>الأسعار</h2>
+      <p>ابدأ مجانًا، وارقِّ لما تحتاج.</p>
+    </div>
+    <div class="grid-price">
+      <div class="price">
+        <h3>مجاني</h3>
+        <div class="amt">٠ <small>ريال</small></div>
+        <ul>
+          <li>كل البلوكات</li>
+          <li>معاينة فورية</li>
+          <li>تصدير HTML</li>
+          <li>بدون حساب</li>
         </ul>
-        ${isCurrent
-          ? '<button class="btn-ghost btn-block" disabled>خطتك الحالية</button>'
-          : `<button class="btn-${p.popular?'gold':'primary'} btn-block" onclick="subscribe('${p.id}')">${p.price===0?'ابدأ مجاناً':'اشترك الآن'}</button>`
-        }
+        <button class="btn btn-g" onclick="scrollToBuilder()">ابدأ الآن</button>
       </div>
-    `;
-  }).join('');
+      <div class="price hot">
+        <h3>احترافي</h3>
+        <div class="amt">٤٩ <small>ريال / شهر</small></div>
+        <ul>
+          <li>قوالب جاهزة إضافية</li>
+          <li>حفظ المشاريع</li>
+          <li>تصدير PWA (تثبيت كتطبيق)</li>
+          <li>دعم أولوية بالعربي</li>
+        </ul>
+        <button class="btn btn-p" onclick="toast('قريبًا — سجّل اهتمامك')">اشترك</button>
+      </div>
+      <div class="price">
+        <h3>أعمال</h3>
+        <div class="amt">١٩٩ <small>ريال / شهر</small></div>
+        <ul>
+          <li>كل ميزات الاحترافي</li>
+          <li>ربط الدفع (مدى / Apple Pay)</li>
+          <li>ربط واتساب بزنس</li>
+          <li>عضو فريق واحد</li>
+        </ul>
+        <button class="btn btn-g" onclick="toast('قريبًا — سجّل اهتمامك')">تواصل معنا</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">بلوك بيلدر © 2026 — صُنع بالعربي، للسوق العربي.</div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ============ البيانات ============ */
+const TYPES = {
+  h1:      {name:'عنوان',      ic:'H',  def:{text:'عنوان رئيسي',   color:'#0f172a', bg:'#ffffff', align:'right', size:28}},
+  p:       {name:'فقرة',       ic:'¶',  def:{text:'اكتب فقرتك هنا. حرّك البلوكات كيف ما تبي.', color:'#475569', bg:'#ffffff', align:'right', size:16}},
+  btn:     {name:'زر',         ic:'▬',  def:{text:'اضغط هنا',      color:'#ffffff', bg:'#00b894', align:'center', size:16}},
+  img:     {name:'صورة',       ic:'▣',  def:{text:'https://picsum.photos/seed/app/600/300', color:'#0f172a', bg:'#ffffff', align:'center', size:16}},
+  input:   {name:'حقل إدخال',  ic:'▤',  def:{text:'اكتب اسمك...',  color:'#0f172a', bg:'#f1f5f9', align:'right', size:15}},
+  divider: {name:'فاصل',       ic:'—',  def:{text:'', color:'#e2e8f0', bg:'#ffffff', align:'center', size:16}},
+  spacer:  {name:'مسافة',      ic:'␣',  def:{text:'', color:'#000000', bg:'#ffffff', align:'center', size:32}}
+};
+
+let blocks = [];
+let selected = null;
+let uid = 0;
+
+/* ============ أدوات ============ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function scrollToBuilder(){
+  document.getElementById('builder').scrollIntoView({behavior:'smooth'});
 }
 
-function subscribe(planId){
-  const user = getCurrentUser();
-  if(!user){ openAuth(); return; }
-  if(planId === 'free'){
-    user.plan = 'free'; saveUser(user); updateUserBar(); renderPricing();
-    toast('تم التبديل للخطة المجانية');
+/* ============ بناء اللوحة ============ */
+function buildPalette(){
+  const p = $('palette');
+  p.innerHTML = '';
+  Object.entries(TYPES).forEach(([key, t]) => {
+    const el = document.createElement('div');
+    el.className = 'p-item';
+    el.draggable = true;
+    el.innerHTML = `<span class="ic">${t.ic}</span>${t.name}`;
+    el.addEventListener('click', () => addBlock(key));
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('type', key);
+      e.dataTransfer.effectAllowed = 'copy';
+    });
+    p.appendChild(el);
+  });
+}
+
+/* ============ إضافة بلوك ============ */
+function addBlock(type){
+  const t = TYPES[type];
+  blocks.push({ id: ++uid, type, ...JSON.parse(JSON.stringify(t.def)) });
+  selected = blocks[blocks.length-1].id;
+  render();
+}
+
+/* ============ رسم المحتوى داخل الشاشة ============ */
+function renderInner(b){
+  const st = `text-align:${b.align};color:${b.color};`;
+  switch(b.type){
+    case 'h1':
+      return `<h1 style="${st}font-size:${b.size}px;font-weight:800;margin:0;line-height:1.35">${esc(b.text)}</h1>`;
+    case 'p':
+      return `<p style="${st}font-size:${b.size}px;margin:0;line-height:1.8">${esc(b.text)}</p>`;
+    case 'btn':
+      return `<div style="text-align:${b.align}">
+        <span style="display:inline-block;background:${b.bg};color:${b.color};font-size:${b.size}px;
+        padding:12px 30px;border-radius:11px;font-weight:700">${esc(b.text)}</span></div>`;
+    case 'img':
+      return `<img src="${esc(b.text)}" style="width:100%;border-radius:12px;display:block"
+        onerror="this.style.opacity=.25;this.style.height='90px';this.style.background='#e2e8f0'">`;
+    case 'input':
+      return `<div style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid #d8e0ec;
+        background:${b.bg};color:${b.color};font-size:${b.size}px;text-align:${b.align}">${esc(b.text)}</div>`;
+    case 'divider':
+      return `<hr style="border:none;border-top:2px solid ${b.color};margin:0">`;
+    case 'spacer':
+      return `<div style="height:${b.size}px"></div>`;
+    default:
+      return '';
+  }
+}
+
+/* ============ رسم اللوحة ============ */
+function render(){
+  const screen = $('screen');
+  screen.innerHTML = '';
+
+  blocks.forEach((b, i) => {
+    const item = document.createElement('div');
+    item.className = 'c-item' + (selected === b.id ? ' sel' : '');
+    item.draggable = true;
+    item.dataset.i = i;
+    item.innerHTML = renderInner(b);
+
+    item.addEventListener('click', e => {
+      e.stopPropagation();
+      selected = b.id;
+      render();
+    });
+
+    item.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('move', i);
+      e.dataTransfer.effectAllowed = 'move';
+      item.classList.add('drag');
+    });
+    item.addEventListener('dragend', () => item.classList.remove('drag'));
+
+    item.addEventListener('dragover', e => e.preventDefault());
+    item.addEventListener('drop', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const from = e.dataTransfer.getData('move');
+      if(from !== ''){
+        const fromI = parseInt(from);
+        const toI = parseInt(item.dataset.i);
+        const [moved] = blocks.splice(fromI, 1);
+        blocks.splice(toI, 0, moved);
+        render();
+      }
+    });
+
+    screen.appendChild(item);
+  });
+
+  renderProps();
+}
+
+/* ============ استقبال السحب على الشاشة الفارغة ============ */
+$('screen').addEventListener('dragover', e => e.preventDefault());
+$('screen').addEventListener('drop', e => {
+  e.preventDefault();
+  const type = e.dataTransfer.getData('type');
+  if(type && TYPES[type]) addBlock(type);
+});
+$('screen').addEventListener('click', () => { selected = null; render(); });
+
+/* ============ لوحة الخصائص ============ */
+function renderProps(){
+  const box = $('props');
+  const b = blocks.find(x => x.id === selected);
+
+  if(!b){
+    box.innerHTML = '<div class="empty">اختر بلوك من اللوحة<br>عشان تعدّل خصائصه</div>';
     return;
   }
-  const plan = PLANS.find(p=>p.id===planId);
-  document.getElementById('paySummary').textContent = `خطة ${plan.name} — ${plan.price} ر.س${plan.period}`;
-  document.getElementById('payModal').dataset.plan = planId;
-  openModal('payModal');
-}
 
-function confirmPay(){
-  const planId = document.getElementById('payModal').dataset.plan;
-  const user = getCurrentUser();
-  if(!user){ closeModal('payModal'); openAuth(); return; }
-  const plan = PLANS.find(p=>p.id===planId);
-  // simulate
-  user.plan = planId;
-  user.coins = (user.coins||0) + 100; // bonus
-  user.subscribedAt = Date.now();
-  saveUser(user);
-  updateUserBar();
-  closeModal('payModal');
-  toast(`🎉 تم تفعيل خطة ${plan.name}! +100 ذهب مكافأة`);
-  renderPricing();
-}
+  const hasText = !['divider','spacer'].includes(b.type);
+  const textLabel = b.type === 'img' ? 'رابط الصورة' : (b.type === 'input' ? 'نص الحقل' : 'النص');
 
-/* ============ Profile ============ */
-function renderProfile(){
-  const el = document.getElementById('profileContent');
-  const user = getCurrentUser();
-  if(!user){
-    el.innerHTML = `
-      <div class="section-head center">
-        <h2>حسابك</h2>
-        <p class="muted">سجّل دخولك لعرض تقدمك</p>
-        <button class="btn-primary btn-lg" style="margin-top:20px" onclick="openAuth()">دخول / تسجيل</button>
-      </div>`;
-    return;
-  }
-  checkDailyReset(user);
-  const plan = PLANS.find(p=>p.id===user.plan) || PLANS[0];
-  const completedCount = (user.completed||[]).length;
-  const uniqueCount = new Set((user.completed||[]).map(c=>c.id)).size;
-  el.innerHTML = `
-    <div class="section-head">
-      <h2>أهلاً ${user.name} 👋</h2>
-      <p class="muted">${user.email}</p>
+  box.innerHTML = `
+    ${hasText ? `
+      <div class="field">
+        <label>${textLabel}</label>
+        <textarea id="f-text" rows="3">${esc(b.text)}</textarea>
+      </div>` : ''}
+
+    <div class="field">
+      <label>${b.type==='btn'||b.type==='input'?'لون الخلفية':'لون الخط / الحد'}</label>
+      <input type="color" id="f-bg" value="${b.bg}">
     </div>
-    <div class="profile-grid">
-      <div class="stat-card"><div class="stat-label">🪙 الذهب</div><div class="stat-value">${user.coins||0}</div></div>
-      <div class="stat-card"><div class="stat-label">⭐ XP</div><div class="stat-value">${user.xp||0}</div></div>
-      <div class="stat-card"><div class="stat-label">📊 المستوى</div><div class="stat-value">${user.level||1}</div></div>
-      <div class="stat-card"><div class="stat-label">🔥 السلسلة</div><div class="stat-value">${user.streak||0}</div></div>
-      <div class="stat-card"><div class="stat-label">✅ مهام مكتملة</div><div class="stat-value">${completedCount}</div></div>
+
+    <div class="field">
+      <label>لون النص</label>
+      <input type="color" id="f-color" value="${b.color}">
     </div>
-    <div class="profile-section">
-      <h3>خطتك الحالية</h3>
-      <p><span class="plan-badge ${plan.id!=='free'?'gold':''}">${plan.name}</span>
-      ${plan.id==='free'?'<span class="muted">ارتقِ للاستفادة من مهام أكثر</span>':''}</p>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn-primary" onclick="navigate('pricing')">تغيير الخطة</button>
-        <button class="btn-ghost" onclick="logout()">تسجيل الخروج</button>
+
+    <div class="field">
+      <label>المحاذاة</label>
+      <div class="align-btns">
+        <button data-a="right"  class="${b.align==='right'?'on':''}">يمين</button>
+        <button data-a="center" class="${b.align==='center'?'on':''}">وسط</button>
+        <button data-a="left"   class="${b.align==='left'?'on':''}">يسار</button>
       </div>
     </div>
-    <div class="profile-section">
-      <h3>الإنجازات</h3>
-      <p class="muted">أكملت ${uniqueCount} من ${MISSIONS.length} مهمة فريدة</p>
-      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
-        ${MISSIONS.map(m=>{
-          const done = (user.completed||[]).some(c=>c.id===m.id);
-          return `<div style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.02);border-radius:8px">
-            <span>${m.emoji} ${m.title}</span>
-            <span>${done?'✅ مكتملة':'🔒 لم تُنجز'}</span>
-          </div>`;
-        }).join('')}
-      </div>
+
+    <div class="field">
+      <label>${b.type==='spacer'?'الارتفاع':'حجم الخط'}: <span id="sizeVal">${b.size}</span>px</label>
+      <input type="range" id="f-size" min="10" max="72" value="${b.size}">
+    </div>
+
+    <div class="props-actions">
+      <button onclick="move(-1)">↑ فوق</button>
+      <button onclick="move(1)">↓ تحت</button>
+      <button class="del" onclick="removeSel()">حذف</button>
     </div>
   `;
-}
 
-/* ============ Modals & Toast ============ */
-function openModal(id){ document.getElementById(id).classList.add('show'); }
-function closeModal(id){ document.getElementById(id).classList.remove('show'); }
-function toast(msg){
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(()=> el.classList.remove('show'), 3000);
-}
-function fmtCard(el){
-  let v = el.value.replace(/\D/g,'').slice(0,16);
-  el.value = v.replace(/(\d{4})(?=\d)/g,'$1 ');
-}
-
-/* Close modal on backdrop click */
-document.querySelectorAll('.modal').forEach(m=>{
-  m.addEventListener('click', e=>{
-    if(e.target === m) m.classList.remove('show');
+  if(hasText){
+    $('f-text').addEventListener('input', e => {
+      b.text = e.target.value;
+      updateCanvasOnly();
+    });
+  }
+  $('f-bg').addEventListener('input', e => { b.bg = e.target.value; updateCanvasOnly(); });
+  $('f-color').addEventListener('input', e => { b.color = e.target.value; updateCanvasOnly(); });
+  $('f-size').addEventListener('input', e => {
+    b.size = parseInt(e.target.value);
+    $('sizeVal').textContent = b.size;
+    updateCanvasOnly();
   });
-});
+  box.querySelectorAll('.align-btns button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      b.align = btn.dataset.a;
+      render();
+    });
+  });
+}
 
-/* ============ Init ============ */
-updateUserBar();
-renderMissions();
+function updateCanvasOnly(){
+  const screen = $('screen');
+  blocks.forEach((b, i) => {
+    const el = screen.children[i];
+    if(el) el.innerHTML = renderInner(b);
+  });
+}
+
+function move(dir){
+  const i = blocks.findIndex(x => x.id === selected);
+  const j = i + dir;
+  if(i < 0 || j < 0 || j >= blocks.length) return;
+  [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+  render();
+}
+
+function removeSel(){
+  blocks = blocks.filter(x => x.id !== selected);
+  selected = null;
+  render();
+}
+
+function clearCanvas(){
+  if(!blocks.length) return;
+  if(!confirm('متأكد تبي تمسح كل شيء؟')) return;
+  blocks = [];
+  selected = null;
+  render();
+}
+
+/* ============ التصدير ============ */
+function exportBlock(b){
+  const st = `text-align:${b.align};color:${b.color};`;
+  switch(b.type){
+    case 'h1':
+      return `  <h1 style="${st}font-size:${b.size}px;font-weight:800;margin:0 0 16px;line-height:1.35">${esc(b.text)}</h1>`;
+    case 'p':
+      return `  <p style="${st}font-size:${b.size}px;margin:0 0 16px;line-height:1.8">${esc(b.text)}</p>`;
+    case 'btn':
+      return `  <div style="text-align:${b.align};margin:0 0 16px">
+    <button style="background:${b.bg};color:${b.color};font-size:${b.size}px;border:none;
+      padding:12px 30px;border-radius:11px;font-weight:700;font-family:inherit;cursor:pointer">${esc(b.text)}</button>
+  </div>`;
+    case 'img':
+      return `  <img src="${esc(b.text)}" alt="" style="width:100%;border-radius:12px;display:block;margin:0 0 16px">`;
+    case 'input':
+      return `  <input placeholder="${esc(b.text)}" style="width:100%;box-sizing:border-box;padding:12px 14px;
+    border-radius:10px;border:1px solid #d8e0ec;background:${b.bg};color:${b.color};
+    font-size:${b.size}px;font-family:inherit;text-align:${b.align};margin:0 0 16px">`;
+    case 'divider':
+      return `  <hr style="border:none;border-top:2px solid ${b.color};margin:16px 0">`;
+    case 'spacer':
+      return `  <div style="height:${b.size}px"></div>`;
+    default:
+      return '';
+  }
+}
+
+function buildDocument(){
+  const body = blocks.map(exportBlock).join('\n');
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+  .container{max-width:640px;margin:0 auto;padding:32px 20px;background:#fff;min-height:100vh}
+</style>
+</head>
+<body>
+<div class="container">
+${body}
+</div>
+</body>
+</html>`;
+}
+
+function exportHTML(){
+  if(!blocks.length){ toast('أضف بلوك أولاً'); return; }
+  const html = buildDocument();
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'my-site.html';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('تم تصدير الموقع ✓');
+}
+
+function preview(){
+  if(!blocks.length){ toast('أضف بلوك أولاً'); return; }
+  const w = window.open('', '_blank');
+  w.document.write(buildDocument());
+  w.document.close();
+}
+
+/* ============ تشغيل ============ */
+buildPalette();
+
+/* بلوكات ترحيبية */
+blocks = [
+  { id: ++uid, type:'h1', ...JSON.parse(JSON.stringify(TYPES.h1.def)), text:'مرحباً بك 👋' },
+  { id: ++uid, type:'p',  ...JSON.parse(JSON.stringify(TYPES.p.def)) },
+  { id: ++uid, type:'btn', ...JSON.parse(JSON.stringify(TYPES.btn.def)), text:'ابدأ الآن' }
+];
+render();
 </script>
 </body>
 </html>
