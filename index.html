@@ -6,27 +6,25 @@
 <meta name="theme-color" content="#0f172a"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="description" content="منصة مساندة للقرار السريري للممارسين الصحيين في السعودية — مراجع معتمدة، تعمل بدون إنترنت، متوافقة مع بروتوكولات المنشآت."/>
 <title>Pocket Nurse — منصة القرار السريري</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230284c7'/%3E%3Cpath d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z' fill='%23fff'/%3E%3C/svg%3E"/>
 <style>
-:root{--bg:#0b1120;--sf:#1e293b;--sfa:#162033;--bd:#334155;--tx:#f8fafc;--mt:#94a3b8;--pr:#38bdf8;--prd:#0284c7;--dg:#ef4444;--dgb:rgba(239,68,68,.15);--ok:#10b981;--wn:#f59e0b;--rd:16px}
+:root{--bg:#0b1120;--sf:#1e293b;--sfa:#162033;--bd:#334155;--tx:#f8fafc;--mt:#94a3b8;--pr:#38bdf8;--prd:#0284c7;--dg:#ef4444;--dgb:rgba(239,68,68,.15);--ok:#10b981;--wn:#f59e0b;--rd:14px}
 body.light{--bg:#f1f5f9;--sf:#fff;--sfa:#f8fafc;--bd:#cbd5e1;--tx:#0f172a;--mt:#64748b;--prd:#0369a1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:88px;line-height:1.5;transition:background .25s}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:88px;line-height:1.5}
 body.ltr{direction:ltr}
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;flex:0 0 auto}
 .brand h1{margin:0;font-size:.98rem;font-weight:800}
-.brand span{font-size:.66rem;color:var(--pr);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.brand span{font-size:.66rem;color:var(--pr);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .hacts{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .icon-btn{background:var(--sf);border:1px solid var(--bd);color:var(--tx);border-radius:9px;width:34px;height:34px;font-size:.95rem;cursor:pointer;display:grid;place-items:center}
-.cb-btn{background:var(--dg);color:#fff;border:none;border-radius:999px;padding:7px 10px;font-weight:800;font-size:.72rem;cursor:pointer;box-shadow:0 0 14px rgba(239,68,68,.45);animation:pl 2s infinite;white-space:nowrap}
+.cb-btn{background:var(--dg);color:#fff;border:none;border-radius:999px;padding:7px 10px;font-weight:800;font-size:.72rem;cursor:pointer;white-space:nowrap;animation:pl 2s infinite}
 @keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
 main{max-width:720px;margin:0 auto;padding:14px}
-.view{display:none;animation:fi .2s}.view.active{display:block}
-@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.view{display:none}.view.active{display:block}
 .card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rd);padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 10px;font-size:.98rem;color:var(--pr)}
 label{display:block;font-size:.8rem;color:var(--mt);margin-bottom:4px;font-weight:600}
@@ -48,14 +46,14 @@ body.ltr .res{border-right:0;border-left:4px solid var(--pr)}
 .pills::-webkit-scrollbar{display:none}
 .pill{background:var(--sf);border:1px solid var(--bd);color:var(--mt);padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
 .pill.active{background:var(--pr);color:#0b1120;border-color:var(--pr)}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px env(safe-area-inset-bottom,8px)}
-.nv{background:none;border:none;color:var(--mt);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;font-weight:700;cursor:pointer;padding:3px 0;font-family:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--bg);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px}
+.nv{background:none;border:none;color:var(--mt);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.6rem;font-weight:700;cursor:pointer;padding:3px 0;font-family:inherit}
 .nv.active{color:var(--pr)}
-.nv .ic{font-size:1.15rem}
-.mbd{display:none;position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.9);backdrop-filter:blur(6px);padding:14px;overflow-y:auto}
+.nv .ic{font-size:1.1rem}
+.mbd{display:none;position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.9);padding:14px;overflow-y:auto}
 .mbd.open{display:flex;align-items:center;justify-content:center}
 .mcd{width:100%;max-width:480px;background:var(--sf);border:2px solid var(--dg);border-radius:18px;padding:16px}
-.tm-d{font-size:2.4rem;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;background:var(--dgb);border-radius:12px;padding:10px;margin:8px 0}
+.tm-d{font-size:2.4rem;font-weight:900;text-align:center;background:var(--dgb);border-radius:12px;padding:10px;margin:8px 0}
 .log{max-height:150px;overflow-y:auto;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:.78rem;margin-top:8px}
 .alert{border-radius:10px;padding:10px 12px;font-size:.8rem;margin:8px 0;line-height:1.6}
 .a-dg{background:rgba(239,68,68,.1);border:1px solid rgba(248,113,113,.35);border-right:4px solid #ef4444}
@@ -68,7 +66,6 @@ body.ltr .alert{border-right:0;border-left:4px solid}
 .arow label{margin-bottom:0}.arow select{margin-bottom:0}
 .src-note{font-size:.68rem;color:var(--mt);margin-top:8px;padding:6px 8px;background:var(--bg);border-radius:6px;line-height:1.5}
 .fa-hero{background:linear-gradient(135deg,#10243b,#172554 70%,#123047);border:1px solid #28506c;border-radius:20px;padding:16px;margin-bottom:12px}
-body.light .fa-hero{background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeafe);border-color:#93c5fd}
 .fa-ht{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .fa-k{font-size:.64rem;letter-spacing:1.2px;color:#7dd3fc;font-weight:900}
 .fa-hero h2{font-size:1.15rem;margin:4px 0 6px}
@@ -84,10 +81,10 @@ body.light .fa-hero{background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeaf
 .fa-note{background:rgba(14,165,233,.08);border:1px solid rgba(56,189,248,.28);border-right:4px solid #38bdf8;border-radius:12px;padding:11px 12px;margin-bottom:14px}
 .fa-note strong{color:var(--pr);font-size:.85rem}
 .fa-note p{margin:4px 0 0;color:var(--mt);font-size:.78rem;line-height:1.65}
-.fa-tb{position:sticky;top:60px;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);padding:8px 0;backdrop-filter:blur(12px)}
-.fa-sw{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:0 12px}
+.fa-tb{margin-bottom:8px}
+.fa-sw{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin-bottom:8px}
 .fa-sw input{border:0!important;background:transparent!important;margin:0!important;padding:11px 0!important}
-.fa-fs{display:flex;gap:6px;overflow-x:auto;padding:8px 1px 3px;scrollbar-width:none}
+.fa-fs{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .fa-fs::-webkit-scrollbar{display:none}
 .fa-fl{white-space:nowrap;border:1px solid var(--bd);border-radius:999px;background:var(--sf);color:var(--mt);padding:6px 11px;font-size:.74rem;font-weight:700;cursor:pointer;font-family:inherit}
 .fa-fl.active{background:#0c4a6e;border-color:#0ea5e9;color:#e0f2fe}
@@ -107,7 +104,7 @@ body.light .fa-hero{background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeaf
 .fa-cs h4{font-size:.86rem;margin:0}
 .fa-cs p{font-size:.72rem;color:var(--mt);margin:0;flex:1}
 .fa-cf{display:flex;justify-content:space-between;color:#7dd3fc;font-size:.68rem;font-weight:800}
-.fa-mod{display:none;position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.9);backdrop-filter:blur(7px);padding:12px;overflow-y:auto}
+.fa-mod{display:none;position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.9);padding:12px;overflow-y:auto}
 .fa-mod.open{display:flex;justify-content:center;align-items:flex-start}
 .fa-mcd{width:100%;max-width:560px;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:15px;margin:auto}
 .fa-mh{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding-bottom:11px;margin-bottom:11px}
@@ -128,7 +125,7 @@ body.light .fa-hero{background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeaf
 .empty{grid-column:1/-1;text-align:center;padding:24px 10px;color:var(--mt);background:var(--sf);border:1px dashed var(--bd);border-radius:12px}
 #loginScreen{display:none;position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0b1120 0%,#1e3a5f 100%);padding:20px;overflow-y:auto}
 #loginScreen.open{display:flex;align-items:center;justify-content:center}
-.login-card{width:100%;max-width:420px;background:var(--sf);border:2px solid var(--pr);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(2,132,199,.3)}
+.login-card{width:100%;max-width:420px;background:var(--sf);border:2px solid var(--pr);border-radius:22px;padding:22px}
 .login-logo{text-align:center;margin-bottom:12px}
 .login-logo-icon{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:inline-grid;place-items:center;font-weight:900;font-size:32px;color:#fff;margin-bottom:8px}
 .login-card h2{margin:0 0 4px;text-align:center;color:var(--pr);font-size:1.15rem}
@@ -142,31 +139,29 @@ body.light .fa-hero{background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeaf
 .ref-table td{padding:6px;border-bottom:1px solid var(--bd);color:var(--tx);line-height:1.55;font-size:.76rem}
 .ref-table .crit{color:#f87171;font-weight:700}
 .ref-note{font-size:.7rem;color:var(--mt);line-height:1.6;margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px}
-.tab-scroll{overflow-x:auto;margin:0 -6px;padding:0 6px}
+.tab-scroll{overflow-x:auto}
 .ramadan-hero{background:linear-gradient(135deg,#1e1b4b,#312e81 70%,#1e1b4b);border:1px solid #4c1d95;border-radius:20px;padding:16px;margin-bottom:12px}
-body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#ede9fe);border-color:#a78bfa}
 .ramadan-hero h2{font-size:1.15rem;margin:4px 0 6px}
 .ramadan-hero p{font-size:.82rem;color:var(--mt);margin:0}
 .ramadan-card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:10px}
-.ramadan-card h3{font-size:.9rem;color:var(--pr);margin:0 0 7px;display:flex;align-items:center;gap:6px}
+.ramadan-card h3{font-size:.9rem;color:var(--pr);margin:0 0 7px}
 .ramadan-card ul{margin:0;padding-inline-start:18px}
-.ramadan-card li{font-size:.79rem;line-height:1.7;margin:4px 0;color:var(--tx)}
+.ramadan-card li{font-size:.79rem;line-height:1.7;margin:4px 0}
 .ramadan-warn{background:rgba(239,68,68,.1);border:1px solid rgba(248,113,113,.35);border-right:4px solid #ef4444;border-radius:10px;padding:10px;margin-top:10px;font-size:.76rem;line-height:1.65;color:#fecaca}
 .emergency-grid{display:grid;gap:8px;margin-top:10px}
 .emg-item{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
 .emg-item .info{flex:1}
-.emg-item .label{font-size:.78rem;font-weight:700;color:var(--tx)}
+.emg-item .label{font-size:.78rem;font-weight:700}
 .emg-item .desc{font-size:.7rem;color:var(--mt);margin-top:2px}
 .emg-item a{background:var(--dg);color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font-weight:900;font-size:.85rem;white-space:nowrap;margin-inline-start:10px}
-.emg-item a.green{background:#059669}
-.emg-item a.blue{background:var(--prd)}
+.emg-item a.green{background:#059669}.emg-item a.blue{background:var(--prd)}
 .rass-score{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.78rem;margin-top:8px}
 .rass-score .num{font-weight:900;color:var(--pr);min-width:32px}
 .method-list{list-style:none;padding:0;margin:8px 0}
 .method-list li{padding:8px 10px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:.78rem;line-height:1.6}
 .method-list strong{color:var(--pr)}
-@media(max-width:380px){.fa-gr{grid-template-columns:1fr}.fa-em{flex-direction:column;align-items:flex-start}.fa-call{width:100%;text-align:center}.dfoot{flex-direction:column;align-items:stretch}.dfoot a{text-align:center}.g3{grid-template-columns:1fr 1fr}.arow{grid-template-columns:1fr}.brand span{max-width:100px}.emg-item{flex-direction:column;align-items:flex-start;gap:8px}.emg-item a{margin-inline-start:0;width:100%;text-align:center}}
-@media print{body{background:#fff;color:#000;padding:0}header,nav,.no-print,.pills,#loginScreen{display:none!important}.view{display:none!important}#view-sbar{display:block!important}.card{border:1px solid #cbd5e1;background:#fff;color:#000}textarea,input{border:1px solid #94a3b8;background:#fff;color:#000}}
+@media(max-width:380px){.fa-gr{grid-template-columns:1fr}.fa-em{flex-direction:column;align-items:flex-start}.fa-call{width:100%;text-align:center}.dfoot{flex-direction:column;align-items:stretch}.dfoot a{text-align:center}.g3{grid-template-columns:1fr 1fr}.arow{grid-template-columns:1fr}.brand span{max-width:100px}.emg-item{flex-direction:column;align-items:flex-start;gap:8px}.emg-item a{margin-inline-start:0;width:100%;text-align:center}nav{grid-template-columns:repeat(6,1fr)}.nv{font-size:.55rem}}
+@media print{body{background:#fff;color:#000;padding:0}header,nav,.no-print,.pills,#loginScreen{display:none!important}.view{display:none!important}#view-sbar{display:block!important}.card{border:1px solid #cbd5e1;background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -177,19 +172,19 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <div class="login-logo"><div class="login-logo-icon">+</div><h2>Pocket Nurse</h2><p class="sub">منصة القرار السريري • v6.0</p></div>
 <label>👤 اسم الممارس الصحي</label>
 <input type="text" id="loginName" placeholder="مثال: أحمد محمد العتيبي" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()"/>
-<label>🔢 الرقم الصحي (تصنيف الهيئة)</label>
+<label>🔢 الرقم الصحي</label>
 <input type="text" id="loginNum" placeholder="مثال: 12-3456789" maxlength="20" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()"/>
 <label>🏥 القسم</label>
-<select id="loginDept" onchange="if(event.key==='Enter')doLogin()">
+<select id="loginDept">
 <option value="">— اختر القسم —</option><option>الطوارئ</option><option>العناية المركزة</option><option>العناية القلبية</option><option>العناية المركزة للأطفال</option><option>العناية المركزة لحديثي الولادة</option><option>غرفة العمليات</option><option>الباطنية</option><option>الجراحية</option><option>الأطفال</option><option>النساء والولادة</option><option>الحضانة</option><option>غسيل الكلى</option><option>الأورام</option><option>النفسية</option><option>العيادات الخارجية</option><option>جراحة القلب</option><option>جراحة الأعصاب</option><option>العظام</option><option>المسالك البولية</option><option>الأنف والأذن والحنجرة</option><option>العيون</option><option>الجلدية</option><option>طب الأسرة</option><option>التأهيل الطبي</option><option>أخرى</option>
 </select>
 <div id="loginErr" style="display:none;color:#fca5a5;font-size:.78rem;background:rgba(239,68,68,.1);border:1px solid rgba(248,113,113,.3);border-radius:8px;padding:8px;margin-bottom:10px"></div>
 <button class="btn" onclick="doLogin()">🔓 دخول</button>
-<div class="login-info">🔒 <strong>الخصوصية:</strong> بياناتك تُحفظ على جهازك فقط (localStorage)، لا تُرسل لأي خادم. لا تُدخل بيانات مرضى حقيقية.</div>
+<div class="login-info">🔒 <strong>الخصوصية:</strong> بياناتك تُحفظ على جهازك فقط (localStorage). لا تُدخل بيانات مرضى حقيقية.</div>
 </div>
 </div>
 
-<!-- DISCLAIMER (UPDATED v6.0) -->
+<!-- DISCLAIMER -->
 <div id="dm" class="mbd">
 <div class="mcd" style="border-color:var(--wn)">
 <div style="text-align:center;font-size:2rem;margin-bottom:6px">⚠️</div>
@@ -218,7 +213,7 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <section id="view-drugs" class="view active">
 <div class="card">
 <h2>💊 باحث الأدوية</h2>
-<div class="alert a-in" style="font-size:.72rem"><strong>🔄 آخر تحديث للبيانات</strong><span>SFDA: تلقائي مع كل بحث • OpenFDA: يوميًا (API)</span></div>
+<div class="alert a-in" style="font-size:.72rem"><strong>🔄 آخر تحديث</strong><span>SFDA: تلقائي مع كل بحث • OpenFDA: يوميًا</span></div>
 <div class="pills"><button class="pill active" id="srcSfda" onclick="switchSrc('sfda')">🇸🇦 SFDA</button><button class="pill" id="srcOpenfda" onclick="switchSrc('openfda')">🇺🇸 OpenFDA</button></div>
 <div id="src-sfda">
 <div class="alert a-ok"><strong>✅ المصدر الأساسي — SFDA</strong><span>الأدوية المسجلة رسميًا في السعودية.</span></div>
@@ -228,83 +223,97 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <button class="pill" onclick="quickSFDA('Paracetamol')">Paracetamol</button><button class="pill" onclick="quickSFDA('Vancomycin')">Vancomycin</button><button class="pill" onclick="quickSFDA('Heparin')">Heparin</button><button class="pill" onclick="quickSFDA('Morphine')">Morphine</button><button class="pill" onclick="quickSFDA('Insulin')">Insulin</button><button class="pill" onclick="quickSFDA('Digoxin')">Digoxin</button><button class="pill" onclick="quickSFDA('Furosemide')">Furosemide</button><button class="pill" onclick="quickSFDA('Atropine')">Atropine</button>
 </div>
 <div id="sfdaR"></div>
-<div class="alert a-wn" style="margin-top:10px;font-size:.75rem"><span>⚠️ واجهة SFDA تعمل فقط من داخل السعودية. إن لم تظهر نتيجة: </span><a href="https://sfda.gov.sa/ar/drugs" target="_blank" style="color:var(--pr)">sfda.gov.sa ↗</a></div>
+<div class="alert a-wn" style="margin-top:10px;font-size:.75rem"><span>⚠️ SFDA تعمل فقط من داخل السعودية. </span><a href="https://sfda.gov.sa/ar/drugs" target="_blank" style="color:var(--pr)">sfda.gov.sa ↗</a></div>
 </div>
 <div id="src-openfda" style="display:none">
-<div class="alert a-in"><strong>ℹ️ مصدر ثانوي — US FDA</strong><span>يعرض تحذيرات الملصق الأمريكي. تحقق من SFDA وبروتوكول منشأتك.</span></div>
-<label>الاسم العلمي (إنجليزي)</label>
+<div class="alert a-in"><strong>ℹ️ مصدر ثانوي — US FDA</strong><span>تحذيرات الملصق الأمريكي.</span></div>
+<label>الاسم العلمي</label>
 <div style="display:flex;gap:6px"><input type="text" id="fdaQ" placeholder="Paracetamol" style="margin-bottom:0" onkeydown="if(event.key==='Enter')searchFDA()"/><button class="btn sm" onclick="searchFDA()">بحث</button></div>
 <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">
 <button class="pill" onclick="quickFDA('Paracetamol')">Paracetamol</button><button class="pill" onclick="quickFDA('Vancomycin')">Vancomycin</button><button class="pill" onclick="quickFDA('Heparin')">Heparin</button><button class="pill" onclick="quickFDA('Morphine')">Morphine</button><button class="pill" onclick="quickFDA('Insulin')">Insulin</button><button class="pill" onclick="quickFDA('Digoxin')">Digoxin</button><button class="pill" onclick="quickFDA('Furosemide')">Furosemide</button><button class="pill" onclick="quickFDA('Atropine')">Atropine</button>
 </div>
 <div id="fdaR"></div>
-<div class="alert a-wn" style="font-size:.72rem;margin-top:8px"><span>⚠️ تحقق دائمًا من فئة أمان الحمل/الإرضاع (FDA A/B/C/D/X + LactMed) للأدوية الموصوفة للنساء في سن الإنجاب.</span></div>
 </div>
 </div>
 <div class="card">
-<h2>⚠️ فاحص التفاعلات (قائمة محدودة)</h2>
-<div class="alert a-dg"><strong>⚠️ ليست مرجعًا سريريًا</strong><span>قائمة شائعة للتذكير. راجع الصيدلي أو أداة معتمدة (Lexicomp/Micromedex).</span></div>
+<h2>⚠️ فاحص التفاعلات</h2>
+<div class="alert a-dg"><strong>⚠️ ليست مرجعًا سريريًا</strong><span>قائمة شائعة للتذكير. راجع الصيدلي.</span></div>
 <div class="g2"><div><label>الدواء الأول</label><input type="text" id="ix1" placeholder="Warfarin"/></div><div><label>الدواء الثاني</label><input type="text" id="ix2" placeholder="Aspirin"/></div></div>
 <button class="btn btn2" onclick="checkIx()">فحص</button>
 <div id="ixR"></div>
 </div>
 </section>
 
-<!-- DECISION TOOLS (renamed from Calculators) -->
+<!-- CALCULATORS -->
 <section id="view-calc" class="view">
 <div class="pills">
-<button class="pill active" onclick="sc('iv',this)">💧 IV</button><button class="pill" onclick="sc('dose',this)">💉 Dose</button><button class="pill" onclick="sc('drip',this)">💊 Drips</button><button class="pill" onclick="sc('abg',this)">🫁 ABG</button><button class="pill" onclick="sc('gcs',this)">🧠 GCS</button><button class="pill" onclick="sc('news2',this)">📊 NEWS2</button><button class="pill" onclick="sc('qsofa',this)">🦠 qSOFA</button><button class="pill" onclick="sc('curb',this)">🫁 CURB-65</button><button class="pill" onclick="sc('chads',this)">❤️ CHA₂DS₂</button><button class="pill" onclick="sc('hasbled',this)">🩸 HAS-BLED</button><button class="pill" onclick="sc('crcl',this)">🫘 CrCl</button><button class="pill" onclick="sc('childpugh',this)">🫀 Child-Pugh</button><button class="pill" onclick="sc('bmi',this)">⚖️ BMI</button><button class="pill" onclick="sc('peds',this)">👶 Peds</button><button class="pill" onclick="sc('ins',this)">🩸 Insulin</button><button class="pill" onclick="sc('ag',this)">⚗️ AG</button><button class="pill" onclick="sc('braden',this)">🛏️ Braden</button><button class="pill" onclick="sc('morse',this)">🚶 Morse</button><button class="pill" onclick="sc('pain',this)">😣 Pain</button><button class="pill" onclick="sc('apgar',this)">👶 APGAR</button><button class="pill" onclick="sc('unit',this)">🔄 Units</button>
+<button class="pill active" onclick="sc('iv',this)">💧 IV</button>
+<button class="pill" onclick="sc('dose',this)">💉 Dose</button>
+<button class="pill" onclick="sc('drip',this)">💊 Drips</button>
+<button class="pill" onclick="sc('abg',this)">🫁 ABG</button>
+<button class="pill" onclick="sc('gcs',this)">🧠 GCS</button>
+<button class="pill" onclick="sc('news2',this)">📊 NEWS2</button>
+<button class="pill" onclick="sc('qsofa',this)">🦠 qSOFA</button>
+<button class="pill" onclick="sc('curb',this)">🫁 CURB-65</button>
+<button class="pill" onclick="sc('chads',this)">❤️ CHA₂DS₂</button>
+<button class="pill" onclick="sc('hasbled',this)">🩸 HAS-BLED</button>
+<button class="pill" onclick="sc('crcl',this)">🫘 CrCl</button>
+<button class="pill" onclick="sc('childpugh',this)">🫀 Child-Pugh</button>
+<button class="pill" onclick="sc('bmi',this)">⚖️ BMI</button>
+<button class="pill" onclick="sc('peds',this)">👶 Peds</button>
+<button class="pill" onclick="sc('ins',this)">🩸 Insulin</button>
+<button class="pill" onclick="sc('ag',this)">⚗️ AG</button>
+<button class="pill" onclick="sc('braden',this)">🛏️ Braden</button>
+<button class="pill" onclick="sc('morse',this)">🚶 Morse</button>
+<button class="pill" onclick="sc('pain',this)">😣 Pain</button>
+<button class="pill" onclick="sc('apgar',this)">👶 APGAR</button>
+<button class="pill" onclick="sc('unit',this)">🔄 Units</button>
 </div>
 
-<div id="calc-iv" class="card panel"><h2>💧 IV Flow Rate</h2><div class="g2"><div><label>الكمية (mL)</label><input type="number" id="ivV" value="1000"/></div><div><label>المدة (ساعات)</label><input type="number" id="ivH" value="8"/></div></div><label>Drop factor</label><select id="ivF"><option value="20">20 gtt/mL</option><option value="15">15 gtt/mL</option><option value="60">60 gtt/mL</option><option value="10">10 gtt/mL</option></select><button class="btn" onclick="calcIV()">احسب</button><div id="ivR"></div><div class="src-note">المصدر: معادلات IV القياسية • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-iv" class="card panel"><h2>💧 IV Flow Rate</h2><div class="g2"><div><label>الكمية (mL)</label><input type="number" id="ivV" value="1000"/></div><div><label>المدة (ساعات)</label><input type="number" id="ivH" value="8"/></div></div><label>Drop factor</label><select id="ivF"><option value="20">20 gtt/mL</option><option value="15">15 gtt/mL</option><option value="60">60 gtt/mL</option><option value="10">10 gtt/mL</option></select><button class="btn" onclick="calcIV()">احسب</button><div id="ivR"></div><div class="src-note">المصدر: IV Standard Formulas • يناير ٢٠٢٦</div></div>
 
-<div id="calc-dose" class="card panel" style="display:none"><h2>💉 Weight-Based Dose</h2><div class="g2"><div><label>الوزن (kg)</label><input type="number" id="dW" value="70"/></div><div><label>الجرعة (mg/kg)</label><input type="number" id="dR" value="15"/></div></div><div class="g2"><div><label>التركيز (mg)</label><input type="number" id="dA" value="500"/></div><div><label>الحجم (mL)</label><input type="number" id="dV" value="10"/></div></div><button class="btn" onclick="calcDose()">احسب</button><div id="dRes"></div><div class="src-note">المصدر: Dimensional Analysis • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-dose" class="card panel" style="display:none"><h2>💉 Weight-Based Dose</h2><div class="g2"><div><label>الوزن (kg)</label><input type="number" id="dW" value="70"/></div><div><label>الجرعة (mg/kg)</label><input type="number" id="dR" value="15"/></div></div><div class="g2"><div><label>التركيز (mg)</label><input type="number" id="dA" value="500"/></div><div><label>الحجم (mL)</label><input type="number" id="dV" value="10"/></div></div><button class="btn" onclick="calcDose()">احسب</button><div id="dRes"></div><div class="src-note">المصدر: Dimensional Analysis • يناير ٢٠٢٦</div></div>
 
-<div id="calc-drip" class="card panel" style="display:none"><h2>💊 Vasoactive Drips</h2><label>الدواء</label><select id="drDrug" onchange="updDr()"><option value="dopamine">Dopamine — 1600 mcg/mL</option><option value="dobutamine">Dobutamine — 1000 mcg/mL</option><option value="nitroglycerin">Nitroglycerin — 200 mcg/mL</option><option value="norepinephrine">Norepinephrine — 16 mcg/mL</option></select><div class="g2"><div><label>الجرعة (mcg/kg/min)</label><input type="number" id="drD" value="5" step="0.1"/></div><div><label>الوزن (kg)</label><input type="number" id="drW" value="70"/></div></div><div><label>التركيز (mcg/mL)</label><input type="number" id="drC" value="1600"/></div><button class="btn" onclick="calcDrip()">احسب</button><div id="drR"></div><div class="alert a-wn"><span>NTG مستقل عن الوزن — أدخل 1.</span></div><div class="src-note">المصدر: AHA/ACLS Pharmacology • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-drip" class="card panel" style="display:none"><h2>💊 Vasoactive Drips</h2><label>الدواء</label><select id="drDrug" onchange="updDr()"><option value="dopamine">Dopamine — 1600 mcg/mL</option><option value="dobutamine">Dobutamine — 1000 mcg/mL</option><option value="nitroglycerin">Nitroglycerin — 200 mcg/mL</option><option value="norepinephrine">Norepinephrine — 16 mcg/mL</option></select><div class="g2"><div><label>الجرعة (mcg/kg/min)</label><input type="number" id="drD" value="5" step="0.1"/></div><div><label>الوزن (kg)</label><input type="number" id="drW" value="70"/></div></div><div><label>التركيز (mcg/mL)</label><input type="number" id="drC" value="1600"/></div><button class="btn" onclick="calcDrip()">احسب</button><div id="drR"></div><div class="src-note">NTG مستقل عن الوزن — أدخل 1 • المصدر: AHA Pharmacology</div></div>
 
-<div id="calc-abg" class="card panel" style="display:none"><h2>🫁 ABG Analyzer</h2><div class="g3"><div><label>pH</label><input type="number" step="0.01" id="abgPh"/></div><div><label>PaCO2</label><input type="number" step="0.1" id="abgCo2"/></div><div><label>HCO3</label><input type="number" step="0.1" id="abgHco3"/></div></div><button class="btn" onclick="calcABG()">تفسير</button><div id="abgR"></div><div class="src-note">المصدر: ABG Interpretation (Simple/Compensated/Mixed) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-abg" class="card panel" style="display:none"><h2>🫁 ABG</h2><div class="g3"><div><label>pH</label><input type="number" step="0.01" id="abgPh" placeholder="7.40"/></div><div><label>PaCO2</label><input type="number" step="0.1" id="abgCo2" placeholder="40"/></div><div><label>HCO3</label><input type="number" step="0.1" id="abgHco3" placeholder="24"/></div></div><button class="btn" onclick="calcABG()">تفسير</button><div id="abgR"></div><div class="src-note">المصدر: ABG Interpretation • يناير ٢٠٢٦</div></div>
 
-<div id="calc-gcs" class="card panel" style="display:none"><h2>🧠 Glasgow Coma Scale (4-5-6)</h2><label>Eye (E)</label><select id="gcsE" onchange="calcGCS()"><option value="4">4 Spontaneous</option><option value="3">3 To speech</option><option value="2">2 To pain</option><option value="1">1 None</option></select><label>Verbal (V)</label><select id="gcsV" onchange="calcGCS()"><option value="5">5 Oriented</option><option value="4">4 Confused</option><option value="3">3 Inappropriate words</option><option value="2">2 Sounds</option><option value="1">1 None</option></select><label>Motor (M)</label><select id="gcsM" onchange="calcGCS()"><option value="6">6 Obeys</option><option value="5">5 Localizes</option><option value="4">4 Withdraws</option><option value="3">3 Decorticate</option><option value="2">2 Decerebrate</option><option value="1">1 None</option></select><div id="gcsR" class="res"><strong>GCS: 15/15</strong></div><div class="src-note">المصدر: Teasdale & Jennett (1974, updated 2014) — صيغة 4-5-6 • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-gcs" class="card panel" style="display:none"><h2>🧠 GCS (4-5-6)</h2><label>Eye</label><select id="gcsE" onchange="calcGCS()"><option value="4">4 Spontaneous</option><option value="3">3 To speech</option><option value="2">2 To pain</option><option value="1">1 None</option></select><label>Verbal</label><select id="gcsV" onchange="calcGCS()"><option value="5">5 Oriented</option><option value="4">4 Confused</option><option value="3">3 Words</option><option value="2">2 Sounds</option><option value="1">1 None</option></select><label>Motor</label><select id="gcsM" onchange="calcGCS()"><option value="6">6 Obeys</option><option value="5">5 Localizes</option><option value="4">4 Withdraws</option><option value="3">3 Decorticate</option><option value="2">2 Decerebrate</option><option value="1">1 None</option></select><div id="gcsR" class="res"><strong>GCS: 15/15</strong></div><div class="src-note">المصدر: Teasdale & Jennett (2014) • يناير ٢٠٢٦</div></div>
 
-<div id="calc-news2" class="card panel" style="display:none"><h2>📊 NEWS2</h2><div class="alert a-in"><span>≥5 عاجل • ≥7 طارئ</span></div><label>RR</label><select id="n2rr" onchange="calcN2()"><option value="0">12–20</option><option value="1">9–11</option><option value="2">21–24</option><option value="3">≤8 أو ≥25</option></select><label>SpO2</label><select id="n2sp" onchange="calcN2()"><option value="0">≥96</option><option value="1">94–95</option><option value="2">92–93</option><option value="3">≤91</option></select><label>O2</label><select id="n2o2" onchange="calcN2()"><option value="0">No</option><option value="2">Yes</option></select><label>SBP</label><select id="n2bp" onchange="calcN2()"><option value="0">111–219</option><option value="1">101–110</option><option value="2">91–100</option><option value="3">≤90 أو ≥220</option></select><label>HR</label><select id="n2hr" onchange="calcN2()"><option value="0">51–90</option><option value="1">41–50 أو 91–110</option><option value="2">111–130</option><option value="3">≤40 أو ≥131</option></select><label>ACVPU</label><select id="n2av" onchange="calcN2()"><option value="0">Alert</option><option value="3">Confusion/Voice/Pain/Unresponsive</option></select><label>Temp</label><select id="n2t" onchange="calcN2()"><option value="0">36.1–38.0</option><option value="1">35.1–36.0 أو 38.1–39.0</option><option value="2">≥39.1</option><option value="3">≤35.0</option></select><div id="n2R" class="res"><strong>NEWS2: 0</strong></div><div class="src-note">المصدر: Royal College of Physicians NEWS2 (2017) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-news2" class="card panel" style="display:none"><h2>📊 NEWS2</h2><label>RR</label><select id="n2rr" onchange="calcN2()"><option value="0">12–20</option><option value="1">9–11</option><option value="2">21–24</option><option value="3">≤8 أو ≥25</option></select><label>SpO2</label><select id="n2sp" onchange="calcN2()"><option value="0">≥96</option><option value="1">94–95</option><option value="2">92–93</option><option value="3">≤91</option></select><label>O2</label><select id="n2o2" onchange="calcN2()"><option value="0">No</option><option value="2">Yes</option></select><label>SBP</label><select id="n2bp" onchange="calcN2()"><option value="0">111–219</option><option value="1">101–110</option><option value="2">91–100</option><option value="3">≤90 أو ≥220</option></select><label>HR</label><select id="n2hr" onchange="calcN2()"><option value="0">51–90</option><option value="1">41–50 أو 91–110</option><option value="2">111–130</option><option value="3">≤40 أو ≥131</option></select><label>ACVPU</label><select id="n2av" onchange="calcN2()"><option value="0">Alert</option><option value="3">Confusion</option></select><label>Temp</label><select id="n2t" onchange="calcN2()"><option value="0">36.1–38.0</option><option value="1">35.1–36.0 أو 38.1–39.0</option><option value="2">≥39.1</option><option value="3">≤35.0</option></select><div id="n2R" class="res"><strong>NEWS2: 0</strong></div><div class="src-note">المصدر: RCP (2017) • يناير ٢٠٢٦</div></div>
 
-<!-- NEW: qSOFA -->
-<div id="calc-qsofa" class="card panel" style="display:none"><h2>🦠 qSOFA (Quick Sepsis)</h2><div class="alert a-in"><span>≥2 علامة = خطر عالٍ — افحص لتعفن الدم</span></div><label>Respiratory Rate ≥ 22/min</label><select id="qsRr" onchange="calcQSOFA()"><option value="0">No</option><option value="1">Yes</option></select><label>Systolic BP ≤ 100 mmHg</label><select id="qsBp" onchange="calcQSOFA()"><option value="0">No</option><option value="1">Yes</option></select><label>Altered Mental Status (GCS < 15)</label><select id="qsMs" onchange="calcQSOFA()"><option value="0">No</option><option value="1">Yes</option></select><div id="qsR" class="res"><strong>qSOFA: 0/3</strong> — Low risk</div><div class="src-note">المصدر: Singer et al. JAMA 2016 (Sepsis-3) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-qsofa" class="card panel" style="display:none"><h2>🦠 qSOFA</h2><div class="alert a-in"><span>≥2 = خطر عالٍ</span></div><label>RR ≥ 22</label><select id="qsRr" onchange="calcQSOFA()"><option value="0">No</option><option value="1">Yes</option></select><label>SBP ≤ 100</label><select id="qsBp" onchange="calcQSOFA()"><option value="0">No</option><option value="1">Yes</option></select><label>Altered Mental Status</label><select id="qsMs" onchange="calcQSOFA()"><option value="0">No</option><option value="1">Yes</option></select><div id="qsR" class="res"><strong>qSOFA: 0/3</strong></div><div class="src-note">المصدر: Sepsis-3 JAMA 2016 • يناير ٢٠٢٦</div></div>
 
-<!-- NEW: CURB-65 -->
-<div id="calc-curb" class="card panel" style="display:none"><h2>🫁 CURB-65 (Pneumonia)</h2><div class="alert a-in"><span>0–1: منزلي • 2: تنويم • ≥3: عالي الخطورة</span></div><label>Confusion (new onset)</label><select id="cbC" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>Urea > 7 mmol/L (BUN > 19 mg/dL)</label><select id="cbU" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>Respiratory Rate ≥ 30</label><select id="cbR" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>Blood Pressure (SBP < 90 or DBP ≤ 60)</label><select id="cbB" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>Age ≥ 65</label><select id="cbA" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><div id="cbR2" class="res"><strong>CURB-65: 0/5</strong> — Low risk</div><div class="src-note">المصدر: British Thoracic Society (BTS) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-curb" class="card panel" style="display:none"><h2>🫁 CURB-65</h2><div class="alert a-in"><span>0–1 منزلي • 2 تنويم • ≥3 عالي</span></div><label>Confusion</label><select id="cbC" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>Urea > 7 mmol/L</label><select id="cbU" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>RR ≥ 30</label><select id="cbR" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>SBP<90 or DBP≤60</label><select id="cbB" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><label>Age ≥ 65</label><select id="cbA" onchange="calcCURB()"><option value="0">No</option><option value="1">Yes</option></select><div id="cbR2" class="res"><strong>CURB-65: 0/5</strong></div><div class="src-note">المصدر: BTS • يناير ٢٠٢٦</div></div>
 
-<!-- NEW: CHA₂DS₂-VASc -->
-<div id="calc-chads" class="card panel" style="display:none"><h2>❤️ CHA₂DS₂-VASc (AF Stroke Risk)</h2><div class="alert a-in"><span>≥2 (ذكر) أو ≥3 (أنثى): يُوصى بمضاد تخثر</span></div><label>CHF</label><select id="cvC" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Hypertension</label><select id="cvH" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Age ≥ 75 (2 pts)</label><select id="cvA2" onchange="calcCHADS()"><option value="0">No</option><option value="2">Yes</option></select><label>Diabetes</label><select id="cvD" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Stroke/TIA/TE (2 pts)</label><select id="cvS2" onchange="calcCHADS()"><option value="0">No</option><option value="2">Yes</option></select><label>Vascular disease</label><select id="cvV" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Age 65–74</label><select id="cvA1" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Sex (Female)</label><select id="cvSc" onchange="calcCHADS()"><option value="0">Male</option><option value="1">Female</option></select><div id="cvR" class="res"><strong>CHA₂DS₂-VASc: 0/9</strong></div><div class="src-note">المصدر: ESC Guidelines • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-chads" class="card panel" style="display:none"><h2>❤️ CHA₂DS₂-VASc</h2><label>CHF</label><select id="cvC" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>HTN</label><select id="cvH" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Age ≥ 75 (2pts)</label><select id="cvA2" onchange="calcCHADS()"><option value="0">No</option><option value="2">Yes</option></select><label>DM</label><select id="cvD" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Stroke (2pts)</label><select id="cvS2" onchange="calcCHADS()"><option value="0">No</option><option value="2">Yes</option></select><label>Vascular</label><select id="cvV" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Age 65–74</label><select id="cvA1" onchange="calcCHADS()"><option value="0">No</option><option value="1">Yes</option></select><label>Female</label><select id="cvSc" onchange="calcCHADS()"><option value="0">Male</option><option value="1">Female</option></select><div id="cvR" class="res"><strong>CHA₂DS₂-VASc: 0/9</strong></div><div class="src-note">المصدر: ESC Guidelines • يناير ٢٠٢٦</div></div>
 
-<!-- NEW: HAS-BLED -->
-<div id="calc-hasbled" class="card panel" style="display:none"><h2>🩸 HAS-BLED (Bleeding Risk)</h2><div class="alert a-in"><span>≥3: خطر نزيف مرتفع — راجع مضاد التخثر</span></div><label>Hypertension (SBP > 160)</label><select id="hbH" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Abnormal Renal function</label><select id="hbR" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Abnormal Liver function</label><select id="hbL" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Stroke history</label><select id="hbS" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Bleeding history</label><select id="hbB" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Labile INR</label><select id="hbI" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Elderly (Age > 65)</label><select id="hbE" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Drugs or Alcohol</label><select id="hbD" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><div id="hbR2" class="res"><strong>HAS-BLED: 0/9</strong></div><div class="src-note">المصدر: Pisters et al. Chest 2010 • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-hasbled" class="card panel" style="display:none"><h2>🩸 HAS-BLED</h2><label>HTN (SBP>160)</label><select id="hbH" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Renal</label><select id="hbR" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Liver</label><select id="hbL" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Stroke</label><select id="hbS" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Bleeding</label><select id="hbB" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Labile INR</label><select id="hbI" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Elderly</label><select id="hbE" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><label>Drugs/Alcohol</label><select id="hbD" onchange="calcHASBLED()"><option value="0">No</option><option value="1">Yes</option></select><div id="hbR2" class="res"><strong>HAS-BLED: 0/9</strong></div><div class="src-note">المصدر: Pisters et al. Chest 2010 • يناير ٢٠٢٦</div></div>
 
-<div id="calc-crcl" class="card panel" style="display:none"><h2>🫘 Cockcroft-Gault CrCl</h2><div class="g3"><div><label>Age</label><input type="number" id="crA" value="65"/></div><div><label>Weight (kg)</label><input type="number" id="crW" value="70"/></div><div><label>Scr (mg/dL)</label><input type="number" step="0.01" id="crS" value="1.0"/></div></div><label>Sex</label><select id="crX"><option value="male">Male</option><option value="female">Female</option></select><button class="btn" onclick="calcCrCl()">احسب</button><div id="crR"></div><div class="src-note">المصدر: Cockcroft & Gault (1976) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-crcl" class="card panel" style="display:none"><h2>🫘 Cockcroft-Gault CrCl</h2><div class="g3"><div><label>Age</label><input type="number" id="crA" value="65"/></div><div><label>Weight (kg)</label><input type="number" id="crW" value="70"/></div><div><label>Scr (mg/dL)</label><input type="number" step="0.01" id="crS" value="1.0"/></div></div><label>Sex</label><select id="crX"><option value="male">Male</option><option value="female">Female</option></select><button class="btn" onclick="calcCrCl()">احسب</button><div id="crR"></div><div class="src-note">المصدر: Cockcroft & Gault (1976) • يناير ٢٠٢٦</div></div>
 
-<!-- NEW: Child-Pugh -->
-<div id="calc-childpugh" class="card panel" style="display:none"><h2>🫀 Child-Pugh (Liver)</h2><div class="alert a-in"><span>5–6: Class A • 7–9: Class B • 10–15: Class C</span></div><label>Bilirubin (mg/dL)</label><select id="cpBili" onchange="calcChildPugh()"><option value="1">&lt; 2</option><option value="2">2–3</option><option value="3">&gt; 3</option></select><label>Albumin (g/dL)</label><select id="cpAlb" onchange="calcChildPugh()"><option value="1">&gt; 3.5</option><option value="2">2.8–3.5</option><option value="3">&lt; 2.8</option></select><label>INR</label><select id="cpInr" onchange="calcChildPugh()"><option value="1">&lt; 1.7</option><option value="2">1.7–2.3</option><option value="3">&gt; 2.3</option></select><label>Ascites</label><select id="cpAsc" onchange="calcChildPugh()"><option value="1">None</option><option value="2">Mild</option><option value="3">Moderate/Severe</option></select><label>Encephalopathy</label><select id="cpEnc" onchange="calcChildPugh()"><option value="1">None</option><option value="2">Grade 1-2</option><option value="3">Grade 3-4</option></select><div id="cpR" class="res"><strong>Child-Pugh: 5/15</strong> — Class A</div><div class="src-note">المصدر: Pugh et al. Br J Surg 1973 • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-childpugh" class="card panel" style="display:none"><h2>🫀 Child-Pugh</h2><div class="alert a-in"><span>5–6: A • 7–9: B • 10–15: C</span></div><label>Bilirubin (mg/dL)</label><select id="cpBili" onchange="calcChildPugh()"><option value="1">&lt; 2</option><option value="2">2–3</option><option value="3">&gt; 3</option></select><label>Albumin (g/dL)</label><select id="cpAlb" onchange="calcChildPugh()"><option value="1">&gt; 3.5</option><option value="2">2.8–3.5</option><option value="3">&lt; 2.8</option></select><label>INR</label><select id="cpInr" onchange="calcChildPugh()"><option value="1">&lt; 1.7</option><option value="2">1.7–2.3</option><option value="3">&gt; 2.3</option></select><label>Ascites</label><select id="cpAsc" onchange="calcChildPugh()"><option value="1">None</option><option value="2">Mild</option><option value="3">Mod/Severe</option></select><label>Encephalopathy</label><select id="cpEnc" onchange="calcChildPugh()"><option value="1">None</option><option value="2">Grade 1-2</option><option value="3">Grade 3-4</option></select><div id="cpR" class="res"><strong>Child-Pugh: 5/15</strong> — Class A</div><div class="src-note">المصدر: Pugh et al. Br J Surg 1973 • يناير ٢٠٢٦</div></div>
 
-<div id="calc-bmi" class="card panel" style="display:none"><h2>⚖️ BMI & BSA</h2><div class="g2"><div><label>Weight (kg)</label><input type="number" id="bW" value="70"/></div><div><label>Height (cm)</label><input type="number" id="bH" value="170"/></div></div><button class="btn" onclick="calcBMI()">احسب</button><div id="bR"></div><div class="src-note">المصدر: WHO BMI Classification • BSA: Mosteller Formula • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-bmi" class="card panel" style="display:none"><h2>⚖️ BMI & BSA</h2><div class="g2"><div><label>Weight (kg)</label><input type="number" id="bW" value="70"/></div><div><label>Height (cm)</label><input type="number" id="bH" value="170"/></div></div><button class="btn" onclick="calcBMI()">احسب</button><div id="bR"></div><div class="src-note">WHO BMI + Mosteller BSA • يناير ٢٠٢٦</div></div>
 
-<div id="calc-peds" class="card panel" style="display:none"><h2>👶 Pediatric Reference</h2><div class="g2"><div><label>Age (years)</label><input type="number" id="pA" value="3" step="0.1"/></div><div><label>Weight (optional)</label><input type="number" id="pW" placeholder="auto"/></div></div><button class="btn" onclick="calcPeds()">احسب</button><div id="pR"></div><div class="src-note">المصدر: APLS 6th Edition • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-peds" class="card panel" style="display:none"><h2>👶 Pediatric</h2><div class="g2"><div><label>Age (years)</label><input type="number" id="pA" value="3" step="0.1"/></div><div><label>Weight (optional)</label><input type="number" id="pW" placeholder="auto"/></div></div><button class="btn" onclick="calcPeds()">احسب</button><div id="pR"></div><div class="src-note">APLS 6th Ed • يناير ٢٠٢٦</div></div>
 
-<div id="calc-ins" class="card panel" style="display:none"><h2>🩸 Insulin Sliding</h2><label>Glucose (mg/dL)</label><input type="number" id="insB" value="220"/><button class="btn" onclick="calcIns()">احسب</button><div id="insR"></div><div class="alert a-wn"><span>نموذج عام — استخدم بروتوكول منشأتك.</span></div><div class="src-note">المصدر: ADA Standards of Care 2025 • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-ins" class="card panel" style="display:none"><h2>🩸 Insulin Sliding</h2><label>Glucose (mg/dL)</label><input type="number" id="insB" value="220"/><button class="btn" onclick="calcIns()">احسب</button><div id="insR"></div><div class="alert a-wn"><span>نموذج عام — استخدم بروتوكول منشأتك.</span></div><div class="src-note">ADA Standards 2025 • يناير ٢٠٢٦</div></div>
 
-<div id="calc-ag" class="card panel" style="display:none"><h2>⚗️ Anion Gap</h2><div class="g3"><div><label>Na</label><input type="number" id="agN" value="140"/></div><div><label>Cl</label><input type="number" id="agC" value="102"/></div><div><label>HCO3</label><input type="number" id="agH" value="24"/></div></div><button class="btn" onclick="calcAG()">احسب</button><div id="agR"></div><div class="src-note">المصدر: Standard Acid-Base (MUDPILES) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-ag" class="card panel" style="display:none"><h2>⚗️ Anion Gap</h2><div class="g3"><div><label>Na</label><input type="number" id="agN" value="140"/></div><div><label>Cl</label><input type="number" id="agC" value="102"/></div><div><label>HCO3</label><input type="number" id="agH" value="24"/></div></div><button class="btn" onclick="calcAG()">احسب</button><div id="agR"></div><div class="src-note">Standard Acid-Base • يناير ٢٠٢٦</div></div>
 
-<div id="calc-braden" class="card panel" style="display:none"><h2>🛏️ Braden Scale</h2><div class="alert a-in"><span>6 معايير (1–4). ≤18 = خطر.</span></div><div class="arow"><label>الإدراك</label><select id="brS" onchange="calcBraden()"><option value="4">4 — غير محدود</option><option value="3">3 — محدود قليلًا</option><option value="2">2 — محدود جدًا</option><option value="1">1 — غائب</option></select></div><div class="arow"><label>الرطوبة</label><select id="brM" onchange="calcBraden()"><option value="4">4 — نادرًا</option><option value="3">3 — أحيانًا</option><option value="2">2 — غالبًا</option><option value="1">1 — دائمًا</option></select></div><div class="arow"><label>النشاط</label><select id="brA" onchange="calcBraden()"><option value="4">4 — يمشي كثيرًا</option><option value="3">3 — أحيانًا</option><option value="2">2 — كرسي</option><option value="1">1 — سرير</option></select></div><div class="arow"><label>الحركة</label><select id="brMb" onchange="calcBraden()"><option value="4">4 — غير محدود</option><option value="3">3 — محدود قليلًا</option><option value="2">2 — محدود جدًا</option><option value="1">1 — غير متحرك</option></select></div><div class="arow"><label>التغذية</label><select id="brN" onchange="calcBraden()"><option value="4">4 — ممتازة</option><option value="3">3 — كافية</option><option value="2">2 — ضعيفة</option><option value="1">1 — سيئة</option></select></div><div class="arow"><label>الاحتكاك والقص</label><select id="brF" onchange="calcBraden()"><option value="3">3 — لا مشكلة</option><option value="2">2 — محتملة</option><option value="1">1 — كبيرة</option></select></div><div id="brR" class="res"><strong>Braden: 23/23</strong></div><div class="src-note">المصدر: Braden & Bergstrom (1987) — تحقق من النسخة المعتمدة في منشأتك • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-braden" class="card panel" style="display:none"><h2>🛏️ Braden</h2><div class="alert a-in"><span>≤18 = خطر</span></div><div class="arow"><label>الإدراك</label><select id="brS" onchange="calcBraden()"><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><div class="arow"><label>الرطوبة</label><select id="brM" onchange="calcBraden()"><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><div class="arow"><label>النشاط</label><select id="brA" onchange="calcBraden()"><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><div class="arow"><label>الحركة</label><select id="brMb" onchange="calcBraden()"><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><div class="arow"><label>التغذية</label><select id="brN" onchange="calcBraden()"><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><div class="arow"><label>الاحتكاك</label><select id="brF" onchange="calcBraden()"><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></div><div id="brR" class="res"><strong>Braden: 23/23</strong></div><div class="src-note">Braden & Bergstrom (1987) — تحقق من النسخة المعتمدة بمنشأتك • يناير ٢٠٢٦</div></div>
 
-<div id="calc-morse" class="card panel" style="display:none"><h2>🚶 Morse Fall Scale</h2><div class="alert a-in"><span>0–125. ≥45 = خطر مرتفع.</span></div><div class="arow"><label>تاريخ السقوط</label><select id="mfH" onchange="calcMorse()"><option value="0">0 — لا</option><option value="25">25 — نعم</option></select></div><div class="arow"><label>تشخيص ثانوي</label><select id="mfD" onchange="calcMorse()"><option value="0">0 — لا</option><option value="15">15 — نعم</option></select></div><div class="arow"><label>أداة المشي</label><select id="mfA" onchange="calcMorse()"><option value="0">0 — لا</option><option value="15">15 — عصا/مشاية</option><option value="30">30 — يتكئ على الأثاث</option></select></div><div class="arow"><label>أنبوب وريدي</label><select id="mfI" onchange="calcMorse()"><option value="0">0 — لا</option><option value="20">20 — نعم</option></select></div><div class="arow"><label>المشية</label><select id="mfG" onchange="calcMorse()"><option value="0">0 — طبيعي</option><option value="10">10 — ضعيف</option><option value="20">20 — مضطرب</option></select></div><div class="arow"><label>الحالة الذهنية</label><select id="mfM" onchange="calcMorse()"><option value="0">0 — يدرك</option><option value="15">15 — يبالغ</option></select></div><div id="mfR" class="res"><strong>Morse: 0/125</strong></div><div class="src-note">المصدر: Morse et al. (1989) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-morse" class="card panel" style="display:none"><h2>🚶 Morse Fall</h2><div class="alert a-in"><span>≥45 = مرتفع</span></div><div class="arow"><label>تاريخ السقوط</label><select id="mfH" onchange="calcMorse()"><option value="0">0</option><option value="25">25</option></select></div><div class="arow"><label>تشخيص ثانوي</label><select id="mfD" onchange="calcMorse()"><option value="0">0</option><option value="15">15</option></select></div><div class="arow"><label>أداة المشي</label><select id="mfA" onchange="calcMorse()"><option value="0">0</option><option value="15">15</option><option value="30">30</option></select></div><div class="arow"><label>أنبوب وريدي</label><select id="mfI" onchange="calcMorse()"><option value="0">0</option><option value="20">20</option></select></div><div class="arow"><label>المشية</label><select id="mfG" onchange="calcMorse()"><option value="0">0</option><option value="10">10</option><option value="20">20</option></select></div><div class="arow"><label>الحالة الذهنية</label><select id="mfM" onchange="calcMorse()"><option value="0">0</option><option value="15">15</option></select></div><div id="mfR" class="res"><strong>Morse: 0/125</strong></div><div class="src-note">Morse et al. (1989) • يناير ٢٠٢٦</div></div>
 
-<div id="calc-pain" class="card panel" style="display:none"><h2>😣 Pain Scales</h2><div class="pills"><button class="pill active" id="nrsP" onclick="swPain('nrs')">🔢 NRS</button><button class="pill" id="fcsP" onclick="swPain('fcs')">😊 Wong-Baker</button></div><div id="pain-nrs"><label>NRS (0–10)</label><select id="nrsS" onchange="calcNRS()"><option value="0">0 — لا ألم</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10 — أسوأ</option></select><div id="nrsR" class="res"><strong>NRS: 0/10</strong></div></div><div id="pain-fcs" style="display:none"><label>Faces</label><select id="fcsS" onchange="calcFaces()"><option value="0">😊 0</option><option value="2">🙂 2</option><option value="4">😐 4</option><option value="6">😟 6</option><option value="8">😣 8</option><option value="10">😭 10</option></select><div id="fcsR" class="res"><strong>Faces: 0/10</strong></div></div><div class="src-note">المصدر: NRS-11 & Wong-Baker FACES Foundation • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-pain" class="card panel" style="display:none"><h2>😣 Pain Scales</h2><div class="pills"><button class="pill active" id="nrsP" onclick="swPain('nrs')">🔢 NRS</button><button class="pill" id="fcsP" onclick="swPain('fcs')">😊 Faces</button></div><div id="pain-nrs"><label>NRS (0–10)</label><select id="nrsS" onchange="calcNRS()"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select><div id="nrsR" class="res"><strong>NRS: 0/10</strong></div></div><div id="pain-fcs" style="display:none"><label>Faces</label><select id="fcsS" onchange="calcFaces()"><option value="0">😊 0</option><option value="2">🙂 2</option><option value="4">😐 4</option><option value="6">😟 6</option><option value="8">😣 8</option><option value="10">😭 10</option></select><div id="fcsR" class="res"><strong>Faces: 0/10</strong></div></div><div class="src-note">NRS-11 & Wong-Baker Foundation • يناير ٢٠٢٦</div></div>
 
-<div id="calc-apgar" class="card panel" style="display:none"><h2>👶 APGAR Score</h2><div class="alert a-in"><span>7–10 مطمئن • 4–6 متوسط • 0–3 منخفض</span></div><div class="arow"><label>Appearance (اللون)</label><select id="apC" onchange="calcAPGAR()"><option value="2">2 — وردي بالكامل</option><option value="1">1 — أطراف زرقاء</option><option value="0">0 — أزرق</option></select></div><div class="arow"><label>Pulse (النبض)</label><select id="apP" onchange="calcAPGAR()"><option value="2">2 — >100</option><option value="1">1 — <100</option><option value="0">0 — غائب</option></select></div><div class="arow"><label>Grimace (الانعكاس)</label><select id="apG" onchange="calcAPGAR()"><option value="2">2 — بكاء/سعال</option><option value="1">1 — تكشيرة</option><option value="0">0 — لا استجابة</option></select></div><div class="arow"><label>Activity (العضلات)</label><select id="apA" onchange="calcAPGAR()"><option value="2">2 — نشطة</option><option value="1">1 — انثناء بسيط</option><option value="0">0 — رخو</option></select></div><div class="arow"><label>Respiration (التنفس)</label><select id="apR" onchange="calcAPGAR()"><option value="2">2 — بكاء قوي</option><option value="1">1 — ضعيف</option><option value="0">0 — غائب</option></select></div><div id="apR2" class="res"><strong>APGAR: 10/10</strong></div><div class="src-note">المصدر: Virginia Apgar (1952) • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-apgar" class="card panel" style="display:none"><h2>👶 APGAR</h2><div class="alert a-in"><span>7–10 مطمئن</span></div><div class="arow"><label>اللون</label><select id="apC" onchange="calcAPGAR()"><option value="2">2</option><option value="1">1</option><option value="0">0</option></select></div><div class="arow"><label>النبض</label><select id="apP" onchange="calcAPGAR()"><option value="2">2</option><option value="1">1</option><option value="0">0</option></select></div><div class="arow"><label>الانعكاس</label><select id="apG" onchange="calcAPGAR()"><option value="2">2</option><option value="1">1</option><option value="0">0</option></select></div><div class="arow"><label>العضلات</label><select id="apA" onchange="calcAPGAR()"><option value="2">2</option><option value="1">1</option><option value="0">0</option></select></div><div class="arow"><label>التنفس</label><select id="apR" onchange="calcAPGAR()"><option value="2">2</option><option value="1">1</option><option value="0">0</option></select></div><div id="apR2" class="res"><strong>APGAR: 10/10</strong></div><div class="src-note">Virginia Apgar (1952) • يناير ٢٠٢٦</div></div>
 
-<div id="calc-unit" class="card panel" style="display:none"><h2>🔄 Unit Converter</h2><label>نوع التحويل</label><select id="uT" onchange="updU()"><option value="temp">°C ↔ °F</option><option value="weight">kg ↔ lb</option><option value="length">cm ↔ in</option><option value="glucose">mg/dL ↔ mmol/L</option><option value="creat">mg/dL ↔ µmol/L</option><option value="pressure">mmHg ↔ kPa</option></select><div class="g2"><div><label id="uFL">°C</label><input type="number" id="uF" value="37" oninput="convU()"/></div><div><label id="uTL">°F</label><input type="number" id="uTo" readonly/></div></div><div id="uR"></div><div class="src-note">المصدر: SI Conversion Tables • آخر مراجعة: يناير ٢٠٢٦</div></div>
+<div id="calc-unit" class="card panel" style="display:none"><h2>🔄 Units</h2><label>نوع التحويل</label><select id="uT" onchange="updU()"><option value="temp">°C ↔ °F</option><option value="weight">kg ↔ lb</option><option value="length">cm ↔ in</option><option value="glucose">mg/dL ↔ mmol/L</option><option value="creat">mg/dL ↔ µmol/L</option><option value="pressure">mmHg ↔ kPa</option></select><div class="g2"><div><label id="uFL">°C</label><input type="number" id="uF" value="37" oninput="convU()"/></div><div><label id="uTL">°F</label><input type="number" id="uTo" readonly/></div></div><div id="uR"></div></div>
 </section>
 
-<!-- CLINICAL REFERENCES -->
+<!-- REFERENCES -->
 <section id="view-ref" class="view">
 <div class="pills">
 <button class="pill active" onclick="sr('method',this)">📖 المنهجية</button>
@@ -318,24 +327,21 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <button class="pill" onclick="sr('ausc',this)">🩺 Sounds</button>
 </div>
 
-<!-- NEW: METHODOLOGY & REFERENCES -->
 <div id="ref-method" class="card panel-ref">
 <h2>📖 المنهجية والمراجع</h2>
-<div class="alert a-ok"><strong>✅ مرجع سريري معتمد</strong><span>هذا القسم يعرض المراجع التي بني عليها المحتوى والمراجع السريري المسؤول.</span></div>
-
+<div class="alert a-ok"><strong>✅ مرجع سريري معتمد</strong><span>المراجع التي بني عليها المحتوى والمراجع السريري المسؤول.</span></div>
 <h3 style="font-size:.88rem;color:var(--pr);margin:12px 0 6px">👤 المراجع السريري</h3>
 <div id="reviewerInfo" style="font-size:.8rem;line-height:1.7;padding:10px;background:var(--bg);border-radius:8px"><p style="color:var(--mt);margin:0">لم يتم تعيين مراجع سريري بعد.</p></div>
 <button class="btn sm" style="margin-top:8px" onclick="editReviewer()">✏️ تعديل بيانات المراجع</button>
-
 <h3 style="font-size:.88rem;color:var(--pr);margin:14px 0 6px">📚 المراجع السريرية</h3>
 <ul class="method-list">
-<li><strong>AHA 2025</strong> — CPR & ECC Guidelines (Code Blue & ACLS)</li>
-<li><strong>AHA / Red Cross 2024</strong> — First Aid Guidelines</li>
-<li><strong>NPIAP 2016</strong> — Pressure Injury Classification</li>
-<li><strong>CAM-ICU / RASS</strong> — Delirium Assessment</li>
+<li><strong>AHA 2025</strong> — CPR & ECC Guidelines</li>
+<li><strong>AHA / Red Cross 2024</strong> — First Aid</li>
+<li><strong>NPIAP 2016</strong> — Pressure Injury</li>
+<li><strong>CAM-ICU / RASS</strong> — Delirium</li>
 <li><strong>Royal College of Physicians 2017</strong> — NEWS2</li>
 <li><strong>Teasdale & Jennett</strong> — GCS (4-5-6)</li>
-<li><strong>Braden & Bergstrom 1987</strong> — Pressure Ulcer Risk</li>
+<li><strong>Braden & Bergstrom 1987</strong> — Pressure Risk</li>
 <li><strong>Morse et al. 1989</strong> — Fall Risk</li>
 <li><strong>Cockcroft & Gault 1976</strong> — CrCl</li>
 <li><strong>Pugh et al. 1973</strong> — Child-Pugh</li>
@@ -348,188 +354,130 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <li><strong>US FDA</strong> — Drug Labeling</li>
 <li><strong>WHO</strong> — BMI, Blood Safety</li>
 </ul>
-
 <h3 style="font-size:.88rem;color:var(--pr);margin:14px 0 6px">📋 سجل الاستخدام (Audit Log)</h3>
-<div class="alert a-in" style="font-size:.72rem"><span>يُسجل آخر 30 استخدام للأدوات — محليًا فقط على جهازك. لا يحتوي على أي بيانات مريض.</span></div>
+<div class="alert a-in" style="font-size:.72rem"><span>يُسجل آخر 30 استخدام — محليًا فقط. لا يحتوي بيانات مريض.</span></div>
 <div id="auditLog"></div>
 <button class="btn btn2 sm" style="margin-top:8px" onclick="clearAudit()">🗑️ مسح السجل</button>
-
 <h3 style="font-size:.88rem;color:var(--pr);margin:14px 0 6px">📅 آخر التحديثات</h3>
 <ul class="method-list">
-<li><strong>v6.0 (يناير ٢٠٢٦)</strong> — إضافة qSOFA, CURB-65, CHA₂DS₂-VASc, HAS-BLED, Child-Pugh، صفحة المنهجية، سجل الاستخدام، إصلاح الأصوات</li>
-<li><strong>v5.0</strong> — إضافة قسم رمضان، المراجع السريرية، القيم الحرجة</li>
+<li><strong>v6.0 (يناير ٢٠٢٦)</strong> — إضافة qSOFA, CURB-65, CHA₂DS₂-VASc, HAS-BLED, Child-Pugh، صفحة المنهجية، Audit Log، إصلاح الأصوات</li>
+<li><strong>v5.0</strong> — قسم رمضان، المراجع السريرية، القيم الحرجة</li>
 <li><strong>v4.0</strong> — تسجيل الدخول، Local Storage</li>
 </ul>
-
 <h3 style="font-size:.88rem;color:var(--pr);margin:14px 0 6px">⚖️ إخلاء المسؤولية</h3>
-<p style="font-size:.76rem;color:var(--mt);line-height:1.7">هذا التطبيق أداة مساندة للقرار السريري. المحتوى مبني على المصادر المذكورة أعلاه، وتمت مراجعته من قبل المراجع السريري المعتمد. لا يُغني عن الحكم السريري أو بروتوكول منشأتك أو استشارة الطبيب/الصيدلي. المستخدم مسؤول عن التحقق من أي معلومة قبل تطبيقها.</p>
+<p style="font-size:.76rem;color:var(--mt);line-height:1.7">هذا التطبيق أداة مساندة للقرار السريري. المحتوى مبني على المصادر المذكورة، وتمت مراجعته من المراجع السريري المعتمد. لا يُغني عن الحكم السريري أو بروتوكول منشأتك أو استشارة الطبيب. المستخدم مسؤول عن التحقق.</p>
 </div>
 
-<!-- LAB VALUES -->
 <div id="ref-lab" class="card panel-ref" style="display:none">
 <h2>🧪 القيم المخبرية الحرجة</h2>
-<div class="alert a-dg"><strong>⚠️ القيم الحرجة تستدعي إبلاغ الطبيب فورًا</strong><span>تختلف الحدود بين المختبرات — اتبع بروتوكول منشأتك.</span></div>
-<div class="tab-scroll">
-<table class="ref-table">
+<div class="alert a-dg"><strong>⚠️ استدعاء الطبيب فورًا</strong><span>الحدود تختلف بين المختبرات.</span></div>
+<div class="tab-scroll"><table class="ref-table">
 <thead><tr><th>التحليل</th><th>الحرجة المنخفضة</th><th>الحرجة المرتفعة</th></tr></thead>
 <tbody>
-<tr><td><b>Potassium (K⁺)</b></td><td class="crit">&lt; 2.5 mmol/L</td><td class="crit">&gt; 6.0 mmol/L</td></tr>
-<tr><td><b>Sodium (Na⁺)</b></td><td class="crit">&lt; 120 mmol/L</td><td class="crit">&gt; 155 mmol/L</td></tr>
+<tr><td><b>Potassium (K⁺)</b></td><td class="crit">&lt; 2.5</td><td class="crit">&gt; 6.0</td></tr>
+<tr><td><b>Sodium (Na⁺)</b></td><td class="crit">&lt; 120</td><td class="crit">&gt; 155</td></tr>
 <tr><td><b>Glucose</b></td><td class="crit">&lt; 40 mg/dL</td><td class="crit">&gt; 500 mg/dL</td></tr>
 <tr><td><b>Hemoglobin</b></td><td class="crit">&lt; 7.0 g/dL</td><td>—</td></tr>
 <tr><td><b>Platelets</b></td><td class="crit">&lt; 50 × 10⁹/L</td><td>—</td></tr>
 <tr><td><b>INR</b></td><td>—</td><td class="crit">&gt; 5.0</td></tr>
-<tr><td><b>aPTT</b></td><td>—</td><td class="crit">&gt; 200 ثانية</td></tr>
-<tr><td><b>Calcium (Ionized)</b></td><td class="crit">&lt; 0.8 mmol/L</td><td class="crit">&gt; 1.6 mmol/L</td></tr>
-<tr><td><b>Magnesium</b></td><td class="crit">&lt; 0.4 mmol/L</td><td class="crit">&gt; 2.0 mmol/L</td></tr>
-<tr><td><b>WBC</b></td><td class="crit">&lt; 2.0 × 10⁹/L</td><td class="crit">&gt; 50 × 10⁹/L</td></tr>
+<tr><td><b>aPTT</b></td><td>—</td><td class="crit">&gt; 200 s</td></tr>
+<tr><td><b>Calcium (ionized)</b></td><td class="crit">&lt; 0.8 mmol/L</td><td class="crit">&gt; 1.6 mmol/L</td></tr>
+<tr><td><b>Magnesium</b></td><td class="crit">&lt; 0.4</td><td class="crit">&gt; 2.0</td></tr>
+<tr><td><b>WBC</b></td><td class="crit">&lt; 2.0</td><td class="crit">&gt; 50</td></tr>
 </tbody>
-</table>
-</div>
-<div class="ref-note">📚 المصدر: IACLD & International Critical Value Lists. اعتمد دائمًا على "قائمة القيم الحرجة" المعتمدة في مختبر مستشفاك.</div>
+</table></div>
+<div class="ref-note">📚 IACLD & International Critical Values. اعتمد قائمة مختبر مستشفاك.</div>
 </div>
 
-<!-- IV PUSH -->
 <div id="ref-ivpush" class="card panel-ref" style="display:none">
-<h2>💉 معدلات الحقن الوريدي المباشر</h2>
-<div class="alert a-dg"><strong>⚠️ الحقن السريع قد يسبب مضاعفات قاتلة</strong><span>خاصة Phenytoin (اضطراب نظم) وVancomycin (Red Man Syndrome).</span></div>
-<div class="tab-scroll">
-<table class="ref-table">
-<thead><tr><th>الدواء</th><th>الجرعة النموذجية</th><th>الحد الأقصى</th><th>ملاحظات</th></tr></thead>
+<h2>💉 IV Push Rates</h2>
+<div class="alert a-dg"><strong>⚠️ الحقن السريع قاتل</strong><span>Phenytoin & Vancomycin خاصة.</span></div>
+<div class="tab-scroll"><table class="ref-table">
+<thead><tr><th>الدواء</th><th>الحد الأقصى</th><th>ملاحظات</th></tr></thead>
 <tbody>
-<tr><td><b>Furosemide</b></td><td>20–40 mg</td><td class="crit">≤ 4 mg/min</td><td>Ototoxicity إذا أُعطي أسرع</td></tr>
-<tr><td><b>Phenytoin</b></td><td>حسب الوزن</td><td class="crit">≤ 50 mg/min (يُفضل 25)</td><td>NS فقط — يترسب في D5W</td></tr>
-<tr><td><b>Vancomycin</b></td><td>15–20 mg/kg</td><td class="crit">≤ 10 mg/min</td><td>Red Man Syndrome</td></tr>
-<tr><td><b>Adenosine</b></td><td>6 ثم 12 mg</td><td class="crit">Bolus 1–2 ثانية</td><td>يُتبع بغسل NS سريع</td></tr>
-<tr><td><b>Amiodarone</b></td><td>150 mg</td><td class="crit">≤ 30 mg/min</td><td>D5W فقط — راقب BP/ECG</td></tr>
+<tr><td><b>Furosemide</b></td><td class="crit">≤ 4 mg/min</td><td>Ototoxicity</td></tr>
+<tr><td><b>Phenytoin</b></td><td class="crit">≤ 50 mg/min</td><td>NS فقط</td></tr>
+<tr><td><b>Vancomycin</b></td><td class="crit">≤ 10 mg/min</td><td>Red Man Syndrome</td></tr>
+<tr><td><b>Adenosine</b></td><td class="crit">1-2 s bolus</td><td>يُتبع بـ NS سريع</td></tr>
+<tr><td><b>Amiodarone</b></td><td class="crit">≤ 30 mg/min</td><td>D5W فقط</td></tr>
 </tbody>
-</table>
-</div>
-<div class="ref-note">📚 المصادر: ASHP Guidelines for IV Push Medications. اتبع بروتوكول منشأتك.</div>
+</table></div>
+<div class="ref-note">📚 ASHP Guidelines. اتبع بروتوكول منشأتك.</div>
 </div>
 
-<!-- COMPAT -->
 <div id="ref-compat" class="card panel-ref" style="display:none">
-<h2>🔀 توافق الأدوية الوريدية</h2>
-<div class="alert a-dg"><strong>⚠️ الخلط غير المتوافق قد يسبب ترسبًا أو فقدان فعالية</strong><span>قائمة مبسطة لأشهر حالات عدم التوافق.</span></div>
-<div class="tab-scroll">
-<table class="ref-table">
-<thead><tr><th>الدواء</th><th>متوافق مع</th><th>غير متوافق مع</th></tr></thead>
+<h2>🔀 توافق الأدوية</h2>
+<div class="tab-scroll"><table class="ref-table">
+<thead><tr><th>الدواء</th><th>متوافق</th><th>غير متوافق</th></tr></thead>
 <tbody>
-<tr><td><b>Vancomycin</b></td><td>NS, D5W, D10W</td><td class="crit">Heparin, Ceftriaxone, Phenytoin</td></tr>
-<tr><td><b>Heparin</b></td><td>NS, D5W</td><td class="crit">Vancomycin (بعض التركيزات)</td></tr>
-<tr><td><b>Phenytoin</b></td><td>NS فقط</td><td class="crit">D5W (يترسب) — اغسل الخط</td></tr>
-<tr><td><b>Amiodarone</b></td><td>D5W فقط</td><td class="crit">NS (ترسب)</td></tr>
+<tr><td><b>Vancomycin</b></td><td>NS, D5W</td><td class="crit">Heparin, Ceftriaxone, Phenytoin</td></tr>
+<tr><td><b>Phenytoin</b></td><td>NS فقط</td><td class="crit">D5W</td></tr>
+<tr><td><b>Amiodarone</b></td><td>D5W فقط</td><td class="crit">NS</td></tr>
 <tr><td><b>Bicarbonate</b></td><td>D5W</td><td class="crit">Calcium, Catecholamines</td></tr>
 <tr><td><b>Calcium Gluconate</b></td><td>NS, D5W</td><td class="crit">Bicarbonate, Ceftriaxone</td></tr>
 </tbody>
-</table>
-</div>
-<div class="ref-note">📚 قائمة غير شاملة. للتحقق استخدم Trissel's أو King Guide أو استشر الصيدلي. عند الشك — اغسل الخط بـ NS.</div>
+</table></div>
+<div class="ref-note">📚 Trissel's / King Guide. عند الشك — اغسل الخط بـ NS.</div>
 </div>
 
-<!-- TRANSFUSION -->
 <div id="ref-transfusion" class="card panel-ref" style="display:none">
-<h2>🩸 بروتوكول نقل الدم</h2>
-<div class="alert a-dg"><strong>⚠️ التحقق المزدوج إلزامي</strong><span>أخطاء نقل الدم من أخطر الأحداث التي يمكن منعها.</span></div>
-<div class="ramadan-card">
-<h3>✅ قبل النقل</h3>
-<ul>
-<li>تحقق مزدوج من هوية المريض (اسم + رقم + تاريخ ميلاد) مع ممرض آخر.</li>
-<li>طابق بيانات الكيس مع الاستمارة وفصيلة الدم.</li>
-<li>تأكد من الموافقة المستنيرة وصلاحية الدم.</li>
-<li>خط وريدي 18–20 G مع فلتر مخصص.</li>
-<li>NS 0.9% فقط — لا أدوية في كيس الدم.</li>
-</ul>
-</div>
-<div class="ramadan-card">
-<h3>⏱️ أثناء النقل</h3>
-<ul>
-<li>أول 15 دقيقة: ابدأ ببطء (≈ 2 mL/min) وراقب العلامات الحيوية.</li>
-<li>سجّل العلامات: قبل، بعد 15 دقيقة، ثم كل ساعة.</li>
-<li>عدّل السرعة حسب الأمر (عادة 40–60 gtt/min للبالغين).</li>
-<li>لا تتجاوز 4 ساعات لكل وحدة دم.</li>
-</ul>
-</div>
-<div class="ramadan-warn">
-<strong>🚨 علامات تفاعل نقل الدم:</strong> حرارة، رجفة، طفح، ضيق نفس، هبوط ضغط، ألم ظهر، بيلة دموية.
-<ul style="margin:6px 0 0;padding-inline-start:18px">
-<li><strong>أوقف النقل فورًا</strong> — لا تُكمل الكيس.</li>
-<li>افصل الخط، احتفظ بالكيس والأنابيب للتحقيق.</li>
-<li>خط NS جديد للحفاظ على الوريد.</li>
-<li>أبلغ الطبيب وبنك الدم فورًا.</li>
-<li>سجّل العلامات الحيوية كل 15 دقيقة حتى الاستقرار.</li>
-<li>أكمل تقرير تفاعل نقل الدم.</li>
-</ul>
-</div>
-<div class="ref-note">📚 المصدر: AABB Technical Manual & WHO Blood Safety. اتبع بروتوكول منشأتك.</div>
+<h2>🩸 نقل الدم</h2>
+<div class="alert a-dg"><strong>⚠️ تحقق مزدوج إلزامي</strong></div>
+<div class="ramadan-card"><h3>✅ قبل</h3><ul><li>تحقق مزدوج (اسم + رقم + تاريخ ميلاد) مع ممرض آخر.</li><li>طابق الكيس مع الاستمارة.</li><li>موافقة مستنيرة + صلاحية.</li><li>خط 18-20G + فلتر مخصص.</li><li>NS 0.9% فقط.</li></ul></div>
+<div class="ramadan-card"><h3>⏱️ أثناء</h3><ul><li>أول 15 د: ببطء (2 mL/min) + علامات حيوية.</li><li>سجّل: قبل، 15 د، ثم كل ساعة.</li><li>لا تتجاوز 4 ساعات لكل وحدة.</li></ul></div>
+<div class="ramadan-warn"><strong>🚨 تفاعل:</strong> حرارة، رجفة، طفح، ضيق نفس، هبوط ضغط. <strong>أوقف فورًا، احتفظ بالكيس، أبلغ، سجّل، أكمل تقرير.</strong></div>
+<div class="ref-note">📚 AABB + WHO Blood Safety.</div>
 </div>
 
-<!-- NPIAP -->
 <div id="ref-npiap" class="card panel-ref" style="display:none">
-<h2>🩹 تصنيف قرح الفراش (NPIAP)</h2>
-<div class="alert a-in"><span>النظام المعتمد دوليًا من National Pressure Injury Advisory Panel.</span></div>
-<div class="ramadan-card"><h3>🔴 Stage 1</h3><ul><li>احمرار غير قابل للابيضاض (Non-blanchable erythema).</li><li>يبقى الاحمرار بعد رفع الضغط.</li></ul></div>
-<div class="ramadan-card"><h3>🟠 Stage 2</h3><ul><li>فقدان جزئي لسماكة الجلد.</li><li>تقرح سطحي أو نفطة — <strong>لا تظهر</strong> الدهون.</li></ul></div>
-<div class="ramadan-card"><h3>🟡 Stage 3</h3><ul><li>فقدان كامل لسماكة الجلد.</li><li>قد تظهر الدهون — Undermining/Tunneling.</li><li>العضلات/العظام غير مكشوفة.</li></ul></div>
-<div class="ramadan-card"><h3>🔵 Stage 4</h3><ul><li>فقدان كامل للأنسجة.</li><li><strong>انكشاف</strong> اللفافة أو العضلات أو العظام.</li></ul></div>
-<div class="ramadan-card"><h3>⚫ Unstageable</h3><ul><li>قاعدة القرحة <strong>مغطاة</strong> بـ Slough أو Eschar.</li><li>لا يمكن تحديد العمق.</li></ul></div>
-<div class="ramadan-card"><h3>🟣 DTPI</h3><ul><li>جلد سليم أو نفطة دموية مع <strong>تغير لون ثابت</strong>.</li><li>قد يتطور لإصابة عميقة.</li></ul></div>
-<div class="ref-note">📚 المصدر: NPIAP 2016 Guidelines.</div>
+<h2>🩹 NPIAP</h2>
+<div class="ramadan-card"><h3>🔴 Stage 1</h3><ul><li>Non-blanchable erythema.</li></ul></div>
+<div class="ramadan-card"><h3>🟠 Stage 2</h3><ul><li>Partial-thickness, سطحية.</li></ul></div>
+<div class="ramadan-card"><h3>🟡 Stage 3</h3><ul><li>Full-thickness + دهون ظاهرة.</li></ul></div>
+<div class="ramadan-card"><h3>🔵 Stage 4</h3><ul><li>انكشاف عضلات/عظام.</li></ul></div>
+<div class="ramadan-card"><h3>⚫ Unstageable</h3><ul><li>Slough أو Eschar يغطي القاعدة.</li></ul></div>
+<div class="ramadan-card"><h3>🟣 DTPI</h3><ul><li>تغير لون ثابت، قد يتطور لعميق.</li></ul></div>
+<div class="ref-note">📚 NPIAP 2016.</div>
 </div>
 
-<!-- DELIRIUM -->
 <div id="ref-delirium" class="card panel-ref" style="display:none">
-<h2>🧠 تقييم الهذيان (CAM-ICU + RASS)</h2>
-<div class="alert a-dg"><strong>⚠️ الهذيان طارئ عصبي</strong><span>يُغفل كثيرًا. قيّم كل وردية.</span></div>
+<h2>🧠 CAM-ICU + RASS</h2>
 <div class="ramadan-card"><h3>1️⃣ RASS</h3>
 <div class="rass-score">
-<div class="num">+4</div><div>عدواني</div>
-<div class="num">+3</div><div>شديد الاضطراب</div>
-<div class="num">+2</div><div>مضطرب</div>
-<div class="num">+1</div><div>قلق</div>
-<div class="num">0</div><div>يقظ وهادئ</div>
-<div class="num">-1</div><div>نعسان</div>
-<div class="num">-2</div><div>تخدير خفيف</div>
-<div class="num">-3</div><div>تخدير متوسط</div>
-<div class="num">-4</div><div>تخدير عميق</div>
-<div class="num">-5</div><div>لا يستجيب</div>
+<div class="num">+4</div><div>عدواني</div><div class="num">+3</div><div>شديد الاضطراب</div>
+<div class="num">+2</div><div>مضطرب</div><div class="num">+1</div><div>قلق</div>
+<div class="num">0</div><div>يقظ هادئ</div><div class="num">-1</div><div>نعسان</div>
+<div class="num">-2</div><div>تخدير خفيف</div><div class="num">-3</div><div>متوسط</div>
+<div class="num">-4</div><div>عميق</div><div class="num">-5</div><div>لا يستجيب</div>
 </div>
-<p style="font-size:.76rem;color:var(--mt);margin-top:6px">إذا RASS ≤ -4: لا يمكن إكمال CAM-ICU.</p>
+<p style="font-size:.76rem;color:var(--mt);margin-top:6px">RASS ≤ -4: لا يمكن إكمال CAM-ICU.</p>
 </div>
-<div class="ramadan-card"><h3>2️⃣ CAM-ICU (إذا RASS ≥ -3)</h3>
-<ul>
-<li><strong>F1 — بداية حادة أو تقلب:</strong> تغير عن الأساس أو تقلب في 24 ساعة؟</li>
-<li><strong>F2 — نقص الانتباه:</strong> اختبار الحروف (SAVEAHAART) — خطأان أو أكثر = إيجابي.</li>
-<li><strong>F3 — مستوى وعي غير طبيعي:</strong> RASS ≠ 0 = إيجابي.</li>
-<li><strong>F4 — تفكير غير منظم:</strong> 4 أسئلة + 2 أوامر — خطأان أو أكثر = إيجابي.</li>
-</ul>
-</div>
-<div class="ramadan-warn"><strong>✅ CAM-ICU إيجابي = هذيان</strong> — أبلغ الطبيب، راجع الأدوية المسببة، حسّن التغذية والنوم، قلل القيود.</div>
-<div class="ref-note">📚 المصدر: CAM-ICU Training Manual & RASS Validation Studies.</div>
+<div class="ramadan-card"><h3>2️⃣ CAM-ICU</h3><ul>
+<li>F1: بداية حادة أو تقلب</li>
+<li>F2: نقص انتباه (SAVEAHAART)</li>
+<li>F3: RASS ≠ 0</li>
+<li>F4: تفكير غير منظم (4 أسئلة + 2 أوامر)</li>
+</ul></div>
+<div class="ramadan-warn"><strong>✅ CAM-ICU إيجابي = هذيان</strong></div>
+<div class="ref-note">📚 CAM-ICU Manual & RASS Studies.</div>
 </div>
 
-<!-- EMERGENCY -->
 <div id="ref-emergency" class="card panel-ref" style="display:none">
-<h2>📞 أرقام الطوارئ السعودية</h2>
-<div class="alert a-in"><span>احفظها في هاتفك وفي ذاكرتك.</span></div>
+<h2>📞 أرقام الطوارئ</h2>
 <div class="emergency-grid">
-<div class="emg-item"><div class="info"><div class="label">🚑 الهلال الأحمر (إسعاف)</div><div class="desc">طوارئ طبية حرجة — 24/7</div></div><a href="tel:997">997</a></div>
-<div class="emg-item"><div class="info"><div class="label">🏥 مركز وزارة الصحة</div><div class="desc">استشارات غير طارئة — 24/7</div></div><a href="tel:937" class="green">937</a></div>
-<div class="emg-item"><div class="info"><div class="label">🚨 الطوارئ الموحدة</div><div class="desc">الرياض، مكة، المدينة، الشرقية</div></div><a href="tel:911" class="blue">911</a></div>
-<div class="emg-item"><div class="info"><div class="label">☠️ مركز السموم</div><div class="desc">عبر 937 أو المستشفى المرجعي</div></div><a href="tel:937" class="green">937</a></div>
-<div class="emg-item"><div class="info"><div class="label">💊 الإبلاغ عن ADR (SFDA)</div><div class="desc">الإبلاغ عن أعراض جانبية</div></div><a href="https://sfda.gov.sa/ar/drugs" target="_blank" class="blue" style="font-size:.78rem">الموقع</a></div>
+<div class="emg-item"><div class="info"><div class="label">🚑 الهلال الأحمر</div><div class="desc">طوارئ 24/7</div></div><a href="tel:997">997</a></div>
+<div class="emg-item"><div class="info"><div class="label">🏥 وزارة الصحة</div><div class="desc">استشارات 24/7</div></div><a href="tel:937" class="green">937</a></div>
+<div class="emg-item"><div class="info"><div class="label">🚨 الطوارئ الموحدة</div><div class="desc">الرياض/مكة/المدينة/الشرقية</div></div><a href="tel:911" class="blue">911</a></div>
+<div class="emg-item"><div class="info"><div class="label">☠️ مركز السموم</div><div class="desc">عبر 937</div></div><a href="tel:937" class="green">937</a></div>
+<div class="emg-item"><div class="info"><div class="label">💊 بلاغ ADR (SFDA)</div><div class="desc">الإبلاغ عن أعراض جانبية</div></div><a href="https://sfda.gov.sa/ar/drugs" target="_blank" class="blue" style="font-size:.78rem">الموقع</a></div>
 </div>
-<div class="ref-note">📚 المصادر: SFDA، وزارة الصحة السعودية، الهلال الأحمر.</div>
 </div>
 
-<!-- SOUNDS (FIXED v6.0) -->
 <div id="ref-ausc" class="card panel-ref" style="display:none">
 <h2>🩺 محاكاة أصوات السماعة</h2>
-<div class="alert a-wn"><strong>⚠️ محاكاة تقريبية</strong><span>أصوات صناعية — ليست تسجيلات سريرية. للتدريب استخدم مكتبات معتمدة.</span></div>
+<div class="alert a-wn"><strong>⚠️ محاكاة تقريبية</strong><span>أصوات صناعية — ليست تسجيلات سريرية.</span></div>
 <div id="soundList"></div>
 <button class="btn btn2" style="margin-top:8px" onclick="stopSnd()">⏹ إيقاف</button>
-<div class="src-note">📚 للتدريب الفعلي: Littmann, Thinklabs, أو مكتبات الجامعات الطبية.</div>
 </div>
 </section>
 
@@ -540,26 +488,24 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <div class="fa-em"><div><strong>🚨 مهدد للحياة؟</strong><span>اتصل 997 فورًا</span></div><a href="tel:997" class="fa-call">اتصال 997</a></div>
 <div class="fa-stats"><div><strong id="faT">16</strong><span>حالة</span></div><div><strong>4</strong><span>مستويات</span></div><div><strong>24/7</strong><span>مرجع</span></div></div>
 </div>
-<div class="fa-note"><strong>سلامتك أولاً</strong><p>أمّن المكان، ارتدِ PPE، قيّم الاستجابة والتنفس والنزيف، واطلب المساعدة مبكرًا.</p></div>
+<div class="fa-note"><strong>سلامتك أولاً</strong><p>أمّن المكان، ارتدِ PPE، قيّم، اطلب المساعدة مبكرًا.</p></div>
 <div class="fa-tb"><div class="fa-sw"><span>⌕</span><input id="faQ" type="search" placeholder="ابحث…" oninput="faFilter()"/></div><div class="fa-fs"><button class="fa-fl active" onclick="faLvl('all',this)">الكل</button><button class="fa-fl" onclick="faLvl('critical',this)">🔴 حرج</button><button class="fa-fl" onclick="faLvl('high',this)">🟠 مرتفع</button><button class="fa-fl" onclick="faLvl('moderate',this)">🟡 متوسط</button><button class="fa-fl" onclick="faLvl('low',this)">🟢 أقل</button></div></div>
 <div class="fa-sh"><div><span class="fa-k">QUICK</span><h3>الحالات</h3></div><span id="faC" class="fa-cnt"></span></div>
 <div id="faGrid" class="fa-gr"></div>
-<p style="font-size:.68rem;line-height:1.65;color:var(--mt);margin:10px 2px">مرجع تعليمي — ليس بديلًا عن تدريب معتمد. للبالغين فقط. المصدر: AHA 2024/2025.</p>
+<p style="font-size:.68rem;color:var(--mt);margin:10px 2px">مرجع تعليمي — ليس بديلًا عن تدريب معتمد. للبالغين. AHA 2024/2025.</p>
 </section>
-
-<div id="faMod" class="fa-mod" onclick="if(event.target===this)closeFADetail()"><div class="fa-mcd"><div class="fa-mh"><div><span id="faML" class="fa-lv"></span><h2 id="faMT"></h2><p id="faMS"></p></div><button class="fa-x" onclick="closeFADetail()">✕</button></div><div id="faMB"></div><div class="dfoot"><span>تدهورت الحالة؟ اتصل 997.</span><a href="tel:997">اتصال 997</a></div></div></div>
 
 <!-- RAMADAN -->
 <section id="view-ramadan" class="view">
 <div class="ramadan-hero">
 <div class="fa-ht"><div><span class="fa-k" style="color:#c4b5fd">RAMADAN CARE</span><h2>🌙 رعاية المرضى في رمضان</h2><p>إرشادات سريعة لتعديل جرعات الأدوية أثناء الصيام.</p></div><div class="fa-icon" style="color:#c4b5fd;border-color:rgba(196,181,253,.35);background:rgba(139,92,246,.15)">☪️</div></div>
 </div>
-<div class="alert a-dg"><strong>⚠️ تنبيه مهم</strong><span>جميع التعديلات تحت إشراف الطبيب. المريض الذي يصوم يجب أن يُقيَّم قبل رمضان بـ 6–8 أسابيع.</span></div>
-<div class="ramadan-card"><h3>💉 الإنسولين</h3><ul><li><strong>القاعدي:</strong> قد يُقلَّل 15–30% لتجنب نقص السكر الليلي.</li><li><strong>السريع:</strong> يُعدَّل حسب كمية الطعام في الإفطار والسحور.</li><li>حقن الإنسولين قبل الإفطار لا يُفسد الصيام.</li></ul></div>
-<div class="ramadan-card"><h3>💊 الأدوية الفموية</h3><ul><li><strong>Metformin:</strong> يُوزَّع على السحور والإفطار.</li><li><strong>Sulfonylureas:</strong> قد تحتاج تعديل التوقيت أو تقليل الجرعة.</li><li><strong>SGLT2 inhibitors:</strong> أمان مقبول في الصيام (بعد تقييم).</li></ul></div>
-<div class="ramadan-card"><h3>📊 مراقبة السكر</h3><ul><li>قبل السحور، منتصف النهار (عند الأعراض)، قبل الإفطار، بعد الإفطار بساعتين.</li><li>جهاز المراقبة المستمرة (CGM) مفيد جدًا.</li></ul></div>
-<div class="ramadan-warn"><strong>🚨 علامات تستدعي الإفطار:</strong> رجفة، تعرق بارد، ارتباك، تسارع نبض، تشوش رؤية. <strong>علاج:</strong> 15–20 غ سكر سريع، ثم إعادة القياس بعد 15 دقيقة.</div>
-<div class="src-note">📚 المصادر: DAR International Alliance، ADA Standards 2025. بروتوكول منشأتك هو المرجع.</div>
+<div class="alert a-dg"><strong>⚠️ تنبيه</strong><span>التعديلات تحت إشراف الطبيب. تقييم قبل رمضان 6-8 أسابيع.</span></div>
+<div class="ramadan-card"><h3>💉 الإنسولين</h3><ul><li>القاعدي: قد يُقلَّل 15-30%.</li><li>السريع: حسب الطعام في الإفطار والسحور.</li><li>الحقن قبل الإفطار لا يُفسد الصيام.</li></ul></div>
+<div class="ramadan-card"><h3>💊 الأدوية الفموية</h3><ul><li>Metformin: مع السحور والإفطار.</li><li>Sulfonylureas: تعديل التوقيت/الجرعة.</li><li>SGLT2: أمان مقبول بعد تقييم.</li></ul></div>
+<div class="ramadan-card"><h3>📊 مراقبة السكر</h3><ul><li>قبل السحور، منتصف النهار (عند الأعراض)، قبل الإفطار، بعد الإفطار بساعتين.</li><li>CGM مفيد.</li></ul></div>
+<div class="ramadan-warn"><strong>🚨 علامات الإفطار:</strong> رجفة، تعرق بارد، ارتباك، تسارع نبض. <strong>علاج:</strong> 15-20 غ سكر + إعادة قياس بعد 15 د.</div>
+<div class="ref-note">📚 DAR International Alliance، ADA 2025.</div>
 </section>
 
 <!-- SBAR -->
@@ -578,7 +524,7 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 </section>
 </main>
 
-<!-- CODE BLUE -->
+<!-- CODE BLUE MODAL -->
 <div id="cbMod" class="mbd">
 <div class="mcd" style="max-width:520px">
 <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#f87171;font-size:1rem">🚨 Code Blue</h2><button class="btn btn2 sm" onclick="closeCB()">إغلاق</button></div>
@@ -588,13 +534,227 @@ body.light .ramadan-hero{background:linear-gradient(135deg,#ede9fe,#ddd6fe 70%,#
 <div id="cbLog" class="log">سجل جاهز…</div>
 <button class="btn btn2" style="margin-top:10px" onclick="toggleACLS()">📖 بطاقات ACLS</button>
 <div id="aclsB" style="display:none;margin-top:8px">
-<div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">Shockable (VF/pVT)</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li>CPR 30:2 • 100–120/min • 5–6 cm</li><li>Defib 200 J</li><li>Epi 1 mg q3–5 min</li><li>Amiodarone 300 mg → 150 mg</li></ul></div>
-<div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">Non-Shockable</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li>CPR 30:2</li><li>Epi 1 mg ASAP q3–5</li><li>Search 5H/5T</li></ul></div>
+<div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">Shockable (VF/pVT)</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li>CPR 30:2 • 100-120/min • 5-6 cm</li><li>Defib 200 J</li><li>Epi 1 mg q3-5 min</li><li>Amiodarone 300→150 mg</li></ul></div>
+<div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">Non-Shockable</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li>CPR 30:2</li><li>Epi 1 mg ASAP q3-5</li><li>5H/5T</li></ul></div>
 <div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">5H/5T</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li><b>5H:</b> Hypoxia, Hypovolemia, Hypothermia, H+/Acidosis, Hypo/Hyperkalemia</li><li><b>5T:</b> Tension PTX, Tamponade, Toxins, Thrombosis MI, Thrombosis PE</li></ul></div>
-<div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">Post-ROSC</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li>SpO2 94–98% • PaCO2 35–45</li><li>SBP ≥90 • 12-lead ECG</li><li>TTM 32–36°C if comatose</li></ul></div>
+<div style="background:var(--sfa);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:6px 0;font-size:.82rem"><strong style="color:var(--pr)">Post-ROSC</strong><ul style="margin:4px 0 0;padding-inline-start:18px;font-size:.78rem"><li>SpO2 94-98% • PaCO2 35-45</li><li>SBP ≥ 90 • 12-lead ECG</li><li>TTM 32-36°C if comatose</li></ul></div>
 </div>
 </div>
 </div>
 
+<!-- FIRST AID DETAIL MODAL -->
+<div id="faMod" class="fa-mod" onclick="if(event.target===this)closeFADetail()">
+<div class="fa-mcd">
+<div class="fa-mh"><div><span id="faML" class="fa-lv"></span><h2 id="faMT"></h2><p id="faMS"></p></div><button class="fa-x" onclick="closeFADetail()">✕</button></div>
+<div id="faMB"></div>
+<div class="dfoot"><span>تدهورت الحالة؟ اتصل 997.</span><a href="tel:997">اتصال 997</a></div>
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
 <nav>
-<button class="nv active" onclick="sv('
+<button class="nv active" onclick="sv('drugs',this)"><span class="ic">💊</span>الأدوية</button>
+<button class="nv" onclick="sv('calc',this)"><span class="ic">🧮</span>أدوات القرار</button>
+<button class="nv" onclick="sv('ref',this)"><span class="ic">📚</span>المراجع</button>
+<button class="nv" onclick="sv('fa',this)"><span class="ic">🚑</span>الإسعافات</button>
+<button class="nv" onclick="sv('sbar',this)"><span class="ic">📋</span>SBAR</button>
+<button class="nv" onclick="sv('ramadan',this)"><span class="ic">🌙</span>رمضان</button>
+</nav>
+
+<script>
+// ==== LOGIN ====
+function doLogin(){
+var n=document.getElementById('loginName').value.trim();
+var num=document.getElementById('loginNum').value.trim();
+var d=document.getElementById('loginDept').value;
+var err=document.getElementById('loginErr');err.style.display='none';
+if(n.length<3){err.textContent='⚠️ يرجى إدخال الاسم الكامل';err.style.display='block';return}
+if(num.length<6){err.textContent='⚠️ يرجى إدخال رقم صحي صحيح';err.style.display='block';return}
+if(!d){err.textContent='⚠️ يرجى اختيار القسم';err.style.display='block';return}
+try{localStorage.setItem('pn_user',JSON.stringify({name:n,num:num,dept:d,ts:Date.now()}))}catch(e){}
+loadUser();
+document.getElementById('loginScreen').classList.remove('open');
+document.body.style.overflow='';
+}
+function loadUser(){
+try{var r=localStorage.getItem('pn_user');if(!r)return false;var u=JSON.parse(r);if(!u.name||!u.num||!u.dept)return false;
+document.getElementById('userTxt').innerHTML='<strong>'+u.name+'</strong> • '+u.dept;return true}catch(e){return false}}
+function confirmLogout(){if(!confirm('تسجيل الخروج؟'))return;
+try{localStorage.removeItem('pn_user')}catch(e){}
+document.getElementById('loginName').value='';
+document.getElementById('loginNum').value='';
+document.getElementById('loginDept').value='';
+document.getElementById('userTxt').textContent='—';
+document.getElementById('loginScreen').classList.add('open');
+document.body.style.overflow='hidden';}
+function checkLogin(){if(!loadUser()){document.getElementById('loginScreen').classList.add('open');document.body.style.overflow='hidden'}}
+function getUserName(){try{var u=JSON.parse(localStorage.getItem('pn_user')||'{}');return u.name||'—'}catch(e){return '—'}}
+
+// ==== THEME ====
+var TH=localStorage.getItem('pn_theme')||'dark';
+function applyTheme(){document.body.classList.toggle('light',TH==='light');var b=document.getElementById('themeBtn');if(b)b.textContent=TH==='light'?'☀️':'🌙'}
+function toggleTheme(){TH=TH==='dark'?'light':'dark';localStorage.setItem('pn_theme',TH);applyTheme()}
+
+// ==== LANG ====
+var LANG=localStorage.getItem('pn_lang')||'ar';
+function toggleLang(){LANG=LANG==='ar'?'en':'ar';localStorage.setItem('pn_lang',LANG);document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.body.classList.toggle('ltr',LANG==='en');renderFA();renderSnd()}
+
+// ==== DISCLAIMER + REVIEWER ====
+function acceptDisc(){localStorage.setItem('pn_disc6','1');document.getElementById('dm').classList.remove('open');document.body.style.overflow=''}
+function showDiscIf(){if(!localStorage.getItem('pn_disc6')){setTimeout(function(){document.getElementById('dm').classList.add('open');document.body.style.overflow='hidden'},300)}}
+function loadReviewer(){try{var r=JSON.parse(localStorage.getItem('pn_reviewer')||'{}');
+var txt=r.name?'المعلومات مُراجعة من '+r.name+(r.date?' بتاريخ '+r.date:'')+'.':'المعلومات مُراجعة من [الاسم واللقب] بتاريخ [التاريخ].';
+var el=document.getElementById('discReviewer');if(el)el.textContent=txt;
+var ri=document.getElementById('reviewerInfo');if(ri){ri.innerHTML=r.name?'<p style="margin:0"><strong>الاسم:</strong> '+r.name+'</p><p style="margin:4px 0 0"><strong>آخر مراجعة:</strong> '+(r.date||'—')+'</p>':'<p style="color:var(--mt);margin:0">لم يتم تعيين مراجع سريري بعد.</p>'}
+}catch(e){}}
+function editReviewer(){
+var cur={};try{cur=JSON.parse(localStorage.getItem('pn_reviewer')||'{}')}catch(e){}
+var name=prompt('اسم المراجع السريري:',cur.name||'');
+if(name===null)return;
+var date=prompt('تاريخ آخر مراجعة:',cur.date||'');
+if(date===null)return;
+try{localStorage.setItem('pn_reviewer',JSON.stringify({name:name.trim(),date:date.trim()}))}catch(e){}
+loadReviewer();alert('✅ تم تحديث بيانات المراجع');
+}
+
+// ==== AUDIT LOG ====
+function logAudit(tool){
+try{var log=JSON.parse(localStorage.getItem('pn_audit')||'[]');
+log.unshift({tool:tool,user:getUserName(),ts:Date.now()});
+localStorage.setItem('pn_audit',JSON.stringify(log.slice(0,30)));}catch(e){}
+}
+function renderAudit(){
+try{var log=JSON.parse(localStorage.getItem('pn_audit')||'[]');
+var el=document.getElementById('auditLog');if(!el)return;
+if(!log.length){el.innerHTML='<p style="font-size:.75rem;color:var(--mt);margin:0">لا يوجد سجل بعد.</p>';return}
+var html='<div style="max-height:180px;overflow-y:auto;font-size:.72rem;background:var(--bg);border-radius:8px;padding:8px">';
+for(var i=0;i<log.length;i++){var a=log[i];var d=new Date(a.ts);var t=d.toLocaleDateString('ar-SA')+' '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+html+='<div style="padding:3px 0;border-bottom:1px solid var(--bd)"><strong>'+a.tool+'</strong> — '+a.user+' — <span style="color:var(--mt)">'+t+'</span></div>'}
+html+='</div>';el.innerHTML=html;
+}catch(e){}
+}
+function clearAudit(){if(!confirm('مسح سجل الاستخدام؟'))return;localStorage.removeItem('pn_audit');renderAudit()}
+
+// ==== NAV ====
+function sv(id,el){
+var views=document.querySelectorAll('.view');for(var i=0;i<views.length;i++)views[i].classList.remove('active');
+document.getElementById('view-'+id).classList.add('active');
+var nvs=document.querySelectorAll('.nv');for(var j=0;j<nvs.length;j++)nvs[j].classList.remove('active');
+el.classList.add('active');
+if(id==='ref'){renderAudit();loadReviewer()}
+}
+function sc(id,el){
+var ps=document.querySelectorAll('#view-calc .panel');for(var i=0;i<ps.length;i++)ps[i].style.display='none';
+document.getElementById('calc-'+id).style.display='block';
+var pills=document.querySelectorAll('#view-calc .pill');for(var j=0;j<pills.length;j++)pills[j].classList.remove('active');
+el.classList.add('active');
+logAudit('Calculator: '+id);
+if(id==='unit')updU();
+}
+function sr(id,el){
+var ps=document.querySelectorAll('#view-ref .panel-ref');for(var i=0;i<ps.length;i++)ps[i].style.display='none';
+document.getElementById('ref-'+id).style.display='block';
+var pills=document.querySelectorAll('#view-ref .pill');for(var j=0;j<pills.length;j++)pills[j].classList.remove('active');
+el.classList.add('active');
+if(id==='method'){renderAudit();loadReviewer()}
+}
+
+// ==== DRUG SOURCE ====
+function switchSrc(s){
+document.getElementById('src-sfda').style.display=s==='sfda'?'block':'none';
+document.getElementById('src-openfda').style.display=s==='openfda'?'block':'none';
+document.getElementById('srcSfda').classList.toggle('active',s==='sfda');
+document.getElementById('srcOpenfda').classList.toggle('active',s==='openfda');
+}
+
+// ==== SFDA ====
+var SFDA_KEY='dZRGUbnQeaDndOXk9hX9GFCxXzCSraEz';
+function quickSFDA(n){document.getElementById('sfdaQ').value=n;searchSFDA()}
+function searchSFDA(){
+logAudit('SFDA Search');
+var q=document.getElementById('sfdaQ').value.trim();
+var out=document.getElementById('sfdaR');
+if(!q)return;
+out.innerHTML='<div class="res">⏳ جاري البحث…</div>';
+var ctl=new AbortController();
+var tm=setTimeout(function(){ctl.abort()},12000);
+var url='https://api.sfda.gov.sa:9001/v2/DMS/drug/searchBySpecificKeyWord?apikey='+SFDA_KEY+'&limit=5&offset=0&TradeName='+encodeURIComponent(q)+'&scientificName='+encodeURIComponent(q);
+fetch(url,{signal:ctl.signal}).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error('http');return r.json()}).then(function(d){
+var items=Array.isArray(d)?d:(d.data||d.results||[]);
+if(!items.length)throw new Error('empty');
+var html='';
+for(var i=0;i<Math.min(items.length,5);i++){
+var it=items[i];
+var trade=it.tradeNameAr||it.tradeName||'—';
+var sci=it.scientificName||'—';
+var str=it.strength||'—';
+var form=(it.pharmaceuticalForm&&(it.pharmaceuticalForm.nameAr||it.pharmaceuticalForm.nameEn))||'—';
+var price=it.price!=null?it.price+' SAR':'—';
+var mkt=(it.marketingStatus&&(it.marketingStatus.nameAr||it.marketingStatus.nameEn))||'—';
+var reg=it.registerNumber||'—';
+html+='<div class="res" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><strong style="color:var(--pr)">'+trade+'</strong><span class="badge b-ok">'+reg+'</span></div><div style="font-size:.8rem;margin-top:4px"><b>'+sci+'</b> • '+str+'</div><div style="font-size:.76rem;color:var(--mt);margin-top:3px">'+form+' • '+price+' • '+mkt+'</div></div>';
+}
+out.innerHTML=html;
+}).catch(function(e){clearTimeout(tm);
+out.innerHTML='<div class="alert a-wn"><strong>⚠️ تعذر الاتصال بـ SFDA</strong><span>خارج السعودية أو الشبكة. </span><a href="https://sfda.gov.sa/ar/drugs" target="_blank" style="color:var(--pr)">sfda.gov.sa ↗</a></div>';
+});
+}
+
+// ==== OpenFDA ====
+function quickFDA(n){document.getElementById('fdaQ').value=n;searchFDA()}
+function searchFDA(){
+logAudit('OpenFDA Search');
+var q=document.getElementById('fdaQ').value.trim();
+var out=document.getElementById('fdaR');
+if(!q)return;
+out.innerHTML='<div class="res">⏳ Fetching…</div>';
+var ctl=new AbortController();
+var tm=setTimeout(function(){ctl.abort()},9000);
+var url='https://api.fda.gov/drug/label.json?search=openfda.generic_name:"'+encodeURIComponent(q)+'"&limit=1';
+fetch(url,{signal:ctl.signal}).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error('nf');return r.json()}).then(function(d){
+var it=d.results[0];
+var brand=(it.openfda&&it.openfda.brand_name&&it.openfda.brand_name[0])||q;
+var gen=(it.openfda&&it.openfda.generic_name&&it.openfda.generic_name[0])||q;
+var route=(it.openfda&&it.openfda.route&&it.openfda.route[0])||'—';
+var ind=((it.indications_and_usage&&it.indications_and_usage[0])||'—').slice(0,300);
+var warn=((it.boxed_warning&&it.boxed_warning[0])||(it.warnings&&it.warnings[0])||'—').slice(0,260);
+out.innerHTML='<div class="res"><div style="display:flex;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px"><strong style="color:var(--pr)">'+brand+' ('+gen+')</strong><span class="badge b-ok">'+route+'</span></div><p style="margin:5px 0;font-size:.82rem"><strong>Indications:</strong> '+ind+'…</p><p style="margin:5px 0 0;font-size:.82rem;color:#fca5a5"><strong>⚠️ Warnings:</strong> '+warn+'…</p><div class="alert a-wn" style="margin-top:8px;font-size:.74rem">Source: US FDA. Verify against SFDA.</div></div>';
+}).catch(function(e){clearTimeout(tm);
+out.innerHTML='<div class="res" style="border-color:var(--dg)">❌ Not found or network error.</div>';
+});
+}
+
+// ==== INTERACTIONS ====
+var IX=[{a:'warfarin',b:'aspirin',l:'Major',m:'↑ Bleeding risk.'},{a:'warfarin',b:'nsaid',l:'Major',m:'↑ Bleeding risk.'},{a:'warfarin',b:'metronidazole',l:'Major',m:'↑ INR.'},{a:'warfarin',b:'amiodarone',l:'Major',m:'↑ INR.'},{a:'heparin',b:'aspirin',l:'Major',m:'↑ Bleeding.'},{a:'vancomycin',b:'gentamicin',l:'Major',m:'↑ Nephro/oto.'},{a:'lisinopril',b:'potassium',l:'Major',m:'Hyperkalemia.'},{a:'lisinopril',b:'spironolactone',l:'Major',m:'Hyperkalemia.'},{a:'digoxin',b:'amiodarone',l:'Major',m:'↑ Digoxin.'},{a:'digoxin',b:'furosemide',l:'Moderate',m:'Hypokalemia ↑ tox.'},{a:'ssri',b:'maoi',l:'Contraindicated',m:'Serotonin syndrome.'},{a:'tramadol',b:'ssri',l:'Major',m:'Serotonin/seizure.'},{a:'lithium',b:'nsaid',l:'Major',m:'↑ Toxicity.'},{a:'methotrexate',b:'nsaid',l:'Major',m:'↑ MTX tox.'},{a:'clopidogrel',b:'omeprazole',l:'Major',m:'↓ Activation.'},{a:'simvastatin',b:'clarithromycin',l:'Contraindicated',m:'↑ Rhabdo.'},{a:'metformin',b:'contrast',l:'Major',m:'Lactic acidosis.'},{a:'opioid',b:'benzodiazepine',l:'Major',m:'↑ Resp dep.'},{a:'morphine',b:'midazolam',l:'Major',m:'↑ Resp dep.'},{a:'phenytoin',b:'warfarin',l:'Major',m:'Complex.'}];
+function checkIx(){
+logAudit('Interaction Check');
+var d1=document.getElementById('ix1').value.trim().toLowerCase();
+var d2=document.getElementById('ix2').value.trim().toLowerCase();
+var out=document.getElementById('ixR');
+if(!d1||!d2)return;
+var hit=null;
+for(var i=0;i<IX.length;i++){var x=IX[i];if((d1.indexOf(x.a)>=0&&d2.indexOf(x.b)>=0)||(d1.indexOf(x.b)>=0&&d2.indexOf(x.a)>=0)){hit=x;break}}
+if(hit){
+var c=(hit.l==='Contraindicated'||hit.l==='Major')?'b-dg':'b-wn';
+out.innerHTML='<div class="res" style="border-color:var(--dg)"><span class="badge '+c+'">'+hit.l+'</span><p style="margin:6px 0 0;font-size:.85rem">'+hit.m+'</p></div>';
+}else{
+out.innerHTML='<div class="res" style="border-color:var(--wn)"><span class="badge b-wn">No match</span><p style="margin:6px 0 0;font-size:.85rem">No critical interaction in LIMITED list.</p></div>';
+}
+}
+
+// ==== CALCULATORS ====
+function calcIV(){var v=+document.getElementById('ivV').value;var h=+document.getElementById('ivH').value;var f=+document.getElementById('ivF').value;if(!v||!h)return;document.getElementById('ivR').innerHTML='<div class="res"><div>Pump: <strong>'+(v/h).toFixed(1)+' mL/hr</strong></div><div>Drip: <strong>'+Math.round((v*f)/(h*60))+' gtt/min</strong></div></div>'}
+function calcDose(){var w=+document.getElementById('dW').value;var r=+document.getElementById('dR').value;var a=+document.getElementById('dA').value;var v=+document.getElementById('dV').value;if(!w||!r||!a||!v)return;var t=w*r;var dr=((t/a)*v).toFixed(2);document.getElementById('dRes').innerHTML='<div class="res"><div>Total: <strong>'+t.toFixed(1)+' mg</strong></div><div>Draw: <strong style="color:var(--ok);font-size:1.05rem">'+dr+' mL</strong></div></div>'}
+function updDr(){var d=document.getElementById('drDrug').value;var m={dopamine:1600,dobutamine:1000,nitroglycerin:200,norepinephrine:16};document.getElementById('drC').value=m[d]}
+function calcDrip(){var d=document.getElementById('drDrug').value;var dose=+document.getElementById('drD').value;var wt=+document.getElementById('drW').value;var c=+document.getElementById('drC').value;if(!dose||!wt||!c)return;var r=d==='nitroglycerin'?(dose*60)/c:(dose*wt*60)/c;document.getElementById('drR').innerHTML='<div class="res"><div>Rate: <strong>'+r.toFixed(2)+' mL/hr</strong></div></div>'}
+function calcABG(){var ph=+document.getElementById('abgPh').value;var co2=+document.getElementById('abgCo2').value;var h=+document.getElementById('abgHco3').value;if(!ph||!co2||!h)return;var r='Normal';if(ph<7.35){if(co2>45&&h>=22&&h<=26)r='Resp Acidosis';else if(h<22&&co2>=35&&co2<=45)r='Met Acidosis';else if(co2>45&&h>26)r='Partially Comp Resp Acid';else if(h<22&&co2<35)r='Partially Comp Met Acid';else if(co2>45&&h<22)r='Mixed Acidosis'}else if(ph>7.45){if(co2<35&&h>=22&&h<=26)r='Resp Alkalosis';else if(h>26&&co2>=35&&co2<=45)r='Met Alkalosis';else if(co2<35&&h<22)r='Partially Comp Resp Alk';else if(h>26&&co2>45)r='Partially Comp Met Alk';else if(co2<35&&h>26)r='Mixed Alkalosis'}document.getElementById('abgR').innerHTML='<div class="res"><strong>'+r+'</strong></div>'}
+function calcGCS(){var t=(+document.getElementById('gcsE').value)+(+document.getElementById('gcsV').value)+(+document.getElementById('gcsM').value);var s='Normal';if(t<=8)s='Severe';else if(t<=12)s='Moderate';else if(t<=14)s='Mild';document.getElementById('gcsR').innerHTML='<strong>GCS: '+t+'/15</strong> — '+s}
+function calcN2(){var ids=['n2rr','n2sp','n2o2','n2bp','n2hr','n2av','n2t'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var r='Low',c='b-ok';if(t>=7){r='High';c='b-dg'}else if(t>=5){r='Medium';c='b-wn'}document.getElementById('n2R').innerHTML='<strong>NEWS2: '+t+'</strong> <span class="badge '+c+'">'+r+'</span>'}
+function calcQSOFA(){logAudit('qSOFA');var ids=['qsRr','qsBp','qsMs'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var r='Low risk',c='b-ok';if(t>=2){r='High risk — sepsis';c='b-dg'}else if(t===1){r='Intermediate';c='b-wn'}document.getElementById('qsR').innerHTML='<strong>qSOFA: '+t+'/3</strong> <span class="badge '+c+'">'+r+'</span>'}
+function calcCURB(){logAudit('CURB-65');var ids=['cbC','cbU','cbR','cbB','cbA'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var r,c;if(t<=1){r='Low — outpatient';c='b-ok'}else if(t===2){r='Moderate — admit';c='b-wn'}else{r='High — severe';c='b-dg'}document.getElementById('cbR2').innerHTML='<strong>CURB-65: '+t+'/5</strong> <span class="badge '+c+'">'+r+'</span>'}
+function calcCHADS(){logAudit('CHA2DS2-VASc');var ids=['cvC','cvH','cvA2','cvD','cvS2','cvV','cvA1','cvSc'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var r,c;if(t===0){r='No AC needed';c='b-ok'}else if(t===1){r='Consider AC';c='b-wn'}else{r='AC recommended';c='b-dg'}document.getElementById('cvR').innerHTML='<strong>CHA₂DS₂-VASc: '+t+'/9</strong> <span class="badge '+c+'">'+r+'</span>'}
+function calcHASBLED(){logAudit('HAS-BLED');var ids=['hbH','hbR','hbL','hbS','hbB','hbI','hbE','hbD'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var r,c;if(t<=2){r='Low bleeding risk';c='b-ok'}else{r='High bleeding risk';c='b-dg'}document.getElementById('hbR2').innerHTML='<strong>HAS-BLED: '+t+'/9</strong> <span class="badge '+c+'">'+r+'</span>'}
+function calcCrCl(){var age=+document.getElementById('crA').value;var wt=+document.getElementById('crW').value;var s=+document.getElementById('crS').value;var x=document.getElementById('crX').value;if(!age||!wt||!s)return;var c=((140-age)*wt)/(72*s);if(x==='female')c*=0.85;var n=c>=90?'Normal':c>=60?'Mild':c>=30?'Moderate':c>=15?'Severe':'Failure';document.getElementById('crR').innerHTML='<div class="res"><div>CrCl: <strong>'+c.toFixed(1)+' mL/min</strong></div><div>'+n+'</div></div>'}
+function calcChildPugh(){logAudit('Child-Pugh');var ids=['cpBili','cpAlb','cpInr','cpAsc','cpEnc'];var t=0;for(var i=0;i<ids.length;i++)t+=+document.getElementById(ids[i]).value;var cls,c;if(t<=6){cls='Class A';c='b-ok'}else if(t<=9){cls='Class B';c='b-wn'}else{cls='Class C';c='b-dg'}document.getElementById('cpR').innerHTML='<strong>Child-Pugh: '+t+'/15</strong> <span class="badge '+c+'">'+cls+'</span>'}
+function calcBMI(){var w=+document.getElementById('bW').value;var hcm=+document.getElementById('bH').value;var h=hcm/100;if(!w||!h)return;var bmi=w/(h*h);var bsa=Math.sqrt((hcm*w)/3600);var c=bmi<18.5?'Under':bmi<25?'Normal':bmi<30?'Over':bmi<35?'Obese I':bmi<40?'Obese II':'Obese III';document.getElementById('bR').innerHTML='<div class="res"><div>BMI: <strong>'+bmi.toFixed(1)+'</strong> — '+c+'</div><div>BSA: <strong>'+bsa.toFixed(2)+' m²</strong></div></div>'}
+function calcPeds(){var age=+document.getElementById('pA').value;var wt=+document.getElementById('pW').value;var auto=!document.getElementById('pW').value;if(!wt){if(age<1)wt=8;else if(age<=10)wt=(age+4)*2;else wt=age*3}var hr=age<1?'100-160':age<3?'90-150':age<6?'80-140':'70-120';var rr=age<1?'30-60':age<3?'24-40':age<6?'22-34':'18-30';document.getElementById('pR').innerHTML='<div class="res"><div>Weight: <strong>'+wt.toFixed(1)+' kg</strong> '+(auto?'(APLS)':'')+'</div><div>HR: <strong>'+hr+'</strong></div><div>RR: <strong>'+rr+'</strong></div><div style="margin-top:6px;
