@@ -1,757 +1,575 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Pocket Nurse" />
-  <title>Pocket Nurse | المساعد السريري</title>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z' fill='%23fff'/%3E%3C/svg%3E" />
-
-  <script>
-    // PWA Manifest via data URI (works on iOS Safari)
-    (function () {
-      const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230284c7'/%3E%3Cpath d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z' fill='%23fff'/%3E%3C/svg%3E";
-      const m = {
-        name: "Pocket Nurse", short_name: "Pocket Nurse", start_url: ".",
-        display: "standalone", background_color: "#0b1120", theme_color: "#0284c7",
-        orientation: "portrait",
-        icons: [{ src: icon, sizes: "192x192", type: "image/svg+xml" }, { src: icon, sizes: "512x512", type: "image/svg+xml" }]
-      };
-      const l = document.createElement('link');
-      l.rel = 'manifest';
-      l.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(m));
-      document.head.appendChild(l);
-    })();
-    // Basic offline cache for repeat visits (no SW in single-file mode)
-    if ('caches' in window) {
-      window.addEventListener('load', () => {
-        caches.open('pocket-nurse-v2').then(c => c.add(location.href)).catch(()=>{});
-      });
-    }
-  </script>
-
-  <style>
-    :root {
-      --bg: #0b1120; --surface: #1e293b; --surface-alt: #162033; --border: #334155;
-      --text: #f8fafc; --muted: #94a3b8; --primary: #38bdf8; --primary-dark: #0284c7;
-      --danger: #ef4444; --danger-bg: rgba(239,68,68,.15); --success: #10b981;
-      --warning: #f59e0b; --radius: 16px; --shadow: rgba(0,0,0,.4);
-    }
-    body.light {
-      --bg: #f1f5f9; --surface: #ffffff; --surface-alt: #f8fafc; --border: #cbd5e1;
-      --text: #0f172a; --muted: #64748b; --primary-dark: #0369a1;
-      --shadow: rgba(15,23,42,.1);
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-      background:var(--bg); color:var(--text); padding-bottom:88px; line-height:1.5; transition:background .25s, color .25s; }
-    body.ltr { direction: ltr; }
-
-    header { position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:10px 14px;
-      display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .brand { display:flex; align-items:center; gap:10px; min-width:0; }
-    .brand-icon { width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#0ea5e9,#2563eb);
-      display:grid; place-items:center; font-weight:900; font-size:19px; color:#fff; flex:0 0 auto; }
-    .brand h1 { margin:0; font-size:.98rem; font-weight:800; line-height:1.2; }
-    .brand span { font-size:.68rem; color:var(--primary); display:block; margin-top:1px; }
-    .header-actions { display:flex; align-items:center; gap:6px; }
-    .icon-btn { background:var(--surface); border:1px solid var(--border); color:var(--text);
-      border-radius:10px; width:36px; height:36px; font-size:1rem; cursor:pointer; display:grid; place-items:center; }
-    .code-blue-btn { background:var(--danger); color:#fff; border:none; border-radius:999px;
-      padding:7px 12px; font-weight:800; font-size:.76rem; cursor:pointer;
-      display:flex; align-items:center; gap:4px; box-shadow:0 0 14px rgba(239,68,68,.45);
-      animation:pulse 2s infinite; white-space:nowrap; }
-    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
-
-    main { max-width:720px; margin:0 auto; padding:14px; }
-    .view { display:none; animation:fadeIn .2s ease; }
-    .view.active { display:block; }
-    @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
-
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
-      padding:14px; margin-bottom:12px; box-shadow:0 1px 3px var(--shadow); }
-    .card h2 { margin:0 0 10px; font-size:.98rem; color:var(--primary); display:flex; align-items:center; gap:6px; }
-
-    label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px; font-weight:600; }
-    input, select, textarea { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text);
-      border-radius:10px; padding:10px 11px; font-size:.92rem; font-family:inherit; margin-bottom:10px; outline:none; }
-    input:focus, select:focus, textarea:focus { border-color:var(--primary); }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-
-    .btn { width:100%; background:linear-gradient(135deg, var(--primary), var(--primary-dark)); color:#0f172a;
-      border:none; border-radius:11px; padding:11px; font-weight:800; font-size:.9rem; cursor:pointer; font-family:inherit; }
-    .btn-secondary { background:var(--surface-alt); color:var(--text); border:1px solid var(--border); }
-    .btn-sm { padding:7px 11px; font-size:.78rem; width:auto; }
-
-    .result-box { background:var(--bg); border-right:4px solid var(--primary); border-radius:10px;
-      padding:11px 13px; margin-top:10px; font-size:.88rem; }
-    body.ltr .result-box { border-right:0; border-left:4px solid var(--primary); }
-    .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:.72rem; font-weight:700; }
-    .badge-ok { background:rgba(16,185,129,.2); color:#34d399; }
-    .badge-warn { background:rgba(245,158,11,.2); color:#fbbf24; }
-    .badge-danger { background:rgba(239,68,68,.2); color:#f87171; }
-    .badge-info { background:rgba(56,189,248,.2); color:#7dd3fc; }
-
-    .pills { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:10px; scrollbar-width:none; }
-    .pills::-webkit-scrollbar { display:none; }
-    .pill { background:var(--surface); border:1px solid var(--border); color:var(--muted);
-      padding:7px 12px; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap; cursor:pointer; font-family:inherit; }
-    .pill.active { background:var(--primary); color:#0b1120; border-color:var(--primary); }
-
-    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:40;
-      background:color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter:blur(12px);
-      border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr);
-      padding:6px 4px env(safe-area-inset-bottom,8px); }
-    .nav-item { background:none; border:none; color:var(--muted); display:flex; flex-direction:column;
-      align-items:center; gap:2px; font-size:.66rem; font-weight:700; cursor:pointer; padding:3px 0; font-family:inherit; }
-    .nav-item.active { color:var(--primary); }
-    .nav-item span.ico { font-size:1.2rem; }
-
-    .modal-backdrop { display:none; position:fixed; inset:0; z-index:60; background:rgba(2,6,23,.9);
-      backdrop-filter:blur(6px); padding:14px; overflow-y:auto; }
-    .modal-backdrop.open { display:flex; align-items:center; justify-content:center; }
-    .modal-card { width:100%; max-width:480px; background:var(--surface); border:2px solid var(--danger);
-      border-radius:18px; padding:16px; }
-    .timer-display { font-size:2.4rem; font-weight:900; text-align:center; font-variant-numeric:tabular-nums;
-      color:var(--text); background:var(--danger-bg); border-radius:12px; padding:10px; margin:8px 0; }
-    .log-list { max-height:150px; overflow-y:auto; background:var(--bg); border-radius:8px;
-      padding:8px 10px; font-size:.78rem; margin-top:8px; }
-
-    .alert { border-radius:10px; padding:10px 12px; font-size:.8rem; margin:8px 0; line-height:1.6; }
-    .alert-danger { background:rgba(239,68,68,.1); border:1px solid rgba(248,113,113,.35); color:var(--text); border-right:4px solid #ef4444; }
-    .alert-warning { background:rgba(245,158,11,.1); border:1px solid rgba(251,191,36,.35); color:var(--text); border-right:4px solid #f59e0b; }
-    .alert-info { background:rgba(56,189,248,.08); border:1px solid rgba(125,211,252,.35); color:var(--text); border-right:4px solid #38bdf8; }
-    body.ltr .alert { border-right:0; border-left:4px solid; }
-    body.ltr .alert-danger { border-left-color:#ef4444; }
-    body.ltr .alert-warning { border-left-color:#f59e0b; }
-    body.ltr .alert-info { border-left-color:#38bdf8; }
-    .alert strong { display:block; margin-bottom:3px; font-weight:800; }
-
-    .collapse-btn { background:var(--surface-alt); border:1px solid var(--border); border-radius:10px;
-      padding:8px 12px; font-size:.82rem; font-weight:700; width:100%; text-align:start; cursor:pointer;
-      color:var(--text); font-family:inherit; display:flex; justify-content:space-between; align-items:center; }
-    .collapse-body { display:none; padding:10px 0; }
-    .collapse-body.open { display:block; }
-
-    .acls-card { background:var(--surface-alt); border:1px solid var(--border); border-radius:10px;
-      padding:10px 12px; margin:6px 0; font-size:.82rem; }
-    .acls-card strong { color:var(--primary); }
-    .acls-card ul { margin:4px 0 0; padding-inline-start:18px; }
-    .acls-card li { margin:2px 0; font-size:.78rem; }
-
-    /* First Aid */
-    .fa-hero { background:linear-gradient(135deg,#10243b,#172554 70%,#123047); border:1px solid #28506c;
-      border-radius:20px; padding:16px; margin-bottom:12px; }
-    body.light .fa-hero { background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeafe); border-color:#93c5fd; }
-    .fa-hero-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
-    .fa-kicker { font-size:.64rem; letter-spacing:1.2px; color:#7dd3fc; font-weight:900; }
-    .fa-hero h2 { font-size:1.15rem; margin:4px 0 6px; color:var(--text); }
-    .fa-hero p { font-size:.82rem; color:var(--muted); margin:0; }
-    .fa-hero-icon { width:48px; height:48px; flex:0 0 48px; border-radius:14px; background:rgba(56,189,248,.15);
-      border:1px solid rgba(125,211,252,.35); display:grid; place-items:center; font-size:1.6rem; color:#7dd3fc; }
-    .fa-emergency { display:flex; align-items:center; justify-content:space-between; gap:10px;
-      background:rgba(127,29,29,.36); border:1px solid rgba(248,113,113,.42); border-radius:12px;
-      padding:10px; margin-top:14px; }
-    .fa-emergency strong { font-size:.85rem; color:#fecaca; display:block; }
-    .fa-emergency span { font-size:.72rem; color:#fee2e2; display:block; margin-top:2px; }
-    .fa-call { background:#ef4444; color:white; text-decoration:none; border-radius:8px;
-      padding:8px 10px; font-weight:900; font-size:.78rem; white-space:nowrap; }
-    .fa-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; }
-    .fa-stats div { background:rgba(2,6,23,.28); border:1px solid rgba(148,163,184,.18);
-      border-radius:10px; padding:8px; text-align:center; }
-    .fa-stats strong { display:block; color:var(--text); font-size:1rem; }
-    .fa-stats span { display:block; color:var(--muted); font-size:.66rem; margin-top:2px; }
-    .fa-safety-note { background:rgba(14,165,233,.08); border:1px solid rgba(56,189,248,.28);
-      border-right:4px solid #38bdf8; border-radius:12px; padding:11px 12px; margin-bottom:14px; }
-    body.ltr .fa-safety-note { border-right:0; border-left:4px solid #38bdf8; }
-    .fa-safety-note strong { color:var(--primary); font-size:.85rem; }
-    .fa-safety-note p { margin:4px 0 0; color:var(--muted); font-size:.78rem; line-height:1.65; }
-    .fa-toolbar { position:sticky; top:60px; z-index:20; background:color-mix(in srgb, var(--bg) 96%, transparent);
-      padding:8px 0 8px; backdrop-filter:blur(12px); }
-    .fa-search-wrap { display:flex; align-items:center; gap:8px; background:var(--surface);
-      border:1px solid var(--border); border-radius:12px; padding:0 12px; }
-    .fa-search-wrap span { font-size:1.3rem; color:var(--muted); }
-    .fa-search-wrap input { border:0 !important; background:transparent !important; margin:0 !important;
-      padding:11px 0 !important; box-shadow:none !important; }
-    .fa-filters { display:flex; gap:6px; overflow-x:auto; padding:8px 1px 3px; scrollbar-width:none; }
-    .fa-filters::-webkit-scrollbar { display:none; }
-    .fa-filter { white-space:nowrap; border:1px solid var(--border); border-radius:999px;
-      background:var(--surface); color:var(--muted); padding:6px 11px; font-size:.74rem;
-      font-weight:700; font-family:inherit; cursor:pointer; }
-    .fa-filter.active { background:#0c4a6e; border-color:#0ea5e9; color:#e0f2fe; }
-    .fa-section-heading { display:flex; align-items:end; justify-content:space-between; margin:10px 0; }
-    .fa-section-heading h3 { margin:2px 0 0; font-size:1rem; }
-    .fa-count { font-size:.72rem; color:var(--muted); }
-    .fa-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .fa-case { text-align:start; background:var(--surface); border:1px solid var(--border);
-      border-radius:14px; padding:11px; min-height:140px; color:var(--text); cursor:pointer;
-      transition:transform .15s, border-color .15s; display:flex; flex-direction:column; gap:7px; font-family:inherit; }
-    .fa-case:active { transform:scale(.98); }
-    .fa-case:hover { border-color:#64748b; }
-    .fa-case-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
-    .fa-case-icon { font-size:1.3rem; }
-    .fa-level { font-size:.62rem; font-weight:900; border-radius:999px; padding:3px 7px; white-space:nowrap; }
-    .fa-level.critical { background:rgba(239,68,68,.18); color:#fca5a5; }
-    .fa-level.high { background:rgba(249,115,22,.18); color:#fdba74; }
-    .fa-level.moderate { background:rgba(234,179,8,.16); color:#fde047; }
-    .fa-level.low { background:rgba(34,197,94,.15); color:#86efac; }
-    .fa-case h4 { font-size:.86rem; margin:0; line-height:1.35; }
-    .fa-case p { font-size:.72rem; color:var(--muted); margin:0; line-height:1.5; flex:1; }
-    .fa-case-foot { display:flex; justify-content:space-between; align-items:center; color:#7dd3fc;
-      font-size:.68rem; font-weight:800; }
-    .fa-reference-card { margin-top:14px; background:var(--surface); border:1px solid var(--border);
-      border-radius:14px; padding:13px; }
-    .fa-reference-card h3 { font-size:.9rem; margin:0 0 6px; color:var(--primary); }
-    .fa-reference-card p { font-size:.75rem; color:var(--muted); line-height:1.6; margin:0 0 8px; }
-    .fa-reference-card a { display:block; color:#7dd3fc; font-size:.74rem; text-decoration:none;
-      padding:6px 0; border-top:1px solid var(--border); }
-    .fa-disclaimer { font-size:.68rem; line-height:1.65; color:var(--muted); margin:10px 2px; }
-    .fa-modal { display:none; position:fixed; inset:0; z-index:90; background:rgba(2,6,23,.9);
-      backdrop-filter:blur(7px); padding:12px; overflow-y:auto; }
-    .fa-modal.open { display:flex; align-items:flex-start; justify-content:center; }
-    .fa-detail-card { width:100%; max-width:560px; background:var(--surface);
-      border:1px solid var(--border); border-radius:18px; padding:15px; margin:auto;
-      box-shadow:0 24px 80px rgba(0,0,0,.5); }
-    .fa-detail-head { display:flex; justify-content:space-between; gap:10px;
-      border-bottom:1px solid var(--border); padding-bottom:11px; margin-bottom:11px; }
-    .fa-detail-head h2 { font-size:1.05rem; margin:5px 0 3px; color:var(--text); }
-    .fa-detail-head p { font-size:.75rem; color:var(--muted); margin:0; }
-    .fa-close { width:33px; height:33px; border:1px solid var(--border); background:var(--surface-alt);
-      color:var(--text); border-radius:10px; font-size:.95rem; cursor:pointer; flex:0 0 33px; }
-    .fa-detail-section { margin:11px 0; }
-    .fa-detail-section h3 { font-size:.83rem; color:var(--primary); margin:0 0 6px; }
-    .fa-detail-section ul { margin:0; padding-inline-start:18px; }
-    .fa-detail-section li { font-size:.78rem; line-height:1.65; color:var(--text); margin:3px 0; }
-    .fa-warning { background:rgba(239,68,68,.09); border:1px solid rgba(248,113,113,.3);
-      border-right:4px solid #ef4444; border-radius:10px; padding:10px; margin-top:10px; }
-    body.ltr .fa-warning { border-right:0; border-left:4px solid #ef4444; }
-    .fa-warning strong { color:#fca5a5; font-size:.8rem; }
-    .fa-warning ul { margin:4px 0 0; padding-inline-start:18px; }
-    .fa-warning li { font-size:.76rem; line-height:1.6; color:var(--text); margin:2px 0; }
-    .fa-detail-footer { display:flex; justify-content:space-between; align-items:center; gap:8px;
-      background:rgba(127,29,29,.2); border-radius:10px; padding:10px; margin-top:12px; }
-    .fa-detail-footer span { font-size:.7rem; color:#fecaca; line-height:1.4; }
-    .fa-detail-footer a { background:#dc2626; color:#fff; text-decoration:none; border-radius:8px;
-      padding:7px 9px; font-size:.74rem; font-weight:900; white-space:nowrap; }
-    .fa-empty { grid-column:1/-1; text-align:center; padding:24px 10px; color:var(--muted);
-      background:var(--surface); border:1px dashed var(--border); border-radius:12px; font-size:.85rem; }
-
-    @media(max-width:380px){
-      .fa-grid{grid-template-columns:1fr} .fa-case{min-height:120px}
-      .fa-emergency{flex-direction:column;align-items:flex-start} .fa-call{width:100%;text-align:center}
-      .fa-detail-footer{flex-direction:column;align-items:stretch} .fa-detail-footer a{text-align:center}
-      .grid-3{grid-template-columns:1fr 1fr}
-    }
-    @media print {
-      body { background:#fff; color:#000; padding:0; }
-      header, nav.bottom-nav, .no-print, .pills { display:none !important; }
-      .view { display:none !important; }
-      #view-sbar { display:block !important; }
-      .card { border:1px solid #cbd5e1; background:#fff; color:#000; box-shadow:none; }
-      textarea, input { border:1px solid #94a3b8; background:#fff; color:#000; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0f172a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Pocket Nurse</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230284c7'/%3E%3Cpath d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z' fill='%23fff'/%3E%3C/svg%3E" />
+<script>
+(function(){
+  const icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230284c7'/%3E%3Cpath d='M224 128h64v96h96v64h-96v96h-64v-96h-96v-64h96z' fill='%23fff'/%3E%3C/svg%3E";
+  const m={name:"Pocket Nurse",short_name:"Pocket Nurse",start_url:".",display:"standalone",background_color:"#0b1120",theme_color:"#0284c7",orientation:"portrait",icons:[{src:icon,sizes:"192x192",type:"image/svg+xml"},{src:icon,sizes:"512x512",type:"image/svg+xml"}]};
+  const l=document.createElement('link');l.rel='manifest';l.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+})();
+if('caches' in window){window.addEventListener('load',()=>{caches.open('pn-v2').then(c=>c.add(location.href)).catch(()=>{});});}
+</script>
+<style>
+:root{--bg:#0b1120;--surface:#1e293b;--surface-alt:#162033;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--primary:#38bdf8;--primary-dark:#0284c7;--danger:#ef4444;--danger-bg:rgba(239,68,68,.15);--success:#10b981;--warning:#f59e0b;--radius:16px}
+body.light{--bg:#f1f5f9;--surface:#fff;--surface-alt:#f8fafc;--border:#cbd5e1;--text:#0f172a;--muted:#64748b;--primary-dark:#0369a1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px;line-height:1.5;transition:background .25s,color .25s}
+body.ltr{direction:ltr}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#2563eb);display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;flex:0 0 auto}
+.brand h1{margin:0;font-size:.98rem;font-weight:800;line-height:1.2}
+.brand span{font-size:.68rem;color:var(--primary);display:block;margin-top:1px}
+.header-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;width:36px;height:36px;font-size:1rem;cursor:pointer;display:grid;place-items:center}
+.code-blue-btn{background:var(--danger);color:#fff;border:none;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.76rem;cursor:pointer;display:flex;align-items:center;gap:4px;box-shadow:0 0 14px rgba(239,68,68,.45);animation:pulse 2s infinite;white-space:nowrap}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+main{max-width:720px;margin:0 auto;padding:14px}
+.view{display:none;animation:fadeIn .2s ease}.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.card h2{margin:0 0 10px;font-size:.98rem;color:var(--primary);display:flex;align-items:center;gap:6px}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 11px;font-size:.92rem;font-family:inherit;margin-bottom:10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.btn{width:100%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#0f172a;border:none;border-radius:11px;padding:11px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}
+.btn-secondary{background:var(--surface-alt);color:var(--text);border:1px solid var(--border)}
+.btn-sm{padding:7px 11px;font-size:.78rem;width:auto}
+.result-box{background:var(--bg);border-right:4px solid var(--primary);border-radius:10px;padding:11px 13px;margin-top:10px;font-size:.88rem}
+body.ltr .result-box{border-right:0;border-left:4px solid var(--primary)}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:.72rem;font-weight:700}
+.badge-ok{background:rgba(16,185,129,.2);color:#34d399}
+.badge-warn{background:rgba(245,158,11,.2);color:#fbbf24}
+.badge-danger{background:rgba(239,68,68,.2);color:#f87171}
+.badge-info{background:rgba(56,189,248,.2);color:#7dd3fc}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.pill.active{background:var(--primary);color:#0b1120;border-color:var(--primary)}
+nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px env(safe-area-inset-bottom,8px)}
+.nav-item{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;font-weight:700;cursor:pointer;padding:3px 0;font-family:inherit}
+.nav-item.active{color:var(--primary)}
+.nav-item span.ico{font-size:1.2rem}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.9);backdrop-filter:blur(6px);padding:14px;overflow-y:auto}
+.modal-backdrop.open{display:flex;align-items:center;justify-content:center}
+.modal-card{width:100%;max-width:480px;background:var(--surface);border:2px solid var(--danger);border-radius:18px;padding:16px}
+.timer-display{font-size:2.4rem;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;color:var(--text);background:var(--danger-bg);border-radius:12px;padding:10px;margin:8px 0}
+.log-list{max-height:150px;overflow-y:auto;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:.78rem;margin-top:8px}
+.alert{border-radius:10px;padding:10px 12px;font-size:.8rem;margin:8px 0;line-height:1.6}
+.alert-danger{background:rgba(239,68,68,.1);border:1px solid rgba(248,113,113,.35);border-right:4px solid #ef4444}
+.alert-warning{background:rgba(245,158,11,.1);border:1px solid rgba(251,191,36,.35);border-right:4px solid #f59e0b}
+.alert-info{background:rgba(56,189,248,.08);border:1px solid rgba(125,211,252,.35);border-right:4px solid #38bdf8}
+body.ltr .alert{border-right:0;border-left:4px solid}
+body.ltr .alert-danger{border-left-color:#ef4444}
+body.ltr .alert-warning{border-left-color:#f59e0b}
+body.ltr .alert-info{border-left-color:#38bdf8}
+.alert strong{display:block;margin-bottom:3px;font-weight:800}
+.collapse-btn{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:700;width:100%;text-align:start;cursor:pointer;color:var(--text);font-family:inherit;display:flex;justify-content:space-between;align-items:center}
+.collapse-body{display:none;padding:10px 0}
+.collapse-body.open{display:block}
+.acls-card{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:.82rem}
+.acls-card strong{color:var(--primary)}
+.acls-card ul{margin:4px 0 0;padding-inline-start:18px}
+.acls-card li{margin:2px 0;font-size:.78rem}
+.fa-hero{background:linear-gradient(135deg,#10243b,#172554 70%,#123047);border:1px solid #28506c;border-radius:20px;padding:16px;margin-bottom:12px}
+body.light .fa-hero{background:linear-gradient(135deg,#dbeafe,#bfdbfe 70%,#dbeafe);border-color:#93c5fd}
+.fa-hero-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fa-kicker{font-size:.64rem;letter-spacing:1.2px;color:#7dd3fc;font-weight:900}
+.fa-hero h2{font-size:1.15rem;margin:4px 0 6px;color:var(--text)}
+.fa-hero p{font-size:.82rem;color:var(--muted);margin:0}
+.fa-hero-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:rgba(56,189,248,.15);border:1px solid rgba(125,211,252,.35);display:grid;place-items:center;font-size:1.6rem;color:#7dd3fc}
+.fa-emergency{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(127,29,29,.36);border:1px solid rgba(248,113,113,.42);border-radius:12px;padding:10px;margin-top:14px}
+.fa-emergency strong{font-size:.85rem;color:#fecaca;display:block}
+.fa-emergency span{font-size:.72rem;color:#fee2e2;display:block;margin-top:2px}
+.fa-call{background:#ef4444;color:#fff;text-decoration:none;border-radius:8px;padding:8px 10px;font-weight:900;font-size:.78rem;white-space:nowrap}
+.fa-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.fa-stats div{background:rgba(2,6,23,.28);border:1px solid rgba(148,163,184,.18);border-radius:10px;padding:8px;text-align:center}
+.fa-stats strong{display:block;color:var(--text);font-size:1rem}
+.fa-stats span{display:block;color:var(--muted);font-size:.66rem;margin-top:2px}
+.fa-safety-note{background:rgba(14,165,233,.08);border:1px solid rgba(56,189,248,.28);border-right:4px solid #38bdf8;border-radius:12px;padding:11px 12px;margin-bottom:14px}
+body.ltr .fa-safety-note{border-right:0;border-left:4px solid #38bdf8}
+.fa-safety-note strong{color:var(--primary);font-size:.85rem}
+.fa-safety-note p{margin:4px 0 0;color:var(--muted);font-size:.78rem;line-height:1.65}
+.fa-toolbar{position:sticky;top:60px;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);padding:8px 0;backdrop-filter:blur(12px)}
+.fa-search-wrap{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 12px}
+.fa-search-wrap span{font-size:1.3rem;color:var(--muted)}
+.fa-search-wrap input{border:0!important;background:transparent!important;margin:0!important;padding:11px 0!important;box-shadow:none!important}
+.fa-filters{display:flex;gap:6px;overflow-x:auto;padding:8px 1px 3px;scrollbar-width:none}
+.fa-filters::-webkit-scrollbar{display:none}
+.fa-filter{white-space:nowrap;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--muted);padding:6px 11px;font-size:.74rem;font-weight:700;font-family:inherit;cursor:pointer}
+.fa-filter.active{background:#0c4a6e;border-color:#0ea5e9;color:#e0f2fe}
+.fa-section-heading{display:flex;align-items:end;justify-content:space-between;margin:10px 0}
+.fa-section-heading h3{margin:2px 0 0;font-size:1rem}
+.fa-count{font-size:.72rem;color:var(--muted)}
+.fa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fa-case{text-align:start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px;min-height:140px;color:var(--text);cursor:pointer;transition:transform .15s,border-color .15s;display:flex;flex-direction:column;gap:7px;font-family:inherit}
+.fa-case:active{transform:scale(.98)}.fa-case:hover{border-color:#64748b}
+.fa-case-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fa-case-icon{font-size:1.3rem}
+.fa-level{font-size:.62rem;font-weight:900;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.fa-level.critical{background:rgba(239,68,68,.18);color:#fca5a5}
+.fa-level.high{background:rgba(249,115,22,.18);color:#fdba74}
+.fa-level.moderate{background:rgba(234,179,8,.16);color:#fde047}
+.fa-level.low{background:rgba(34,197,94,.15);color:#86efac}
+.fa-case h4{font-size:.86rem;margin:0;line-height:1.35}
+.fa-case p{font-size:.72rem;color:var(--muted);margin:0;line-height:1.5;flex:1}
+.fa-case-foot{display:flex;justify-content:space-between;align-items:center;color:#7dd3fc;font-size:.68rem;font-weight:800}
+.fa-reference-card{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px}
+.fa-reference-card h3{font-size:.9rem;margin:0 0 6px;color:var(--primary)}
+.fa-reference-card p{font-size:.75rem;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.fa-reference-card a{display:block;color:#7dd3fc;font-size:.74rem;text-decoration:none;padding:6px 0;border-top:1px solid var(--border)}
+.fa-disclaimer{font-size:.68rem;line-height:1.65;color:var(--muted);margin:10px 2px}
+.fa-modal{display:none;position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.9);backdrop-filter:blur(7px);padding:12px;overflow-y:auto}
+.fa-modal.open{display:flex;align-items:flex-start;justify-content:center}
+.fa-detail-card{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px;margin:auto;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.fa-detail-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:11px;margin-bottom:11px}
+.fa-detail-head h2{font-size:1.05rem;margin:5px 0 3px;color:var(--text)}
+.fa-detail-head p{font-size:.75rem;color:var(--muted);margin:0}
+.fa-close{width:33px;height:33px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);border-radius:10px;font-size:.95rem;cursor:pointer;flex:0 0 33px}
+.fa-detail-section{margin:11px 0}
+.fa-detail-section h3{font-size:.83rem;color:var(--primary);margin:0 0 6px}
+.fa-detail-section ul{margin:0;padding-inline-start:18px}
+.fa-detail-section li{font-size:.78rem;line-height:1.65;color:var(--text);margin:3px 0}
+.fa-warning{background:rgba(239,68,68,.09);border:1px solid rgba(248,113,113,.3);border-right:4px solid #ef4444;border-radius:10px;padding:10px;margin-top:10px}
+body.ltr .fa-warning{border-right:0;border-left:4px solid #ef4444}
+.fa-warning strong{color:#fca5a5;font-size:.8rem}
+.fa-warning ul{margin:4px 0 0;padding-inline-start:18px}
+.fa-warning li{font-size:.76rem;line-height:1.6;color:var(--text);margin:2px 0}
+.fa-detail-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(127,29,29,.2);border-radius:10px;padding:10px;margin-top:12px}
+.fa-detail-footer span{font-size:.7rem;color:#fecaca;line-height:1.4}
+.fa-detail-footer a{background:#dc2626;color:#fff;text-decoration:none;border-radius:8px;padding:7px 9px;font-size:.74rem;font-weight:900;white-space:nowrap}
+.fa-empty{grid-column:1/-1;text-align:center;padding:24px 10px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:12px;font-size:.85rem}
+@media(max-width:380px){.fa-grid{grid-template-columns:1fr}.fa-emergency{flex-direction:column;align-items:flex-start}.fa-call{width:100%;text-align:center}.fa-detail-footer{flex-direction:column;align-items:stretch}.fa-detail-footer a{text-align:center}.grid-3{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff;color:#000;padding:0}header,nav.bottom-nav,.no-print,.pills{display:none!important}.view{display:none!important}#view-sbar{display:block!important}.card{border:1px solid #cbd5e1;background:#fff;color:#000;box-shadow:none}textarea,input{border:1px solid #94a3b8;background:#fff;color:#000}}
+</style>
 </head>
 <body>
 
-<!-- ═══════ DISCLAIMER MODAL (first visit) ═══════ -->
 <div id="disclaimerModal" class="modal-backdrop">
-  <div class="modal-card" style="border-color:var(--warning);">
-    <div style="text-align:center; font-size:2rem; margin-bottom:6px;">⚠️</div>
-    <h2 style="margin:0 0 8px; color:var(--warning); text-align:center;" data-i18n="disclaimer_title">تنبيه مهم قبل الاستخدام</h2>
-    <div class="alert alert-warning" style="margin-bottom:12px;">
+  <div class="modal-card" style="border-color:var(--warning)">
+    <div style="text-align:center;font-size:2rem;margin-bottom:6px">⚠️</div>
+    <h2 style="margin:0 0 8px;color:var(--warning);text-align:center" data-i18n="disclaimer_title">تنبيه مهم قبل الاستخدام</h2>
+    <div class="alert alert-warning">
       <strong data-i18n="disclaimer_strong">مرجع تعليمي مساعد فقط</strong>
-      <span data-i18n="disclaimer_body">هذا التطبيق أداة تعليمية لتذكير الممرض/الممرضة بالمعلومات الأساسية، ولا يُغني عن التقييم السريري، دليل الأدوية الرسمي، بروتوكول منشأتك، أو استشارة الصيدلي/الطبيب. لا تُدخل بيانات مريض حقيقية في الأداة إذا كنت ستشاركها علنًا. المعلومات قد لا تكون محدّثة، والمستخدم مسؤول عن التحقق من أي معلومة قبل تطبيقها.</span>
+      <span data-i18n="disclaimer_body">هذا التطبيق أداة تعليمية لتذكير الممرض/الممرضة، ولا يُغني عن التقييم السريري أو دليل الأدوية الرسمي أو بروتوكول منشأتك. لا تُدخل بيانات مريض حقيقية إذا كنت ستشارك الجهاز. المستخدم مسؤول عن التحقق من أي معلومة.</span>
     </div>
-    <button class="btn" onclick="acceptDisclaimer()" data-i18n="disclaimer_accept">✅ أوافق، ابدأ الاستخدام</button>
+    <button class="btn" onclick="acceptDisclaimer()" data-i18n="disclaimer_accept">✅ أوافق، ابدأ</button>
   </div>
 </div>
 
 <header>
   <div class="brand">
     <div class="brand-icon">+</div>
-    <div>
-      <h1>Pocket Nurse</h1>
-      <span data-i18n="brand_sub">المساعد السريري • v2.0</span>
-    </div>
+    <div><h1>Pocket Nurse</h1><span data-i18n="brand_sub">المساعد السريري • v2.0</span></div>
   </div>
   <div class="header-actions">
-    <button class="icon-btn" onclick="toggleLang()" title="AR / EN" aria-label="Language">🌐</button>
-    <button class="icon-btn" onclick="toggleTheme()" title="Theme" aria-label="Theme" id="themeBtn">🌙</button>
+    <button class="icon-btn" onclick="toggleLang()" title="AR/EN">🌐</button>
+    <button class="icon-btn" onclick="toggleTheme()" title="Theme" id="themeBtn">🌙</button>
     <button class="code-blue-btn" onclick="openCodeBlue()">🚨 Code Blue</button>
   </div>
 </header>
 
 <main>
-  <!-- ═══════════ 1. DRUGS ═══════════ -->
-  <section id="view-drugs" class="view active">
-    <div class="card">
-      <h2 data-i18n="drug_search_title">💊 باحث الأدوية السريري (OpenFDA)</h2>
-      <div class="alert alert-info" style="margin-bottom:10px;">
-        <span data-i18n="drug_search_note">المصدر: قاعدة OpenFDA الأمريكية (بالإنجليزية فقط). الجرعات والتحذيرات قد تختلف عن SFDA وبروتوكول منشأتك — تحقق دائمًا.</span>
-      </div>
-      <label data-i18n="drug_search_label">الاسم العلمي بالإنجليزية</label>
-      <div style="display:flex; gap:6px;">
-        <input type="text" id="drugQuery" placeholder="Paracetamol, Vancomycin, Heparin..."
-               style="margin-bottom:0;" onkeydown="if(event.key==='Enter')searchDrug()" />
-        <button class="btn btn-sm" onclick="searchDrug()" data-i18n="btn_search">بحث</button>
-      </div>
-      <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:10px;">
-        <button class="pill" onclick="quickDrug('Paracetamol')">Paracetamol</button>
-        <button class="pill" onclick="quickDrug('Vancomycin')">Vancomycin</button>
-        <button class="pill" onclick="quickDrug('Heparin')">Heparin</button>
-        <button class="pill" onclick="quickDrug('Morphine')">Morphine</button>
-        <button class="pill" onclick="quickDrug('Insulin')">Insulin</button>
-        <button class="pill" onclick="quickDrug('Digoxin')">Digoxin</button>
-        <button class="pill" onclick="quickDrug('Furosemide')">Furosemide</button>
-        <button class="pill" onclick="quickDrug('Potassium Chloride')">KCl</button>
-        <button class="pill" onclick="quickDrug('Atropine')">Atropine</button>
-        <button class="pill" onclick="quickDrug('Adenosine')">Adenosine</button>
-      </div>
-      <div id="drugResult"></div>
+<!-- ═══ 1. DRUGS ═══ -->
+<section id="view-drugs" class="view active">
+  <div class="card">
+    <h2 data-i18n="drug_search_title">💊 باحث الأدوية (OpenFDA)</h2>
+    <div class="alert alert-info" style="margin-bottom:10px">
+      <span data-i18n="drug_search_note">المصدر: OpenFDA الأمريكية (إنجليزية فقط). تحقق من SFDA وبروتوكول منشأتك.</span>
     </div>
-
-    <div class="card">
-      <h2 data-i18n="inter_title">⚠️ فاحص التفاعلات الدوائية (قائمة محدودة)</h2>
-      <div class="alert alert-danger">
-        <strong data-i18n="inter_warning_strong">⚠️ لا تُستخدم كمرجع سريري نهائي</strong>
-        <span data-i18n="inter_warning_body">هذه قائمة محدودة من ~35 تفاعلًا شائعًا للاستخدام كتذكير فقط. النتيجة "لا تفاعل" لا تعني الأمان. راجع الصيدلي أو أداة معتمدة (Lexicomp / Medscape / Micromedex).</span>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label data-i18n="inter_drug1">الدواء الأول</label>
-          <input type="text" id="intDrug1" placeholder="Warfarin" />
-        </div>
-        <div>
-          <label data-i18n="inter_drug2">الدواء الثاني</label>
-          <input type="text" id="intDrug2" placeholder="Aspirin" />
-        </div>
-      </div>
-      <button class="btn btn-secondary" onclick="checkInteraction()" data-i18n="inter_check">فحص التفاعل المحتمل</button>
-      <div id="intResult"></div>
+    <label data-i18n="drug_search_label">الاسم العلمي بالإنجليزية</label>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="drugQuery" placeholder="Paracetamol..." style="margin-bottom:0" onkeydown="if(event.key==='Enter')searchDrug()" />
+      <button class="btn btn-sm" onclick="searchDrug()" data-i18n="btn_search">بحث</button>
     </div>
-  </section>
-
-  <!-- ═══════════ 2. CALCULATORS ═══════════ -->
-  <section id="view-calc" class="view">
-    <div class="pills">
-      <button class="pill active" onclick="switchCalc('iv',this)">💧 IV</button>
-      <button class="pill" onclick="switchCalc('dose',this)">💉 Dose</button>
-      <button class="pill" onclick="switchCalc('drip',this)">💊 Drips</button>
-      <button class="pill" onclick="switchCalc('abg',this)">🫁 ABG</button>
-      <button class="pill" onclick="switchCalc('gcs',this)">🧠 GCS</button>
-      <button class="pill" onclick="switchCalc('news2',this)">📊 NEWS2</button>
-      <button class="pill" onclick="switchCalc('crcl',this)">🫘 CrCl</button>
-      <button class="pill" onclick="switchCalc('bmi',this)">⚖️ BMI/BSA</button>
-      <button class="pill" onclick="switchCalc('pediatric',this)">👶 Pediatric</button>
-      <button class="pill" onclick="switchCalc('insulin',this)">🩸 Insulin</button>
-      <button class="pill" onclick="switchCalc('anion',this)">⚗️ Anion Gap</button>
-      <button class="pill" onclick="switchCalc('unit',this)">🔄 Units</button>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:10px">
+      <button class="pill" onclick="quickDrug('Paracetamol')">Paracetamol</button>
+      <button class="pill" onclick="quickDrug('Vancomycin')">Vancomycin</button>
+      <button class="pill" onclick="quickDrug('Heparin')">Heparin</button>
+      <button class="pill" onclick="quickDrug('Morphine')">Morphine</button>
+      <button class="pill" onclick="quickDrug('Insulin')">Insulin</button>
+      <button class="pill" onclick="quickDrug('Digoxin')">Digoxin</button>
+      <button class="pill" onclick="quickDrug('Furosemide')">Furosemide</button>
+      <button class="pill" onclick="quickDrug('Atropine')">Atropine</button>
+      <button class="pill" onclick="quickDrug('Adenosine')">Adenosine</button>
     </div>
-
-    <!-- IV -->
-    <div id="calc-iv" class="card calc-panel">
-      <h2 data-i18n="iv_title">💧 حاسبة معدل التنقيط (IV)</h2>
-      <div class="grid-2">
-        <div><label data-i18n="iv_vol">الكمية (mL)</label><input type="number" id="ivVol" value="1000" /></div>
-        <div><label data-i18n="iv_hours">المدة (ساعات)</label><input type="number" id="ivHours" value="8" /></div>
-      </div>
-      <label data-i18n="iv_factor">معامل التنقيط (Drop factor)</label>
-      <select id="ivFactor">
-        <option value="20">20 gtt/mL (Macrodrip)</option>
-        <option value="15">15 gtt/mL (Macrodrip)</option>
-        <option value="60">60 gtt/mL (Microdrip / peds)</option>
-        <option value="10">10 gtt/mL (Blood)</option>
-      </select>
-      <button class="btn" onclick="calcIV()" data-i18n="btn_calc">احسب</button>
-      <div id="ivOut"></div>
+    <div id="drugResult"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="inter_title">⚠️ فاحص التفاعلات (قائمة محدودة)</h2>
+    <div class="alert alert-danger">
+      <strong data-i18n="inter_warning_strong">⚠️ ليست مرجعًا سريريًا</strong>
+      <span data-i18n="inter_warning_body">~35 تفاعلًا شائعًا للتذكير فقط. راجع الصيدلي أو أداة معتمدة.</span>
     </div>
-
-    <!-- Dose -->
-    <div id="calc-dose" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="dose_title">💉 الجرعة حسب الوزن</h2>
-      <div class="grid-2">
-        <div><label data-i18n="dose_wt">الوزن (kg)</label><input type="number" id="doseWt" value="70" /></div>
-        <div><label data-i18n="dose_req">الجرعة (mg/kg)</label><input type="number" id="doseReq" value="15" /></div>
-      </div>
-      <div class="grid-2">
-        <div><label data-i18n="dose_avail">التركيز (mg)</label><input type="number" id="doseAvail" value="500" /></div>
-        <div><label data-i18n="dose_vol">في حجم (mL)</label><input type="number" id="doseVol" value="10" /></div>
-      </div>
-      <button class="btn" onclick="calcDose()" data-i18n="btn_calc">احسب</button>
-      <div id="doseOut"></div>
+    <div class="grid-2">
+      <div><label data-i18n="inter_drug1">الدواء الأول</label><input type="text" id="intDrug1" placeholder="Warfarin" /></div>
+      <div><label data-i18n="inter_drug2">الدواء الثاني</label><input type="text" id="intDrug2" placeholder="Aspirin" /></div>
     </div>
+    <button class="btn btn-secondary" onclick="checkInteraction()" data-i18n="inter_check">فحص</button>
+    <div id="intResult"></div>
+  </div>
+</section>
 
-    <!-- Drips -->
-    <div id="calc-drip" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="drip_title">💊 حاسبة مضخات الأدرينالين (Vasoactive Drips)</h2>
-      <label data-i18n="drip_drug">الدواء</label>
-      <select id="dripDrug" onchange="updateDripConc()">
-        <option value="dopamine">Dopamine — 400mg/250mL (1600 mcg/mL)</option>
-        <option value="dobutamine">Dobutamine — 250mg/250mL (1000 mcg/mL)</option>
-        <option value="nitroglycerin">Nitroglycerin — 50mg/250mL (200 mcg/mL)</option>
-        <option value="norepinephrine">Norepinephrine — 4mg/250mL (16 mcg/mL)</option>
-      </select>
-      <div class="grid-2">
-        <div><label data-i18n="drip_dose">الجرعة (mcg/kg/min)</label><input type="number" id="dripDose" value="5" step="0.1" /></div>
-        <div><label data-i18n="drip_wt">الوزن (kg)</label><input type="number" id="dripWt" value="70" /></div>
-      </div>
-      <div><label data-i18n="drip_conc">التركيز النهائي (mcg/mL)</label><input type="number" id="dripConc" value="1600" /></div>
-      <button class="btn" onclick="calcDrip()" data-i18n="btn_calc">احسب</button>
-      <div id="dripOut"></div>
-      <div class="alert alert-warning" style="margin-top:10px;">
-        <span data-i18n="drip_note">NTG لا يعتمد على الوزن — أدخل الوزن كـ 1 للحصول على الناتج الصحيح (mcg/min).</span>
-      </div>
+<!-- ═══ 2. CALCULATORS ═══ -->
+<section id="view-calc" class="view">
+  <div class="pills">
+    <button class="pill active" onclick="switchCalc('iv',this)">💧 IV</button>
+    <button class="pill" onclick="switchCalc('dose',this)">💉 Dose</button>
+    <button class="pill" onclick="switchCalc('drip',this)">💊 Drips</button>
+    <button class="pill" onclick="switchCalc('abg',this)">🫁 ABG</button>
+    <button class="pill" onclick="switchCalc('gcs',this)">🧠 GCS</button>
+    <button class="pill" onclick="switchCalc('news2',this)">📊 NEWS2</button>
+    <button class="pill" onclick="switchCalc('crcl',this)">🫘 CrCl</button>
+    <button class="pill" onclick="switchCalc('bmi',this)">⚖️ BMI/BSA</button>
+    <button class="pill" onclick="switchCalc('pediatric',this)">👶 Peds</button>
+    <button class="pill" onclick="switchCalc('insulin',this)">🩸 Insulin</button>
+    <button class="pill" onclick="switchCalc('anion',this)">⚗️ AG</button>
+    <button class="pill" onclick="switchCalc('unit',this)">🔄 Units</button>
+  </div>
+
+  <div id="calc-iv" class="card calc-panel">
+    <h2 data-i18n="iv_title">💧 حاسبة IV</h2>
+    <div class="grid-2">
+      <div><label data-i18n="iv_vol">الكمية (mL)</label><input type="number" id="ivVol" value="1000" /></div>
+      <div><label data-i18n="iv_hours">المدة (ساعات)</label><input type="number" id="ivHours" value="8" /></div>
     </div>
+    <label data-i18n="iv_factor">Drop factor</label>
+    <select id="ivFactor"><option value="20">20 gtt/mL</option><option value="15">15 gtt/mL</option><option value="60">60 gtt/mL (Micro)</option><option value="10">10 gtt/mL (Blood)</option></select>
+    <button class="btn" onclick="calcIV()" data-i18n="btn_calc">احسب</button>
+    <div id="ivOut"></div>
+  </div>
 
-    <!-- ABG -->
-    <div id="calc-abg" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="abg_title">🫁 محلل ABG</h2>
-      <div class="grid-3">
-        <div><label>pH</label><input type="number" step="0.01" id="abgPh" placeholder="7.40" /></div>
-        <div><label>PaCO2</label><input type="number" step="0.1" id="abgCo2" placeholder="40" /></div>
-        <div><label>HCO3</label><input type="number" step="0.1" id="abgHco3" placeholder="24" /></div>
-      </div>
-      <button class="btn" onclick="analyzeABG()" data-i18n="abg_analyze">تفسير النتيجة</button>
-      <div id="abgOut"></div>
+  <div id="calc-dose" class="card calc-panel" style="display:none">
+    <h2 data-i18n="dose_title">💉 جرعة بالوزن</h2>
+    <div class="grid-2">
+      <div><label data-i18n="dose_wt">الوزن (kg)</label><input type="number" id="doseWt" value="70" /></div>
+      <div><label data-i18n="dose_req">الجرعة (mg/kg)</label><input type="number" id="doseReq" value="15" /></div>
     </div>
-
-    <!-- GCS -->
-    <div id="calc-gcs" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="gcs_title">🧠 مقياس غلاسكو (GCS)</h2>
-      <label>Eye (E)</label>
-      <select id="gcsE" onchange="calcGCS()">
-        <option value="4">4 — Spontaneous</option><option value="3">3 — To speech</option>
-        <option value="2">2 — To pain</option><option value="1">1 — None</option>
-      </select>
-      <label>Verbal (V)</label>
-      <select id="gcsV" onchange="calcGCS()">
-        <option value="5">5 — Oriented</option><option value="4">4 — Confused</option>
-        <option value="3">3 — Inappropriate words</option><option value="2">2 — Sounds</option><option value="1">1 — None</option>
-      </select>
-      <label>Motor (M)</label>
-      <select id="gcsM" onchange="calcGCS()">
-        <option value="6">6 — Obeys</option><option value="5">5 — Localizes</option>
-        <option value="4">4 — Withdraws</option><option value="3">3 — Decorticate</option>
-        <option value="2">2 — Decerebrate</option><option value="1">1 — None</option>
-      </select>
-      <div id="gcsOut" class="result-box"><strong>15/15</strong> — Normal</div>
+    <div class="grid-2">
+      <div><label data-i18n="dose_avail">التركيز (mg)</label><input type="number" id="doseAvail" value="500" /></div>
+      <div><label data-i18n="dose_vol">في الحجم (mL)</label><input type="number" id="doseVol" value="10" /></div>
     </div>
+    <button class="btn" onclick="calcDose()" data-i18n="btn_calc">احسب</button>
+    <div id="doseOut"></div>
+  </div>
 
-    <!-- NEWS2 -->
-    <div id="calc-news2" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="news2_title">📊 NEWS2 — درجة الإنذار المبكر</h2>
-      <div class="alert alert-info"><span data-i18n="news2_note">يُحسب كل عنصر من 0 إلى 3 — النتيجة ≥5 تستدعي استجابة عاجلة، و≥7 تستدعي تدخلًا طارئًا.</span></div>
-      <label>Respiratory Rate</label>
-      <select id="n2rr" onchange="calcNEWS2()">
-        <option value="0">12–20</option><option value="1">9–11</option><option value="2">21–24</option>
-        <option value="3">≤8</option><option value="3">≥25</option>
-      </select>
-      <label>SpO2 (%)</label>
-      <select id="n2spo2" onchange="calcNEWS2()">
-        <option value="0">≥96</option><option value="1">94–95</option><option value="2">92–93</option><option value="3">≤91</option>
-      </select>
-      <label>Supplemental O2?</label>
-      <select id="n2o2" onchange="calcNEWS2()"><option value="0">No</option><option value="2">Yes</option></select>
-      <label>Systolic BP (mmHg)</label>
-      <select id="n2sbp" onchange="calcNEWS2()">
-        <option value="0">111–219</option><option value="1">101–110</option><option value="2">91–100</option>
-        <option value="3">≤90</option><option value="3">≥220</option>
-      </select>
-      <label>Heart Rate (bpm)</label>
-      <select id="n2hr" onchange="calcNEWS2()">
-        <option value="0">51–90</option><option value="1">41–50</option><option value="1">91–110</option>
-        <option value="2">111–130</option><option value="3">≤40</option><option value="3">≥131</option>
-      </select>
-      <label>Consciousness (ACVPU)</label>
-      <select id="n2acvpu" onchange="calcNEWS2()">
-        <option value="0">Alert</option><option value="3">Confusion / Voice / Pain / Unresponsive</option>
-      </select>
-      <label>Temperature (°C)</label>
-      <select id="n2temp" onchange="calcNEWS2()">
-        <option value="0">36.1–38.0</option><option value="1">35.1–36.0</option><option value="1">38.1–39.0</option>
-        <option value="2">≥39.1</option><option value="3">≤35.0</option>
-      </select>
-      <div id="n2Out" class="result-box"><strong>NEWS2: 0</strong> — Low risk</div>
+  <div id="calc-drip" class="card calc-panel" style="display:none">
+    <h2 data-i18n="drip_title">💊 Vasoactive Drips</h2>
+    <label data-i18n="drip_drug">الدواء</label>
+    <select id="dripDrug" onchange="updateDripConc()">
+      <option value="dopamine">Dopamine — 1600 mcg/mL</option>
+      <option value="dobutamine">Dobutamine — 1000 mcg/mL</option>
+      <option value="nitroglycerin">Nitroglycerin — 200 mcg/mL</option>
+      <option value="norepinephrine">Norepinephrine — 16 mcg/mL</option>
+    </select>
+    <div class="grid-2">
+      <div><label data-i18n="drip_dose">الجرعة (mcg/kg/min)</label><input type="number" id="dripDose" value="5" step="0.1" /></div>
+      <div><label data-i18n="drip_wt">الوزن (kg)</label><input type="number" id="dripWt" value="70" /></div>
     </div>
+    <div><label data-i18n="drip_conc">التركيز (mcg/mL)</label><input type="number" id="dripConc" value="1600" /></div>
+    <button class="btn" onclick="calcDrip()" data-i18n="btn_calc">احسب</button>
+    <div id="dripOut"></div>
+    <div class="alert alert-warning" style="margin-top:10px"><span data-i18n="drip_note">NTG مستقل عن الوزن — أدخل 1.</span></div>
+  </div>
 
-    <!-- CrCl -->
-    <div id="calc-crcl" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="crcl_title">🫘 Cockcroft-Gault — CrCl</h2>
-      <div class="grid-3">
-        <div><label>Age</label><input type="number" id="crAge" value="65" /></div>
-        <div><label>Weight (kg)</label><input type="number" id="crWt" value="70" /></div>
-        <div><label>Scr (mg/dL)</label><input type="number" step="0.01" id="crScr" value="1.0" /></div>
-      </div>
-      <label>Sex</label>
-      <select id="crSex"><option value="male">Male</option><option value="female">Female</option></select>
-      <button class="btn" onclick="calcCrCl()" data-i18n="btn_calc">احسب</button>
-      <div id="crOut"></div>
+  <div id="calc-abg" class="card calc-panel" style="display:none">
+    <h2 data-i18n="abg_title">🫁 ABG</h2>
+    <div class="grid-3">
+      <div><label>pH</label><input type="number" step="0.01" id="abgPh" placeholder="7.40" /></div>
+      <div><label>PaCO2</label><input type="number" step="0.1" id="abgCo2" placeholder="40" /></div>
+      <div><label>HCO3</label><input type="number" step="0.1" id="abgHco3" placeholder="24" /></div>
     </div>
+    <button class="btn" onclick="analyzeABG()" data-i18n="abg_analyze">تفسير</button>
+    <div id="abgOut"></div>
+  </div>
 
-    <!-- BMI/BSA -->
-    <div id="calc-bmi" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="bmi_title">⚖️ BMI & BSA</h2>
-      <div class="grid-2">
-        <div><label>Weight (kg)</label><input type="number" id="bmiWt" value="70" /></div>
-        <div><label>Height (cm)</label><input type="number" id="bmiHt" value="170" /></div>
-      </div>
-      <button class="btn" onclick="calcBMI()" data-i18n="btn_calc">احسب</button>
-      <div id="bmiOut"></div>
+  <div id="calc-gcs" class="card calc-panel" style="display:none">
+    <h2 data-i18n="gcs_title">🧠 GCS</h2>
+    <label>Eye (E)</label>
+    <select id="gcsE" onchange="calcGCS()"><option value="4">4 Spontaneous</option><option value="3">3 To speech</option><option value="2">2 To pain</option><option value="1">1 None</option></select>
+    <label>Verbal (V)</label>
+    <select id="gcsV" onchange="calcGCS()"><option value="5">5 Oriented</option><option value="4">4 Confused</option><option value="3">3 Inappropriate</option><option value="2">2 Sounds</option><option value="1">1 None</option></select>
+    <label>Motor (M)</label>
+    <select id="gcsM" onchange="calcGCS()"><option value="6">6 Obeys</option><option value="5">5 Localizes</option><option value="4">4 Withdraws</option><option value="3">3 Decorticate</option><option value="2">2 Decerebrate</option><option value="1">1 None</option></select>
+    <div id="gcsOut" class="result-box"><strong>15/15</strong> — Normal</div>
+  </div>
+
+  <div id="calc-news2" class="card calc-panel" style="display:none">
+    <h2 data-i18n="news2_title">📊 NEWS2</h2>
+    <div class="alert alert-info"><span data-i18n="news2_note">≥5 عاجل • ≥7 طارئ</span></div>
+    <label>Respiratory Rate</label>
+    <select id="n2rr" onchange="calcNEWS2()"><option value="0">12–20</option><option value="1">9–11</option><option value="2">21–24</option><option value="3">≤8</option><option value="3">≥25</option></select>
+    <label>SpO2 (%)</label>
+    <select id="n2spo2" onchange="calcNEWS2()"><option value="0">≥96</option><option value="1">94–95</option><option value="2">92–93</option><option value="3">≤91</option></select>
+    <label>Supplemental O2</label>
+    <select id="n2o2" onchange="calcNEWS2()"><option value="0">No</option><option value="2">Yes</option></select>
+    <label>Systolic BP</label>
+    <select id="n2sbp" onchange="calcNEWS2()"><option value="0">111–219</option><option value="1">101–110</option><option value="2">91–100</option><option value="3">≤90</option><option value="3">≥220</option></select>
+    <label>Heart Rate</label>
+    <select id="n2hr" onchange="calcNEWS2()"><option value="0">51–90</option><option value="1">41–50</option><option value="1">91–110</option><option value="2">111–130</option><option value="3">≤40</option><option value="3">≥131</option></select>
+    <label>ACVPU</label>
+    <select id="n2acvpu" onchange="calcNEWS2()"><option value="0">Alert</option><option value="3">Confusion/Voice/Pain/Unresponsive</option></select>
+    <label>Temperature</label>
+    <select id="n2temp" onchange="calcNEWS2()"><option value="0">36.1–38.0</option><option value="1">35.1–36.0</option><option value="1">38.1–39.0</option><option value="2">≥39.1</option><option value="3">≤35.0</option></select>
+    <div id="n2Out" class="result-box"><strong>NEWS2: 0</strong> — Low risk</div>
+  </div>
+
+  <div id="calc-crcl" class="card calc-panel" style="display:none">
+    <h2 data-i18n="crcl_title">🫘 Cockcroft-Gault CrCl</h2>
+    <div class="grid-3">
+      <div><label>Age</label><input type="number" id="crAge" value="65" /></div>
+      <div><label>Weight (kg)</label><input type="number" id="crWt" value="70" /></div>
+      <div><label>Scr (mg/dL)</label><input type="number" step="0.01" id="crScr" value="1.0" /></div>
     </div>
+    <label>Sex</label>
+    <select id="crSex"><option value="male">Male</option><option value="female">Female</option></select>
+    <button class="btn" onclick="calcCrCl()" data-i18n="btn_calc">احسب</button>
+    <div id="crOut"></div>
+  </div>
 
-    <!-- Pediatric -->
-    <div id="calc-pediatric" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="ped_title">👶 Pediatric Reference</h2>
-      <div class="grid-2">
-        <div><label>Age (years)</label><input type="number" id="pedAge" value="3" step="0.1" /></div>
-        <div><label>Weight (kg, optional)</label><input type="number" id="pedWt" placeholder="auto-estimate" /></div>
-      </div>
-      <button class="btn" onclick="calcPed()" data-i18n="btn_calc">احسب</button>
-      <div id="pedOut"></div>
-      <div class="alert alert-info" style="margin-top:10px;">
-        <strong data-i18n="cpr_ref_title">📞 CPR Quick Reference</strong>
-        <ul style="margin:6px 0 0; padding-inline-start:20px; font-size:.78rem; line-height:1.7;">
-          <li><b>Infant (&lt;1y):</b> 2 fingers / 2-thumb, depth 4 cm, 30:2 (1 rescuer) / 15:2 (2), rate 100–120/min</li>
-          <li><b>Child (1y–puberty):</b> 1–2 hands, depth 5 cm, 30:2 / 15:2, rate 100–120/min</li>
-          <li><b>Epinephrine:</b> 0.01 mg/kg IV/IO (0.1 mL/kg of 1:10,000) q3–5 min</li>
-          <li><b>Defibrillation:</b> 2 J/kg first, 4 J/kg subsequent (max 10 J/kg)</li>
-          <li><b>Fluid bolus:</b> 20 mL/kg isotonic, reassess</li>
-        </ul>
-      </div>
+  <div id="calc-bmi" class="card calc-panel" style="display:none">
+    <h2 data-i18n="bmi_title">⚖️ BMI & BSA</h2>
+    <div class="grid-2">
+      <div><label>Weight (kg)</label><input type="number" id="bmiWt" value="70" /></div>
+      <div><label>Height (cm)</label><input type="number" id="bmiHt" value="170" /></div>
     </div>
+    <button class="btn" onclick="calcBMI()" data-i18n="btn_calc">احسب</button>
+    <div id="bmiOut"></div>
+  </div>
 
-    <!-- Insulin Sliding -->
-    <div id="calc-insulin" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="ins_title">🩸 Insulin Sliding Scale</h2>
-      <label data-i18n="ins_bg">Blood Glucose (mg/dL)</label>
-      <input type="number" id="insBg" value="220" />
-      <button class="btn" onclick="calcInsulin()" data-i18n="btn_calc">احسب</button>
-      <div id="insOut"></div>
-      <div class="alert alert-warning" style="margin-top:10px;">
-        <span data-i18n="ins_note">هذا نموذج عام (Moderate scale). استخدم بروتوكول منشأتك دائمًا.</span>
-      </div>
+  <div id="calc-pediatric" class="card calc-panel" style="display:none">
+    <h2 data-i18n="ped_title">👶 Pediatric</h2>
+    <div class="grid-2">
+      <div><label>Age (years)</label><input type="number" id="pedAge" value="3" step="0.1" /></div>
+      <div><label>Weight (kg, optional)</label><input type="number" id="pedWt" placeholder="auto" /></div>
     </div>
-
-    <!-- Anion Gap -->
-    <div id="calc-anion" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="ag_title">⚗️ Anion Gap</h2>
-      <div class="grid-3">
-        <div><label>Na (mEq/L)</label><input type="number" id="agNa" value="140" /></div>
-        <div><label>Cl (mEq/L)</label><input type="number" id="agCl" value="102" /></div>
-        <div><label>HCO3 (mEq/L)</label><input type="number" id="agHco3" value="24" /></div>
-      </div>
-      <button class="btn" onclick="calcAG()" data-i18n="btn_calc">احسب</button>
-      <div id="agOut"></div>
-    </div>
-
-    <!-- Unit Converter -->
-    <div id="calc-unit" class="card calc-panel" style="display:none;">
-      <h2 data-i18n="unit_title">🔄 محوّل الوحدات</h2>
-      <label data-i18n="unit_type">نوع التحويل</label>
-      <select id="unitType" onchange="updateUnitLabels()">
-        <option value="temp">Temperature (°C ↔ °F)</option>
-        <option value="weight">Weight (kg ↔ lb)</option>
-        <option value="length">Height (cm ↔ in)</option>
-        <option value="glucose">Glucose (mg/dL ↔ mmol/L)</option>
-        <option value="creat">Creatinine (mg/dL ↔ µmol/L)</option>
-        <option value="pressure">Pressure (mmHg ↔ kPa)</option>
-      </select>
-      <div class="grid-2">
-        <div><label id="unitFromLbl">From</label><input type="number" id="unitFrom" value="37" oninput="convertUnit()" /></div>
-        <div><label id="unitToLbl">To</label><input type="number" id="unitTo" readonly /></div>
-      </div>
-      <div id="unitOut"></div>
-    </div>
-  </section>
-
-  <!-- ═══════════ 3. FIRST AID ═══════════ -->
-  <section id="view-firstaid" class="view">
-    <div class="fa-hero">
-      <div class="fa-hero-top">
-        <div>
-          <span class="fa-kicker">EMERGENCY GUIDE</span>
-          <h2 data-i18n="fa_hero_title">🚑 مركز الإسعافات الأولية</h2>
-          <p data-i18n="fa_hero_desc">دليل سريع للحالات الطارئة وخطوات الاستجابة الأولية للبالغين.</p>
-        </div>
-        <div class="fa-hero-icon">✚</div>
-      </div>
-      <div class="fa-emergency">
-        <div>
-          <strong data-i18n="fa_emergency_title">🚨 حالة مهددة للحياة؟</strong>
-          <span data-i18n="fa_emergency_sub">اتصل بالإسعاف فورًا — الهلال الأحمر السعودي 997</span>
-        </div>
-        <a href="tel:997" class="fa-call" data-i18n="fa_call">اتصال 997</a>
-      </div>
-      <div class="fa-stats">
-        <div><strong id="faTotal">16</strong><span data-i18n="fa_stat_cases">حالة</span></div>
-        <div><strong>4</strong><span data-i18n="fa_stat_levels">مستويات</span></div>
-        <div><strong>24/7</strong><span data-i18n="fa_stat_ref">مرجع</span></div>
-      </div>
-    </div>
-
-    <div class="fa-safety-note">
-      <strong data-i18n="fa_safety_title">قبل البدء — سلامتك أولاً</strong>
-      <p data-i18n="fa_safety_body">تأكد من أمان المكان، استخدم معدات الوقاية إن توفرت، قيّم الاستجابة والتنفس والنزيف، واطلب المساعدة مبكرًا.</p>
-    </div>
-
-    <div class="fa-toolbar">
-      <div class="fa-search-wrap">
-        <span>⌕</span>
-        <input id="faSearch" type="search" placeholder="ابحث… / Search…" oninput="filterFirstAid()" />
-      </div>
-      <div class="fa-filters" id="faFilters">
-        <button class="fa-filter active" data-level="all" onclick="setFAFilter('all',this)" data-i18n="fa_filter_all">الكل</button>
-        <button class="fa-filter" data-level="critical" onclick="setFAFilter('critical',this)">🔴 <span data-i18n="fa_filter_critical">حرج</span></button>
-        <button class="fa-filter" data-level="high" onclick="setFAFilter('high',this)">🟠 <span data-i18n="fa_filter_high">مرتفع</span></button>
-        <button class="fa-filter" data-level="moderate" onclick="setFAFilter('moderate',this)">🟡 <span data-i18n="fa_filter_moderate">متوسط</span></button>
-        <button class="fa-filter" data-level="low" onclick="setFAFilter('low',this)">🟢 <span data-i18n="fa_filter_low">أقل</span></button>
-      </div>
-    </div>
-
-    <div class="fa-section-heading">
-      <div><span class="fa-kicker">QUICK ACCESS</span><h3 data-i18n="fa_cases_title">الحالات والإجراءات</h3></div>
-      <span id="faCount" class="fa-count"></span>
-    </div>
-    <div id="firstAidGrid" class="fa-grid"></div>
-
-    <div class="fa-reference-card">
-      <h3 data-i18n="fa_ref_title">📚 المراجع</h3>
-      <p data-i18n="fa_ref_body">مبني على إرشادات AHA 2024–2025. راجع دائمًا بروتوكول منشأتك.</p>
-      <a href="https://cpr.heart.org/en/resuscitation-science/2025-aha-guidelines-for-cpr-and-ecc" target="_blank" rel="noopener">AHA 2025 CPR & ECC Guidelines ↗</a>
-      <a href="https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines" target="_blank" rel="noopener">AHA & Red Cross — 2024 First Aid ↗</a>
-    </div>
-    <p class="fa-disclaimer" data-i18n="fa_disclaimer">مرجع تعليمي فقط — ليس بديلًا عن تدريب معتمد أو تقييم سريري أو توجيهات الطوارئ. الخطوات للبالغين؛ تختلف للأطفال والرضّع والحوامل.</p>
-  </section>
-
-  <!-- First Aid Detail Modal -->
-  <div id="faDetailModal" class="fa-modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeFirstAidDetail()">
-    <div class="fa-detail-card">
-      <div class="fa-detail-head">
-        <div>
-          <span id="faDetailLevel" class="fa-level"></span>
-          <h2 id="faDetailTitle"></h2>
-          <p id="faDetailSubtitle"></p>
-        </div>
-        <button class="fa-close" onclick="closeFirstAidDetail()">✕</button>
-      </div>
-      <div id="faDetailBody"></div>
-      <div class="fa-detail-footer">
-        <span data-i18n="fa_modal_footer">إذا تدهورت الحالة: اتصل 997 فورًا.</span>
-        <a href="tel:997" data-i18n="fa_call">اتصال 997</a>
-      </div>
+    <button class="btn" onclick="calcPed()" data-i18n="btn_calc">احسب</button>
+    <div id="pedOut"></div>
+    <div class="alert alert-info" style="margin-top:10px">
+      <strong data-i18n="cpr_ref_title">📞 CPR Reference</strong>
+      <ul style="margin:6px 0 0;padding-inline-start:20px;font-size:.78rem;line-height:1.7">
+        <li><b>Infant:</b> 2 fingers, 4 cm, 30:2, 100–120/min</li>
+        <li><b>Child:</b> 1–2 hands, 5 cm, 30:2/15:2, 100–120/min</li>
+        <li><b>Epinephrine:</b> 0.01 mg/kg IV/IO q3–5 min</li>
+        <li><b>Defib:</b> 2 J/kg then 4 J/kg</li>
+        <li><b>Fluids:</b> 20 mL/kg NS</li>
+      </ul>
     </div>
   </div>
 
-  <!-- ═══════════ 4. AUSCULTATION ═══════════ -->
-  <section id="view-audio" class="view">
-    <div class="card">
-      <h2 data-i18n="ausc_title">🩺 محاكاة أصوات السماعة</h2>
-      <div class="alert alert-warning">
-        <strong data-i18n="ausc_warning_title">⚠️ محاكاة تقريبية فقط</strong>
-        <span data-i18n="ausc_warning_body">هذه أصوات مولّدة صناعيًا لأغراض التعرّف على التردد التقريبي، وليست تسجيلات سريرية حقيقية. للتدريب الفعلي استخدم مكتبات أصوات معتمدة.</span>
-      </div>
-      <div id="soundList"></div>
-      <button class="btn btn-secondary" style="margin-top:8px;" onclick="stopSound()" data-i18n="ausc_stop">⏹ إيقاف</button>
-    </div>
-  </section>
+  <div id="calc-insulin" class="card calc-panel" style="display:none">
+    <h2 data-i18n="ins_title">🩸 Insulin Sliding</h2>
+    <label data-i18n="ins_bg">Glucose (mg/dL)</label>
+    <input type="number" id="insBg" value="220" />
+    <button class="btn" onclick="calcInsulin()" data-i18n="btn_calc">احسب</button>
+    <div id="insOut"></div>
+    <div class="alert alert-warning" style="margin-top:10px"><span data-i18n="ins_note">نموذج عام — استخدم بروتوكول منشأتك.</span></div>
+  </div>
 
-  <!-- ═══════════ 5. SBAR ═══════════ -->
-  <section id="view-sbar" class="view">
-    <div class="card">
-      <h2 data-i18n="sbar_title">📋 تسليم المناوبة (SBAR)</h2>
-      <div class="alert alert-info">
-        <span data-i18n="sbar_note">💾 يُحفظ تلقائيًا على جهازك فقط. لا تُدخل بيانات مريض حقيقية إذا ستشارك الجهاز.</span>
-      </div>
-      <div class="grid-2">
-        <div><label data-i18n="sbar_patient">المريض / الغرفة</label><input type="text" id="sbarPt" oninput="saveSBAR()" /></div>
-        <div><label data-i18n="sbar_vitals">العلامات الحيوية</label><input type="text" id="sbarVitals" placeholder="BP 120/80, HR 84" oninput="saveSBAR()" /></div>
-      </div>
-      <label>S — Situation</label><textarea id="sbarS" rows="2" oninput="saveSBAR()"></textarea>
-      <label>B — Background</label><textarea id="sbarB" rows="2" oninput="saveSBAR()"></textarea>
-      <label>A — Assessment</label><textarea id="sbarA" rows="2" oninput="saveSBAR()"></textarea>
-      <label>R — Recommendation</label><textarea id="sbarR" rows="2" oninput="saveSBAR()"></textarea>
-      <div class="grid-2 no-print">
-        <button class="btn" onclick="window.print()" data-i18n="sbar_print">🖨️ طباعة / PDF</button>
-        <button class="btn btn-secondary" onclick="copySBAR()" data-i18n="sbar_copy">📋 نسخ</button>
-      </div>
-      <button class="btn btn-secondary no-print" style="margin-top:8px;" onclick="clearSBAR()" data-i18n="sbar_clear">🗑️ مسح النموذج</button>
+  <div id="calc-anion" class="card calc-panel" style="display:none">
+    <h2 data-i18n="ag_title">⚗️ Anion Gap</h2>
+    <div class="grid-3">
+      <div><label>Na</label><input type="number" id="agNa" value="140" /></div>
+      <div><label>Cl</label><input type="number" id="agCl" value="102" /></div>
+      <div><label>HCO3</label><input type="number" id="agHco3" value="24" /></div>
     </div>
-  </section>
+    <button class="btn" onclick="calcAG()" data-i18n="btn_calc">احسب</button>
+    <div id="agOut"></div>
+  </div>
+
+  <div id="calc-unit" class="card calc-panel" style="display:none">
+    <h2 data-i18n="unit_title">🔄 محوّل وحدات</h2>
+    <label data-i18n="unit_type">نوع التحويل</label>
+    <select id="unitType" onchange="updateUnitLabels()">
+      <option value="temp">°C ↔ °F</option>
+      <option value="weight">kg ↔ lb</option>
+      <option value="length">cm ↔ in</option>
+      <option value="glucose">mg/dL ↔ mmol/L</option>
+      <option value="creat">mg/dL ↔ µmol/L</option>
+      <option value="pressure">mmHg ↔ kPa</option>
+    </select>
+    <div class="grid-2">
+      <div><label id="unitFromLbl">From</label><input type="number" id="unitFrom" value="37" oninput="convertUnit()" /></div>
+      <div><label id="unitToLbl">To</label><input type="number" id="unitTo" readonly /></div>
+    </div>
+    <div id="unitOut"></div>
+  </div>
+</section>
+
+<!-- ═══ 3. FIRST AID ═══ -->
+<section id="view-firstaid" class="view">
+  <div class="fa-hero">
+    <div class="fa-hero-top">
+      <div>
+        <span class="fa-kicker">EMERGENCY GUIDE</span>
+        <h2 data-i18n="fa_hero_title">🚑 الإسعافات الأولية</h2>
+        <p data-i18n="fa_hero_desc">دليل سريع للحالات الطارئة للبالغين.</p>
+      </div>
+      <div class="fa-hero-icon">✚</div>
+    </div>
+    <div class="fa-emergency">
+      <div>
+        <strong data-i18n="fa_emergency_title">🚨 مهدد للحياة؟</strong>
+        <span data-i18n="fa_emergency_sub">اتصل 997 فورًا</span>
+      </div>
+      <a href="tel:997" class="fa-call" data-i18n="fa_call">اتصال 997</a>
+    </div>
+    <div class="fa-stats">
+      <div><strong id="faTotal">16</strong><span data-i18n="fa_stat_cases">حالة</span></div>
+      <div><strong>4</strong><span data-i18n="fa_stat_levels">مستويات</span></div>
+      <div><strong>24/7</strong><span data-i18n="fa_stat_ref">مرجع</span></div>
+    </div>
+  </div>
+  <div class="fa-safety-note">
+    <strong data-i18n="fa_safety_title">سلامتك أولاً</strong>
+    <p data-i18n="fa_safety_body">أمّن المكان، ارتدِ PPE، قيّم الاستجابة والتنفس والنزيف، واطلب المساعدة مبكرًا.</p>
+  </div>
+  <div class="fa-toolbar">
+    <div class="fa-search-wrap">
+      <span>⌕</span>
+      <input id="faSearch" type="search" placeholder="ابحث / Search…" oninput="filterFirstAid()" />
+    </div>
+    <div class="fa-filters">
+      <button class="fa-filter active" data-level="all" onclick="setFAFilter('all',this)" data-i18n="fa_filter_all">الكل</button>
+      <button class="fa-filter" data-level="critical" onclick="setFAFilter('critical',this)">🔴 <span data-i18n="fa_filter_critical">حرج</span></button>
+      <button class="fa-filter" data-level="high" onclick="setFAFilter('high',this)">🟠 <span data-i18n="fa_filter_high">مرتفع</span></button>
+      <button class="fa-filter" data-level="moderate" onclick="setFAFilter('moderate',this)">🟡 <span data-i18n="fa_filter_moderate">متوسط</span></button>
+      <button class="fa-filter" data-level="low" onclick="setFAFilter('low',this)">🟢 <span data-i18n="fa_filter_low">أقل</span></button>
+    </div>
+  </div>
+  <div class="fa-section-heading">
+    <div><span class="fa-kicker">QUICK ACCESS</span><h3 data-i18n="fa_cases_title">الحالات</h3></div>
+    <span id="faCount" class="fa-count"></span>
+  </div>
+  <div id="firstAidGrid" class="fa-grid"></div>
+  <div class="fa-reference-card">
+    <h3 data-i18n="fa_ref_title">📚 المراجع</h3>
+    <p data-i18n="fa_ref_body">مبني على AHA 2024–2025. راجع بروتوكول منشأتك.</p>
+    <a href="https://cpr.heart.org/en/resuscitation-science/2025-aha-guidelines-for-cpr-and-ecc" target="_blank" rel="noopener">AHA 2025 CPR & ECC ↗</a>
+    <a href="https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines" target="_blank" rel="noopener">AHA & Red Cross 2024 ↗</a>
+  </div>
+  <p class="fa-disclaimer" data-i18n="fa_disclaimer">مرجع تعليمي — ليس بديلًا عن تدريب معتمد. للبالغين فقط.</p>
+</section>
+
+<div id="faDetailModal" class="fa-modal" role="dialog" onclick="if(event.target===this)closeFirstAidDetail()">
+  <div class="fa-detail-card">
+    <div class="fa-detail-head">
+      <div><span id="faDetailLevel" class="fa-level"></span><h2 id="faDetailTitle"></h2><p id="faDetailSubtitle"></p></div>
+      <button class="fa-close" onclick="closeFirstAidDetail()">✕</button>
+    </div>
+    <div id="faDetailBody"></div>
+    <div class="fa-detail-footer">
+      <span data-i18n="fa_modal_footer">تدهورت الحالة؟ اتصل 997.</span>
+      <a href="tel:997" data-i18n="fa_call">اتصال 997</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 4. AUDIO ═══ -->
+<section id="view-audio" class="view">
+  <div class="card">
+    <h2 data-i18n="ausc_title">🩺 محاكاة الأصوات</h2>
+    <div class="alert alert-warning">
+      <strong data-i18n="ausc_warning_title">⚠️ محاكاة تقريبية</strong>
+      <span data-i18n="ausc_warning_body">أصوات صناعية تقريبية — ليست تسجيلات سريرية. للتدريب استخدم مكتبات معتمدة.</span>
+    </div>
+    <div id="soundList"></div>
+    <button class="btn btn-secondary" style="margin-top:8px" onclick="stopSound()" data-i18n="ausc_stop">⏹ إيقاف</button>
+  </div>
+</section>
+
+<!-- ═══ 5. SBAR ═══ -->
+<section id="view-sbar" class="view">
+  <div class="card">
+    <h2 data-i18n="sbar_title">📋 SBAR</h2>
+    <div class="alert alert-info"><span data-i18n="sbar_note">💾 يُحفظ على جهازك فقط. لا تُدخل بيانات مريض حقيقية.</span></div>
+    <div class="grid-2">
+      <div><label data-i18n="sbar_patient">المريض / الغرفة</label><input type="text" id="sbarPt" oninput="saveSBAR()" /></div>
+      <div><label data-i18n="sbar_vitals">Vitals</label><input type="text" id="sbarVitals" oninput="saveSBAR()" /></div>
+    </div>
+    <label>S — Situation</label><textarea id="sbarS" rows="2" oninput="saveSBAR()"></textarea>
+    <label>B — Background</label><textarea id="sbarB" rows="2" oninput="saveSBAR()"></textarea>
+    <label>A — Assessment</label><textarea id="sbarA" rows="2" oninput="saveSBAR()"></textarea>
+    <label>R — Recommendation</label><textarea id="sbarR" rows="2" oninput="saveSBAR()"></textarea>
+    <div class="grid-2 no-print">
+      <button class="btn" onclick="window.print()" data-i18n="sbar_print">🖨️ طباعة</button>
+      <button class="btn btn-secondary" onclick="copySBAR()" data-i18n="sbar_copy">📋 نسخ</button>
+    </div>
+    <button class="btn btn-secondary no-print" style="margin-top:8px" onclick="clearSBAR()" data-i18n="sbar_clear">🗑️ مسح</button>
+  </div>
+</section>
 </main>
 
-<!-- ═══════ CODE BLUE MODAL ═══════ -->
+<!-- CODE BLUE MODAL -->
 <div id="codeBlueModal" class="modal-backdrop">
-  <div class="modal-card" style="max-width:520px;">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h2 style="margin:0; color:#f87171; font-size:1rem;">🚨 Code Blue</h2>
+  <div class="modal-card" style="max-width:520px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0;color:#f87171;font-size:1rem">🚨 Code Blue</h2>
       <button class="btn btn-secondary btn-sm" onclick="closeCodeBlue()" data-i18n="cb_close">إغلاق</button>
     </div>
     <div id="cbTimer" class="timer-display">00:00</div>
     <div class="grid-3">
-      <button class="btn btn-sm" style="background:#10b981; color:#fff;" onclick="toggleCB()" data-i18n="cb_start">بدء/إيقاف</button>
-      <button class="btn btn-sm" style="background:#f59e0b; color:#000;" onclick="toggleMetronome()" data-i18n="cb_metro">💓 110/min</button>
+      <button class="btn btn-sm" style="background:#10b981;color:#fff" onclick="toggleCB()" data-i18n="cb_start">بدء</button>
+      <button class="btn btn-sm" style="background:#f59e0b;color:#000" onclick="toggleMetronome()" id="metroBtn">💓 110</button>
       <button class="btn btn-sm btn-secondary" onclick="resetCB()" data-i18n="cb_reset">تصفير</button>
     </div>
-    <div class="grid-2" style="margin-top:8px;">
+    <div class="grid-2" style="margin-top:8px">
       <button class="btn btn-secondary btn-sm" onclick="logCB('💉 Epinephrine 1 mg IV')">+ Epi 1mg</button>
       <button class="btn btn-secondary btn-sm" onclick="logCB('⚡ Defibrillation')">+ Shock</button>
       <button class="btn btn-secondary btn-sm" onclick="logCB('💊 Amiodarone 300 mg')">+ Amiodarone</button>
-      <button class="btn btn-secondary btn-sm" onclick="logCB('🔄 Pulse check / Cycle change')">+ Pulse (2m)</button>
+      <button class="btn btn-secondary btn-sm" onclick="logCB('🔄 Pulse check')">+ Pulse</button>
     </div>
     <div id="cbLog" class="log-list">سجل جاهز…</div>
-
-    <button class="collapse-btn" style="margin-top:10px;" onclick="toggleACLS()" id="aclsBtn">
-      <span data-i18n="cb_acls_title">📖 بطاقات ACLS السريعة</span>
+    <button class="collapse-btn" style="margin-top:10px" onclick="toggleACLS()">
+      <span data-i18n="cb_acls_title">📖 بطاقات ACLS</span>
       <span id="aclsArrow">▼</span>
     </button>
     <div id="aclsBody" class="collapse-body">
       <div class="acls-card">
-        <strong>Cardiac Arrest — Shockable (VF/pVT)</strong>
+        <strong>Shockable (VF/pVT)</strong>
         <ul>
           <li>CPR 30:2 • 100–120/min • depth 5–6 cm</li>
-          <li>Defib 200 J (biphasic) — resume CPR immediately</li>
+          <li>Defib 200 J biphasic</li>
           <li>Epi 1 mg IV/IO q3–5 min</li>
-          <li>Amiodarone 300 mg IV/IO (1st), 150 mg (2nd)</li>
-          <li>Consider: Lidocaine, Magnesium (Torsades)</li>
+          <li>Amiodarone 300 mg (1st), 150 mg (2nd)</li>
         </ul>
       </div>
       <div class="acls-card">
-        <strong>Cardiac Arrest — Non-Shockable (PEA/Asystole)</strong>
+        <strong>Non-Shockable (PEA/Asystole)</strong>
         <ul>
-          <li>CPR 30:2 • minimize interruptions</li>
-          <li>Epi 1 mg IV/IO ASAP, q3–5 min</li>
-          <li>Search & treat 5H/5T</li>
-          <li>No defibrillation</li>
+          <li>CPR 30:2</li>
+          <li>Epi 1 mg ASAP, q3–5 min</li>
+          <li>Search 5H/5T</li>
         </ul>
       </div>
       <div class="acls-card">
-        <strong>5H / 5T (Reversible Causes)</strong>
+        <strong>5H / 5T</strong>
         <ul>
           <li><b>5H:</b> Hypoxia, Hypovolemia, Hypothermia, H+/Acidosis, Hypo/Hyperkalemia</li>
-          <li><b>5T:</b> Tension pneumothorax, Tamponade, Toxins, Thrombosis (MI), Thrombosis (PE)</li>
+          <li><b>5T:</b> Tension PTX, Tamponade, Toxins, Thrombosis (MI), Thrombosis (PE)</li>
         </ul>
       </div>
       <div class="acls-card">
         <strong>Post-ROSC</strong>
         <ul>
-          <li>SpO2 94–98% (avoid hyperoxia)</li>
-          <li>PaCO2 35–45 mmHg</li>
-          <li>SBP ≥90 / MAP ≥65</li>
-          <li>12-lead ECG • target temp 32–36°C if comatose</li>
+          <li>SpO2 94–98% • PaCO2 35–45</li>
+          <li>SBP ≥90 • 12-lead ECG</li>
+          <li>TTM 32–36°C if comatose</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════ BOTTOM NAV ═══════ -->
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="switchView('drugs', this)"><span class="ico">💊</span><span data-i18n="nav_drugs">الأدوية</span></button>
   <button class="nav-item" onclick="switchView('calc', this)"><span class="ico">🧮</span><span data-i18n="nav_calc">الحاسبات</span></button>
@@ -762,160 +580,124 @@
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   i18n — LANGUAGE SYSTEM
+   i18n
    ═══════════════════════════════════════════════════════════ */
 const i18n = {
-  ar: {
+  ar:{
     brand_sub:"المساعد السريري • v2.0",
-    disclaimer_title:"تنبيه مهم قبل الاستخدام",
-    disclaimer_strong:"مرجع تعليمي مساعد فقط",
-    disclaimer_body:"هذا التطبيق أداة تعليمية لتذكير الممرض/الممرضة بالمعلومات الأساسية، ولا يُغني عن التقييم السريري، دليل الأدوية الرسمي، بروتوكول منشأتك، أو استشارة الصيدلي/الطبيب. لا تُدخل بيانات مريض حقيقية في الأداة إذا كنت ستشاركها علنًا. المعلومات قد لا تكون محدّثة، والمستخدم مسؤول عن التحقق من أي معلومة قبل تطبيقها.",
-    disclaimer_accept:"✅ أوافق، ابدأ الاستخدام",
-    drug_search_title:"💊 باحث الأدوية (OpenFDA)",
-    drug_search_note:"المصدر: قاعدة OpenFDA الأمريكية (إنجليزية فقط). تحقق دائمًا من SFDA وبروتوكول منشأتك.",
-    drug_search_label:"الاسم العلمي بالإنجليزية",
-    btn_search:"بحث", btn_calc:"احسب",
-    inter_title:"⚠️ فاحص التفاعلات (قائمة محدودة)",
-    inter_warning_strong:"⚠️ ليست مرجعًا سريريًا نهائيًا",
-    inter_warning_body:"قائمة محدودة ~35 تفاعلًا شائعًا للتذكير فقط. راجع الصيدلي أو أداة معتمدة.",
-    inter_drug1:"الدواء الأول", inter_drug2:"الدواء الثاني",
-    inter_check:"فحص",
-    nav_drugs:"الأدوية", nav_calc:"الحاسبات", nav_fa:"الإسعافات", nav_ausc:"السماعة", nav_sbar:"SBAR",
-    iv_title:"💧 حاسبة IV", iv_vol:"الكمية (mL)", iv_hours:"المدة (ساعات)", iv_factor:"Drop factor",
-    dose_title:"💉 جرعة بالوزن", dose_wt:"الوزن (kg)", dose_req:"الجرعة (mg/kg)", dose_avail:"التركيز (mg)", dose_vol:"في الحجم (mL)",
-    drip_title:"💊 Vasoactive Drips", drip_drug:"الدواء", drip_dose:"الجرعة (mcg/kg/min)", drip_wt:"الوزن (kg)", drip_conc:"التركيز (mcg/mL)",
-    drip_note:"NTG لا يعتمد على الوزن — أدخل 1 للوزن.",
-    abg_title:"🫁 محلل ABG", abg_analyze:"تفسير",
-    gcs_title:"🧠 GCS",
-    news2_title:"📊 NEWS2", news2_note:"≥5 استجابة عاجلة، ≥7 تدخل طارئ.",
-    crcl_title:"🫘 CrCl (Cockcroft-Gault)",
-    bmi_title:"⚖️ BMI & BSA",
-    ped_title:"👶 Pediatric Reference",
-    cpr_ref_title:"📞 CPR Quick Reference",
-    ins_title:"🩸 Insulin Sliding", ins_bg:"سكر الدم (mg/dL)", ins_note:"نموذج عام — استخدم بروتوكول منشأتك.",
-    ag_title:"⚗️ Anion Gap",
-    unit_title:"🔄 محوّل وحدات", unit_type:"نوع التحويل",
-    fa_hero_title:"🚑 مركز الإسعافات", fa_hero_desc:"دليل سريع للحالات الطارئة.",
-    fa_emergency_title:"🚨 مهدد للحياة؟", fa_emergency_sub:"اتصل 997 فورًا", fa_call:"اتصال 997",
-    fa_stat_cases:"حالة", fa_stat_levels:"مستويات", fa_stat_ref:"مرجع",
-    fa_safety_title:"سلامتك أولاً", fa_safety_body:"أمّن المكان، ارتدِ PPE، قيّم الاستجابة والتنفس والنزيف.",
-    fa_filter_all:"الكل", fa_filter_critical:"حرج", fa_filter_high:"مرتفع", fa_filter_moderate:"متوسط", fa_filter_low:"أقل",
-    fa_cases_title:"الحالات", fa_ref_title:"📚 المراجع",
-    fa_ref_body:"مبني على AHA 2024–2025. راجع بروتوكول منشأتك.",
-    fa_disclaimer:"مرجع تعليمي فقط — ليس بديلًا عن تدريب معتمد.",
-    fa_modal_footer:"إذا تدهورت الحالة: اتصل 997.",
-    ausc_title:"🩺 محاكاة الأصوات", ausc_warning_title:"⚠️ محاكاة تقريبية", ausc_warning_body:"أصوات صناعية تقريبية، ليست تسجيلات سريرية. للتدريب الفعلي استخدم مكتبات معتمدة.", ausc_stop:"⏹ إيقاف",
-    sbar_title:"📋 SBAR", sbar_note:"💾 يُحفظ على جهازك فقط.", sbar_patient:"المريض / الغرفة", sbar_vitals:"العلامات الحيوية",
-    sbar_print:"🖨️ طباعة / PDF", sbar_copy:"📋 نسخ", sbar_clear:"🗑️ مسح",
-    cb_close:"إغلاق", cb_start:"بدء/إيقاف", cb_metro:"💓 110/min", cb_reset:"تصفير", cb_acls_title:"📖 بطاقات ACLS",
-    detail_steps:"🧭 خطوات الإسعاف", detail_dont:"⛔ تجنّب", detail_call:"📞 الطوارئ", detail_note:"🩺 ملاحظة", detail_src:"📚 المرجع", detail_desc:"🔎 التعرف"
+    disclaimer_title:"تنبيه مهم",disclaimer_strong:"مرجع تعليمي فقط",
+    disclaimer_body:"هذا التطبيق أداة تعليمية، ولا يُغني عن التقييم السريري أو دليل الأدوية الرسمي أو بروتوكول منشأتك. لا تُدخل بيانات مريض حقيقية إذا كنت ستشارك الجهاز. المستخدم مسؤول عن التحقق من أي معلومة.",
+    disclaimer_accept:"✅ أوافق، ابدأ",
+    drug_search_title:"💊 باحث الأدوية (OpenFDA)",drug_search_note:"OpenFDA الأمريكية (إنجليزية فقط). تحقق من SFDA وبروتوكول منشأتك.",
+    drug_search_label:"الاسم العلمي بالإنجليزية",btn_search:"بحث",btn_calc:"احسب",
+    inter_title:"⚠️ فاحص التفاعلات (قائمة محدودة)",inter_warning_strong:"⚠️ ليست مرجعًا سريريًا",
+    inter_warning_body:"~35 تفاعلًا شائعًا للتذكير فقط. راجع الصيدلي أو أداة معتمدة.",inter_drug1:"الدواء الأول",inter_drug2:"الدواء الثاني",inter_check:"فحص",
+    nav_drugs:"الأدوية",nav_calc:"الحاسبات",nav_fa:"الإسعافات",nav_ausc:"السماعة",nav_sbar:"SBAR",
+    iv_title:"💧 حاسبة IV",iv_vol:"الكمية (mL)",iv_hours:"المدة (ساعات)",iv_factor:"Drop factor",
+    dose_title:"💉 جرعة بالوزن",dose_wt:"الوزن (kg)",dose_req:"الجرعة (mg/kg)",dose_avail:"التركيز (mg)",dose_vol:"في الحجم (mL)",
+    drip_title:"💊 Vasoactive Drips",drip_drug:"الدواء",drip_dose:"الجرعة (mcg/kg/min)",drip_wt:"الوزن (kg)",drip_conc:"التركيز (mcg/mL)",drip_note:"NTG مستقل عن الوزن — أدخل 1.",
+    abg_title:"🫁 ABG",abg_analyze:"تفسير",gcs_title:"🧠 GCS",news2_title:"📊 NEWS2",news2_note:"≥5 عاجل • ≥7 طارئ",
+    crcl_title:"🫘 CrCl",bmi_title:"⚖️ BMI & BSA",ped_title:"👶 Pediatric",cpr_ref_title:"📞 CPR Reference",
+    ins_title:"🩸 Insulin",ins_bg:"Glucose (mg/dL)",ins_note:"نموذج عام — استخدم بروتوكول منشأتك.",
+    ag_title:"⚗️ Anion Gap",unit_title:"🔄 محوّل وحدات",unit_type:"نوع التحويل",
+    fa_hero_title:"🚑 الإسعافات",fa_hero_desc:"دليل سريع للحالات الطارئة.",
+    fa_emergency_title:"🚨 مهدد للحياة؟",fa_emergency_sub:"اتصل 997 فورًا",fa_call:"اتصال 997",
+    fa_stat_cases:"حالة",fa_stat_levels:"مستويات",fa_stat_ref:"مرجع",
+    fa_safety_title:"سلامتك أولاً",fa_safety_body:"أمّن المكان، ارتدِ PPE، قيّم الاستجابة والتنفس والنزيف.",
+    fa_filter_all:"الكل",fa_filter_critical:"حرج",fa_filter_high:"مرتفع",fa_filter_moderate:"متوسط",fa_filter_low:"أقل",
+    fa_cases_title:"الحالات",fa_ref_title:"📚 المراجع",fa_ref_body:"مبني على AHA 2024–2025.",
+    fa_disclaimer:"مرجع تعليمي — ليس بديلًا عن تدريب معتمد. للبالغين فقط.",
+    fa_modal_footer:"تدهورت الحالة؟ اتصل 997.",
+    ausc_title:"🩺 محاكاة الأصوات",ausc_warning_title:"⚠️ محاكاة تقريبية",ausc_warning_body:"أصوات صناعية — ليست تسجيلات سريرية.",ausc_stop:"⏹ إيقاف",
+    sbar_title:"📋 SBAR",sbar_note:"💾 يُحفظ على جهازك فقط. لا تُدخل بيانات مريض حقيقية.",sbar_patient:"المريض / الغرفة",sbar_vitals:"Vitals",
+    sbar_print:"🖨️ طباعة",sbar_copy:"📋 نسخ",sbar_clear:"🗑️ مسح",
+    cb_close:"إغلاق",cb_start:"بدء",cb_reset:"تصفير",cb_acls_title:"📖 بطاقات ACLS"
   },
-  en: {
+  en:{
     brand_sub:"Clinical Assistant • v2.0",
-    disclaimer_title:"Important Notice",
-    disclaimer_strong:"Educational Reference Only",
-    disclaimer_body:"This app is an educational tool to remind nurses of key information. It does NOT replace clinical judgment, official drug references, institutional protocols, or pharmacist/physician consultation. Do not enter real patient data if sharing this device. Information may be outdated; user is responsible for verification.",
-    disclaimer_accept:"✅ Accept & Continue",
-    drug_search_title:"💊 Drug Search (OpenFDA)",
-    drug_search_note:"Source: US OpenFDA (English only). Always verify against SFDA & local protocol.",
-    drug_search_label:"Generic name (English)",
-    btn_search:"Search", btn_calc:"Calculate",
-    inter_title:"⚠️ Interaction Checker (Limited)",
-    inter_warning_strong:"⚠️ Not a clinical reference",
-    inter_warning_body:"~35 common interactions for recall only. 'No interaction' ≠ safe. Consult pharmacist / Lexicomp.",
-    inter_drug1:"Drug 1", inter_drug2:"Drug 2", inter_check:"Check",
-    nav_drugs:"Drugs", nav_calc:"Calc", nav_fa:"First Aid", nav_ausc:"Audio", nav_sbar:"SBAR",
-    iv_title:"💧 IV Drip Rate", iv_vol:"Volume (mL)", iv_hours:"Time (hrs)", iv_factor:"Drop factor",
-    dose_title:"💉 Weight-Based Dose", dose_wt:"Weight (kg)", dose_req:"Dose (mg/kg)", dose_avail:"Concentration (mg)", dose_vol:"In volume (mL)",
-    drip_title:"💊 Vasoactive Drips", drip_drug:"Drug", drip_dose:"Dose (mcg/kg/min)", drip_wt:"Weight (kg)", drip_conc:"Concentration (mcg/mL)",
-    drip_note:"NTG is weight-independent — enter weight as 1.",
-    abg_title:"🫁 ABG Analyzer", abg_analyze:"Interpret",
-    gcs_title:"🧠 GCS",
-    news2_title:"📊 NEWS2", news2_note:"≥5 urgent, ≥7 emergency.",
-    crcl_title:"🫘 CrCl (Cockcroft-Gault)",
-    bmi_title:"⚖️ BMI & BSA",
-    ped_title:"👶 Pediatric Reference",
-    cpr_ref_title:"📞 CPR Quick Reference",
-    ins_title:"🩸 Insulin Sliding", ins_bg:"Blood Glucose (mg/dL)", ins_note:"General model — use your protocol.",
-    ag_title:"⚗️ Anion Gap",
-    unit_title:"🔄 Unit Converter", unit_type:"Conversion type",
-    fa_hero_title:"🚑 First Aid Center", fa_hero_desc:"Quick reference for emergencies.",
-    fa_emergency_title:"🚨 Life-threatening?", fa_emergency_sub:"Call 997 immediately", fa_call:"Call 997",
-    fa_stat_cases:"Cases", fa_stat_levels:"Levels", fa_stat_ref:"Reference",
-    fa_safety_title:"Safety first", fa_safety_body:"Secure scene, wear PPE, check response, breathing, bleeding.",
-    fa_filter_all:"All", fa_filter_critical:"Critical", fa_filter_high:"High", fa_filter_moderate:"Moderate", fa_filter_low:"Low",
-    fa_cases_title:"Cases", fa_ref_title:"📚 References",
-    fa_ref_body:"Based on AHA 2024–2025. Verify your protocol.",
-    fa_disclaimer:"Educational only — not a substitute for training.",
-    fa_modal_footer:"If deteriorating: call 997.",
-    ausc_title:"🩺 Auscultation Simulation", ausc_warning_title:"⚠️ Approximate simulation", ausc_warning_body:"Synthetic beeps, not clinical recordings. For real training use certified libraries.", ausc_stop:"⏹ Stop",
-    sbar_title:"📋 SBAR Handover", sbar_note:"💾 Saved locally only.", sbar_patient:"Patient / Room", sbar_vitals:"Vitals",
-    sbar_print:"🖨️ Print / PDF", sbar_copy:"📋 Copy", sbar_clear:"🗑️ Clear",
-    cb_close:"Close", cb_start:"Start/Stop", cb_metro:"💓 110/min", cb_reset:"Reset", cb_acls_title:"📖 ACLS Cards",
-    detail_steps:"🧭 Steps", detail_dont:"⛔ Avoid", detail_call:"📞 Call", detail_note:"🩺 Note", detail_src:"📚 Source", detail_desc:"🔎 Recognize"
+    disclaimer_title:"Important Notice",disclaimer_strong:"Educational Only",
+    disclaimer_body:"This app is educational and does not replace clinical judgment, official drug references, institutional protocols, or pharmacist consultation. Do not enter real patient data if sharing device.",
+    disclaimer_accept:"✅ Accept",
+    drug_search_title:"💊 Drug Search (OpenFDA)",drug_search_note:"US OpenFDA (English). Verify against SFDA & protocol.",
+    drug_search_label:"Generic name (English)",btn_search:"Search",btn_calc:"Calculate",
+    inter_title:"⚠️ Interaction Checker (Limited)",inter_warning_strong:"⚠️ Not a clinical reference",
+    inter_warning_body:"~35 common interactions for recall only. Consult pharmacist.",inter_drug1:"Drug 1",inter_drug2:"Drug 2",inter_check:"Check",
+    nav_drugs:"Drugs",nav_calc:"Calc",nav_fa:"First Aid",nav_ausc:"Audio",nav_sbar:"SBAR",
+    iv_title:"💧 IV Drip",iv_vol:"Volume (mL)",iv_hours:"Time (hrs)",iv_factor:"Drop factor",
+    dose_title:"💉 Weight-Based Dose",dose_wt:"Weight (kg)",dose_req:"Dose (mg/kg)",dose_avail:"Conc (mg)",dose_vol:"Volume (mL)",
+    drip_title:"💊 Vasoactive Drips",drip_drug:"Drug",drip_dose:"Dose (mcg/kg/min)",drip_wt:"Weight (kg)",drip_conc:"Conc (mcg/mL)",drip_note:"NTG is weight-independent — use weight=1.",
+    abg_title:"🫁 ABG",abg_analyze:"Interpret",gcs_title:"🧠 GCS",news2_title:"📊 NEWS2",news2_note:"≥5 urgent • ≥7 emergency",
+    crcl_title:"🫘 CrCl",bmi_title:"⚖️ BMI & BSA",ped_title:"👶 Pediatric",cpr_ref_title:"📞 CPR Reference",
+    ins_title:"🩸 Insulin",ins_bg:"Glucose (mg/dL)",ins_note:"General model — use your protocol.",
+    ag_title:"⚗️ Anion Gap",unit_title:"🔄 Unit Converter",unit_type:"Conversion type",
+    fa_hero_title:"🚑 First Aid",fa_hero_desc:"Quick reference for emergencies.",
+    fa_emergency_title:"🚨 Life-threatening?",fa_emergency_sub:"Call 997 now",fa_call:"Call 997",
+    fa_stat_cases:"Cases",fa_stat_levels:"Levels",fa_stat_ref:"Reference",
+    fa_safety_title:"Safety first",fa_safety_body:"Secure scene, wear PPE, check response, breathing, bleeding.",
+    fa_filter_all:"All",fa_filter_critical:"Critical",fa_filter_high:"High",fa_filter_moderate:"Moderate",fa_filter_low:"Low",
+    fa_cases_title:"Cases",fa_ref_title:"📚 References",fa_ref_body:"Based on AHA 2024–2025.",
+    fa_disclaimer:"Educational — not a substitute for certified training. Adults only.",
+    fa_modal_footer:"Deteriorating? Call 997.",
+    ausc_title:"🩺 Auscultation",ausc_warning_title:"⚠️ Approximate",ausc_warning_body:"Synthetic sounds — not clinical recordings.",ausc_stop:"⏹ Stop",
+    sbar_title:"📋 SBAR",sbar_note:"💾 Saved locally. Do not enter real patient data.",sbar_patient:"Patient / Room",sbar_vitals:"Vitals",
+    sbar_print:"🖨️ Print",sbar_copy:"📋 Copy",sbar_clear:"🗑️ Clear",
+    cb_close:"Close",cb_start:"Start",cb_reset:"Reset",cb_acls_title:"📖 ACLS Cards"
   }
 };
 
 let LANG = localStorage.getItem('pn_lang') || 'ar';
-function t(key) { return (i18n[LANG] && i18n[LANG][key]) || i18n.ar[key] || key; }
+function t(k){ return (i18n[LANG] && i18n[LANG][k]) || i18n.ar[k] || k; }
 
-function applyLang() {
+function applyLang(){
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
   document.body.classList.toggle('ltr', LANG === 'en');
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const val = t(key);
-    if (val) el.textContent = val;
+    const v = t(el.getAttribute('data-i18n'));
+    if (v) el.textContent = v;
   });
   renderFirstAid();
 }
-
-function toggleLang() {
+function toggleLang(){
   LANG = LANG === 'ar' ? 'en' : 'ar';
   localStorage.setItem('pn_lang', LANG);
   applyLang();
 }
 
-/* ═══════════════════════════════════════════════════════════
-   THEME
-   ═══════════════════════════════════════════════════════════ */
+/* ═══ THEME ═══ */
 let THEME = localStorage.getItem('pn_theme') || 'dark';
-function applyTheme() {
+function applyTheme(){
   document.body.classList.toggle('light', THEME === 'light');
-  document.getElementById('themeBtn').textContent = THEME === 'light' ? '☀️' : '🌙';
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = THEME === 'light' ? '☀️' : '🌙';
 }
-function toggleTheme() {
+function toggleTheme(){
   THEME = THEME === 'dark' ? 'light' : 'dark';
   localStorage.setItem('pn_theme', THEME);
   applyTheme();
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DISCLAIMER
-   ═══════════════════════════════════════════════════════════ */
-function acceptDisclaimer() {
+/* ═══ DISCLAIMER ═══ */
+function acceptDisclaimer(){
   localStorage.setItem('pn_disclaimer_v2', '1');
   document.getElementById('disclaimerModal').classList.remove('open');
   document.body.style.overflow = '';
 }
-function showDisclaimerIfNeeded() {
+function showDisclaimerIfNeeded(){
   if (!localStorage.getItem('pn_disclaimer_v2')) {
     document.getElementById('disclaimerModal').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   NAVIGATION
-   ═══════════════════════════════════════════════════════════ */
-function switchView(id, el) {
+/* ═══ NAVIGATION ═══ */
+function switchView(id, el){
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + id).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
 }
-function switchCalc(id, el) {
+function switchCalc(id, el){
   document.querySelectorAll('.calc-panel').forEach(p => p.style.display = 'none');
   document.getElementById('calc-' + id).style.display = 'block';
   document.querySelectorAll('#view-calc .pill').forEach(p => p.classList.remove('active'));
@@ -923,98 +705,85 @@ function switchCalc(id, el) {
   if (id === 'unit') updateUnitLabels();
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DRUG SEARCH — FIXED OpenFDA QUERY + TIMEOUT
-   ═══════════════════════════════════════════════════════════ */
-function quickDrug(name) {
-  document.getElementById('drugQuery').value = name;
-  searchDrug();
-}
-async function searchDrug() {
+/* ═══ DRUG SEARCH ═══ */
+function quickDrug(name){ document.getElementById('drugQuery').value = name; searchDrug(); }
+async function searchDrug(){
   const q = document.getElementById('drugQuery').value.trim();
   const out = document.getElementById('drugResult');
   if (!q) return;
-  out.innerHTML = '<div class="result-box">⏳ Fetching from OpenFDA…</div>';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
+  out.innerHTML = '<div class="result-box">⏳ Fetching…</div>';
+  const ctrl = new AbortController();
+  const tm = setTimeout(() => ctrl.abort(), 9000);
   try {
-    // FIXED: OR instead of AND between generic & brand
     const url = `https://api.fda.gov/drug/label.json?search=openfda.generic_name:"${encodeURIComponent(q)}"&limit=1`;
-    const res = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error('Not found');
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(tm);
+    if (!res.ok) throw new Error('nf');
     const data = await res.json();
-    const item = data.results[0];
-    const brand = (item.openfda?.brand_name?.[0]) || q;
-    const generic = (item.openfda?.generic_name?.[0]) || q;
-    const route = (item.openfda?.route?.[0]) || '—';
-    const ind = (item.indications_and_usage?.[0] || '—').slice(0, 320);
-    const warn = (item.boxed_warning?.[0] || item.warnings?.[0] || '—').slice(0, 280);
-    out.innerHTML = `
-      <div class="result-box">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-          <strong style="color:var(--primary);">${brand} (${generic})</strong>
-          <span class="badge badge-ok">${route}</span>
-        </div>
-        <p style="margin:5px 0; font-size:.82rem;"><strong>Indications:</strong> ${ind}…</p>
-        <p style="margin:5px 0 0; font-size:.82rem; color:#fca5a5;"><strong>⚠️ Warnings:</strong> ${warn}…</p>
-        <div class="alert alert-warning" style="margin-top:8px; font-size:.74rem;">
-          Source: US FDA labeling. Verify against SFDA & local protocol.
-        </div>
-      </div>`;
+    const it = data.results[0];
+    const brand = (it.openfda?.brand_name?.[0]) || q;
+    const generic = (it.openfda?.generic_name?.[0]) || q;
+    const route = (it.openfda?.route?.[0]) || '—';
+    const ind = (it.indications_and_usage?.[0] || '—').slice(0, 300);
+    const warn = (it.boxed_warning?.[0] || it.warnings?.[0] || '—').slice(0, 260);
+    out.innerHTML = `<div class="result-box">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+        <strong style="color:var(--primary)">${brand} (${generic})</strong>
+        <span class="badge badge-ok">${route}</span>
+      </div>
+      <p style="margin:5px 0;font-size:.82rem"><strong>Indications:</strong> ${ind}…</p>
+      <p style="margin:5px 0 0;font-size:.82rem;color:#fca5a5"><strong>⚠️ Warnings:</strong> ${warn}…</p>
+      <div class="alert alert-warning" style="margin-top:8px;font-size:.74rem">Source: US FDA labeling. Verify against SFDA & local protocol.</div>
+    </div>`;
   } catch (e) {
-    clearTimeout(timeout);
-    out.innerHTML = '<div class="result-box" style="border-color:var(--danger);">❌ Not found or network error. Check spelling (English generic name). If offline, skip this tool.</div>';
+    clearTimeout(tm);
+    out.innerHTML = '<div class="result-box" style="border-color:var(--danger)">❌ Not found or network error. Check spelling (English generic). If offline, skip this tool.</div>';
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   INTERACTIONS — EXPANDED (~35 entries)
-   ═══════════════════════════════════════════════════════════ */
+/* ═══ INTERACTIONS ═══ */
 const knownInteractions = [
-  {a:'warfarin',b:'aspirin',level:'Major',msg:'↑ Bleeding risk (GI & ICH). Monitor INR + signs of bleeding.'},
-  {a:'warfarin',b:'nsaid',level:'Major',msg:'↑ Bleeding risk. Avoid if possible.'},
-  {a:'warfarin',b:'ibuprofen',level:'Major',msg:'↑ Bleeding risk. Avoid.'},
-  {a:'warfarin',b:'metronidazole',level:'Major',msg:'↑ INR rapidly. Reduce warfarin dose & monitor.'},
-  {a:'warfarin',b:'fluconazole',level:'Major',msg:'↑ INR. Monitor closely.'},
-  {a:'warfarin',b:'amiodarone',level:'Major',msg:'↑ INR. Reduce warfarin 30–50%. Monitor.'},
+  {a:'warfarin',b:'aspirin',level:'Major',msg:'↑ Bleeding risk (GI & ICH). Monitor INR.'},
+  {a:'warfarin',b:'nsaid',level:'Major',msg:'↑ Bleeding risk.'},
+  {a:'warfarin',b:'ibuprofen',level:'Major',msg:'↑ Bleeding risk.'},
+  {a:'warfarin',b:'metronidazole',level:'Major',msg:'↑ INR rapidly. Reduce warfarin.'},
+  {a:'warfarin',b:'fluconazole',level:'Major',msg:'↑ INR. Monitor.'},
+  {a:'warfarin',b:'amiodarone',level:'Major',msg:'↑ INR. Reduce warfarin 30–50%.'},
   {a:'warfarin',b:'ciprofloxacin',level:'Major',msg:'↑ INR. Monitor.'},
-  {a:'warfarin',b:'tmp-smx',level:'Major',msg:'↑ INR significantly. Monitor.'},
-  {a:'warfarin',b:'rifampin',level:'Major',msg:'↓ Warfarin effect (enzyme induction). Monitor INR.'},
-  {a:'heparin',b:'aspirin',level:'Major',msg:'↑ Bleeding risk. Monitor aPTT & platelets.'},
-  {a:'vancomycin',b:'gentamicin',level:'Major',msg:'↑ Nephro & ototoxicity. Monitor Cr, levels.'},
-  {a:'vancomycin',b:'piperacillin',level:'Moderate',msg:'↑ AKI risk with pip-tazo. Monitor renal function.'},
+  {a:'warfarin',b:'rifampin',level:'Major',msg:'↓ Warfarin effect.'},
+  {a:'heparin',b:'aspirin',level:'Major',msg:'↑ Bleeding. Monitor aPTT.'},
+  {a:'vancomycin',b:'gentamicin',level:'Major',msg:'↑ Nephro/ototoxicity. Monitor Cr.'},
+  {a:'vancomycin',b:'piperacillin',level:'Moderate',msg:'↑ AKI risk.'},
   {a:'lisinopril',b:'potassium',level:'Major',msg:'Hyperkalemia. Avoid K+ supplements.'},
-  {a:'lisinopril',b:'spironolactone',level:'Major',msg:'Hyperkalemia risk. Monitor K+.'},
-  {a:'lisinopril',b:'nsaid',level:'Moderate',msg:'↓ ACEi effect + AKI risk (especially with diuretic = "triple whammy").'},
-  {a:'digoxin',b:'amiodarone',level:'Major',msg:'↑ Digoxin level ~70–100%. Reduce digoxin 50%.'},
-  {a:'digoxin',b:'furosemide',level:'Moderate',msg:'Hypokalemia potentiates digoxin toxicity. Monitor K+.'},
-  {a:'digoxin',b:'verapamil',level:'Major',msg:'↑ Digoxin level. Reduce dose.'},
-  {a:'ssri',b:'maoi',level:'Contraindicated',msg:'Serotonin syndrome — do NOT combine. 14-day washout.'},
+  {a:'lisinopril',b:'spironolactone',level:'Major',msg:'Hyperkalemia risk.'},
+  {a:'lisinopril',b:'nsaid',level:'Moderate',msg:'↓ ACEi effect + AKI risk.'},
+  {a:'digoxin',b:'amiodarone',level:'Major',msg:'↑ Digoxin ~70%. Reduce 50%.'},
+  {a:'digoxin',b:'furosemide',level:'Moderate',msg:'Hypokalemia ↑ digoxin tox. Monitor K+.'},
+  {a:'digoxin',b:'verapamil',level:'Major',msg:'↑ Digoxin. Reduce dose.'},
+  {a:'ssri',b:'maoi',level:'Contraindicated',msg:'Serotonin syndrome. 14-day washout.'},
   {a:'tramadol',b:'ssri',level:'Major',msg:'Serotonin syndrome & seizure risk.'},
-  {a:'lithium',b:'nsaid',level:'Major',msg:'↑ Lithium toxicity. Avoid or monitor level.'},
-  {a:'lithium',b:'thiazide',level:'Major',msg:'↑ Lithium level. Monitor.'},
-  {a:'methotrexate',b:'nsaid',level:'Major',msg:'↑ MTX toxicity (renal clearance ↓).'},
+  {a:'lithium',b:'nsaid',level:'Major',msg:'↑ Lithium toxicity.'},
+  {a:'lithium',b:'thiazide',level:'Major',msg:'↑ Lithium level.'},
+  {a:'methotrexate',b:'nsaid',level:'Major',msg:'↑ MTX toxicity.'},
   {a:'methotrexate',b:'tmp-smx',level:'Major',msg:'↑ MTX toxicity. Avoid.'},
-  {a:'clopidogrel',b:'omeprazole',level:'Major',msg:'↓ Clopidogrel activation (CYP2C19). Use pantoprazole.'},
-  {a:'simvastatin',b:'clarithromycin',level:'Contraindicated',msg:'↑ Rhabdomyolysis risk. Hold statin.'},
-  {a:'simvastatin',b:'amiodarone',level:'Major',msg:'↑ Myopathy risk. Limit simva to 20 mg.'},
-  {a:'atorvastatin',b:'clarithromycin',level:'Major',msg:'↑ Myopathy. Consider holding statin.'},
-  {a:'ciprofloxacin',b:'antacid',level:'Moderate',msg:'↓ Cipro absorption. Separate 2h before / 6h after.'},
+  {a:'clopidogrel',b:'omeprazole',level:'Major',msg:'↓ Clopidogrel activation. Use pantoprazole.'},
+  {a:'simvastatin',b:'clarithromycin',level:'Contraindicated',msg:'↑ Rhabdomyolysis. Hold statin.'},
+  {a:'simvastatin',b:'amiodarone',level:'Major',msg:'↑ Myopathy. Limit simva 20 mg.'},
+  {a:'atorvastatin',b:'clarithromycin',level:'Major',msg:'↑ Myopathy. Hold statin.'},
+  {a:'ciprofloxacin',b:'antacid',level:'Moderate',msg:'↓ Cipro absorption. Separate 2h.'},
   {a:'tetracycline',b:'antacid',level:'Moderate',msg:'↓ Absorption. Separate 2h.'},
-  {a:'levothyroxine',b:'calcium',level:'Moderate',msg:'↓ Levothyroxine absorption. Separate 4h.'},
+  {a:'levothyroxine',b:'calcium',level:'Moderate',msg:'↓ Absorption. Separate 4h.'},
   {a:'levothyroxine',b:'iron',level:'Moderate',msg:'↓ Absorption. Separate 4h.'},
-  {a:'metformin',b:'contrast',level:'Major',msg:'Lactic acidosis risk. Hold 48h post-contrast; check Cr.'},
-  {a:'metoclopramide',b:'antipsychotic',level:'Major',msg:'↑ EPS / tardive dyskinesia risk.'},
-  {a:'opioid',b:'benzodiazepine',level:'Major',msg:'↑ Respiratory depression. Avoid combo.'},
-  {a:'morphine',b:'midazolam',level:'Major',msg:'↑ Respiratory depression / hypotension.'},
-  {a:'allopurinol',b:'azathioprine',level:'Major',msg:'↑ Azathioprine toxicity. Reduce dose 75%.'},
-  {a:'theophylline',b:'ciprofloxacin',level:'Major',msg:'↑ Theophylline level (seizures, arrhythmia). Reduce dose.'},
-  {a:'carbamazepine',b:'ocp',level:'Major',msg:'↓ Oral contraceptive efficacy. Use backup.'},
-  {a:'phenytoin',b:'warfarin',level:'Major',msg:'Complex interaction — monitor both.'}
+  {a:'metformin',b:'contrast',level:'Major',msg:'Lactic acidosis. Hold 48h post-contrast.'},
+  {a:'metoclopramide',b:'antipsychotic',level:'Major',msg:'↑ EPS risk.'},
+  {a:'opioid',b:'benzodiazepine',level:'Major',msg:'↑ Respiratory depression.'},
+  {a:'morphine',b:'midazolam',level:'Major',msg:'↑ Respiratory depression.'},
+  {a:'allopurinol',b:'azathioprine',level:'Major',msg:'↑ Azathioprine toxicity. Reduce 75%.'},
+  {a:'theophylline',b:'ciprofloxacin',level:'Major',msg:'↑ Theophylline level.'},
+  {a:'carbamazepine',b:'ocp',level:'Major',msg:'↓ OCP efficacy. Use backup.'},
+  {a:'phenytoin',b:'warfarin',level:'Major',msg:'Complex — monitor both.'}
 ];
-
-function checkInteraction() {
+function checkInteraction(){
   const d1 = document.getElementById('intDrug1').value.trim().toLowerCase();
   const d2 = document.getElementById('intDrug2').value.trim().toLowerCase();
   const out = document.getElementById('intResult');
@@ -1023,82 +792,62 @@ function checkInteraction() {
     (d1.includes(x.a) && d2.includes(x.b)) || (d1.includes(x.b) && d2.includes(x.a))
   );
   if (hit) {
-    const cls = hit.level === 'Contraindicated' || hit.level === 'Major' ? 'badge-danger' : 'badge-warn';
-    out.innerHTML = `<div class="result-box" style="border-color:var(--danger);">
+    const cls = (hit.level === 'Contraindicated' || hit.level === 'Major') ? 'badge-danger' : 'badge-warn';
+    out.innerHTML = `<div class="result-box" style="border-color:var(--danger)">
       <span class="badge ${cls}">${hit.level}</span>
-      <p style="margin:6px 0 0; font-size:.85rem;">${hit.msg}</p>
-      <div class="alert alert-danger" style="margin-top:8px; font-size:.75rem;">
-        ⚠️ Reminder only. Confirm with pharmacist or clinical database.
-      </div>
+      <p style="margin:6px 0 0;font-size:.85rem">${hit.msg}</p>
+      <div class="alert alert-danger" style="margin-top:8px;font-size:.75rem">⚠️ Reminder only. Confirm with pharmacist.</div>
     </div>`;
   } else {
-    out.innerHTML = `<div class="result-box" style="border-color:var(--warning);">
-      <span class="badge badge-warn">No match in local list</span>
-      <p style="margin:6px 0 0; font-size:.85rem;">No critical interaction found in our LIMITED list. This does NOT guarantee safety. Consult pharmacist.</p>
+    out.innerHTML = `<div class="result-box" style="border-color:var(--warning)">
+      <span class="badge badge-warn">No match</span>
+      <p style="margin:6px 0 0;font-size:.85rem">No critical interaction found in our LIMITED list. Does NOT guarantee safety. Consult pharmacist.</p>
     </div>`;
   }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   CALCULATORS
-   ═══════════════════════════════════════════════════════════ */
-function calcIV() {
+/* ═══ CALCULATORS ═══ */
+function calcIV(){
   const v = +document.getElementById('ivVol').value;
   const h = +document.getElementById('ivHours').value;
   const f = +document.getElementById('ivFactor').value;
   if (!v || !h) return;
-  const mlHr = (v / h).toFixed(1);
-  const gtt = Math.round((v * f) / (h * 60));
-  document.getElementById('ivOut').innerHTML = `
-    <div class="result-box">
-      <div>Pump rate: <strong>${mlHr} mL/hr</strong></div>
-      <div>Manual drip: <strong>${gtt} gtt/min</strong></div>
-      <div style="margin-top:6px; font-size:.78rem; color:var(--muted);">Remaining at this rate: ${h} hrs</div>
-    </div>`;
+  document.getElementById('ivOut').innerHTML = `<div class="result-box">
+    <div>Pump rate: <strong>${(v/h).toFixed(1)} mL/hr</strong></div>
+    <div>Manual drip: <strong>${Math.round((v*f)/(h*60))} gtt/min</strong></div>
+  </div>`;
 }
-
-function calcDose() {
+function calcDose(){
   const w = +document.getElementById('doseWt').value;
   const r = +document.getElementById('doseReq').value;
   const a = +document.getElementById('doseAvail').value;
   const v = +document.getElementById('doseVol').value;
   if (!w || !r || !a || !v) return;
   const total = w * r;
-  const draw = ((total / a) * v).toFixed(2);
-  document.getElementById('doseOut').innerHTML = `
-    <div class="result-box">
-      <div>Total dose: <strong>${total.toFixed(1)} mg</strong></div>
-      <div>Draw volume: <strong style="color:var(--success); font-size:1.05rem;">${draw} mL</strong></div>
-    </div>`;
+  const draw = ((total/a)*v).toFixed(2);
+  document.getElementById('doseOut').innerHTML = `<div class="result-box">
+    <div>Total dose: <strong>${total.toFixed(1)} mg</strong></div>
+    <div>Draw volume: <strong style="color:var(--success);font-size:1.05rem">${draw} mL</strong></div>
+  </div>`;
 }
-
-function updateDripConc() {
+function updateDripConc(){
   const d = document.getElementById('dripDrug').value;
-  const conc = { dopamine: 1600, dobutamine: 1000, nitroglycerin: 200, norepinephrine: 16 }[d];
-  document.getElementById('dripConc').value = conc;
+  const m = {dopamine:1600, dobutamine:1000, nitroglycerin:200, norepinephrine:16};
+  document.getElementById('dripConc').value = m[d];
 }
-function calcDrip() {
+function calcDrip(){
   const d = document.getElementById('dripDrug').value;
   const dose = +document.getElementById('dripDose').value;
   const wt = +document.getElementById('dripWt').value;
   const conc = +document.getElementById('dripConc').value;
   if (!dose || !wt || !conc) return;
-  let mlHr;
-  if (d === 'nitroglycerin') {
-    mlHr = (dose * 60) / conc; // mcg/min
-  } else {
-    mlHr = (dose * wt * 60) / conc;
-  }
-  const out = document.getElementById('dripOut');
-  out.innerHTML = `<div class="result-box">
-    <div>Infusion rate: <strong>${mlHr.toFixed(2)} mL/hr</strong></div>
-    <div style="font-size:.78rem; color:var(--muted); margin-top:4px;">
-      ${d === 'nitroglycerin' ? 'Dose as mcg/min' : 'Dose as mcg/kg/min'} • Titrate per protocol.
-    </div>
+  const mlHr = d === 'nitroglycerin' ? (dose*60)/conc : (dose*wt*60)/conc;
+  document.getElementById('dripOut').innerHTML = `<div class="result-box">
+    <div>Rate: <strong>${mlHr.toFixed(2)} mL/hr</strong></div>
+    <div style="font-size:.78rem;color:var(--muted);margin-top:4px">${d==='nitroglycerin'?'mcg/min':'mcg/kg/min'} • Titrate per protocol.</div>
   </div>`;
 }
-
-function analyzeABG() {
+function analyzeABG(){
   const ph = +document.getElementById('abgPh').value;
   const co2 = +document.getElementById('abgCo2').value;
   const hco3 = +document.getElementById('abgHco3').value;
@@ -1119,53 +868,49 @@ function analyzeABG() {
   }
   document.getElementById('abgOut').innerHTML = `<div class="result-box"><strong>Interpretation:</strong> ${res}</div>`;
 }
-
-function calcGCS() {
-  const t = (+document.getElementById('gcsE').value) + (+document.getElementById('gcsV').value) + (+document.getElementById('gcsM').value);
+function calcGCS(){
+  const t = (+document.getElementById('gcsE').value)+(+document.getElementById('gcsV').value)+(+document.getElementById('gcsM').value);
   let s = 'Normal';
-  if (t <= 8) s = 'Severe — protect airway (consider intubation)';
+  if (t <= 8) s = 'Severe — protect airway';
   else if (t <= 12) s = 'Moderate';
   else if (t <= 14) s = 'Mild';
   document.getElementById('gcsOut').innerHTML = `<strong>GCS: ${t}/15</strong> — ${s}`;
 }
-
-function calcNEWS2() {
+function calcNEWS2(){
   const total = ['n2rr','n2spo2','n2o2','n2sbp','n2hr','n2acvpu','n2temp']
-    .reduce((s, id) => s + (+document.getElementById(id).value), 0);
+    .reduce((s,id) => s + (+document.getElementById(id).value), 0);
   let risk = 'Low', cls = 'badge-ok';
-  if (total >= 7) { risk = 'High — emergency response'; cls = 'badge-danger'; }
-  else if (total >= 5) { risk = 'Medium — urgent review'; cls = 'badge-warn'; }
+  if (total >= 7) { risk = 'High — emergency'; cls = 'badge-danger'; }
+  else if (total >= 5) { risk = 'Medium — urgent'; cls = 'badge-warn'; }
   else if (total >= 1) { risk = 'Low–Medium'; cls = 'badge-warn'; }
-  document.getElementById('n2Out').innerHTML = `<strong>NEWS2: ${total}</strong> <span class="badge ${cls}" style="margin-inline-start:6px;">${risk}</span>`;
+  document.getElementById('n2Out').innerHTML = `<strong>NEWS2: ${total}</strong> <span class="badge ${cls}" style="margin-inline-start:6px">${risk}</span>`;
 }
-
-function calcCrCl() {
+function calcCrCl(){
   const age = +document.getElementById('crAge').value;
   const wt = +document.getElementById('crWt').value;
   const scr = +document.getElementById('crScr').value;
   const sex = document.getElementById('crSex').value;
   if (!age || !wt || !scr) return;
-  let crcl = ((140 - age) * wt) / (72 * scr);
+  let crcl = ((140-age)*wt)/(72*scr);
   if (sex === 'female') crcl *= 0.85;
   let note = '';
   if (crcl >= 90) note = 'Normal';
   else if (crcl >= 60) note = 'Mild ↓';
-  else if (crcl >= 30) note = 'Moderate ↓ — dose adjust';
-  else if (crcl >= 15) note = 'Severe ↓ — adjust / avoid';
-  else note = 'Kidney failure';
+  else if (crcl >= 30) note = 'Moderate ↓ — adjust';
+  else if (crcl >= 15) note = 'Severe ↓';
+  else note = 'Failure';
   document.getElementById('crOut').innerHTML = `<div class="result-box">
     <div>CrCl: <strong>${crcl.toFixed(1)} mL/min</strong></div>
     <div>Status: <strong>${note}</strong></div>
-    <div style="font-size:.75rem; color:var(--muted); margin-top:4px;">Cockcroft-Gault • Use actual body weight unless obese → use adjusted.</div>
   </div>`;
 }
-
-function calcBMI() {
+function calcBMI(){
   const w = +document.getElementById('bmiWt').value;
-  const h = +document.getElementById('bmiHt').value / 100;
+  const hcm = +document.getElementById('bmiHt').value;
+  const h = hcm/100;
   if (!w || !h) return;
-  const bmi = w / (h * h);
-  const bsa = Math.sqrt((+document.getElementById('bmiHt').value * w) / 3600);
+  const bmi = w/(h*h);
+  const bsa = Math.sqrt((hcm*w)/3600);
   let cat = 'Normal';
   if (bmi < 18.5) cat = 'Underweight';
   else if (bmi < 25) cat = 'Normal';
@@ -1174,186 +919,420 @@ function calcBMI() {
   else if (bmi < 40) cat = 'Obese II';
   else cat = 'Obese III';
   document.getElementById('bmiOut').innerHTML = `<div class="result-box">
-    <div>BMI: <strong>${bmi.toFixed(1)} kg/m²</strong> — ${cat}</div>
+    <div>BMI: <strong>${bmi.toFixed(1)}</strong> — ${cat}</div>
     <div>BSA (Mosteller): <strong>${bsa.toFixed(2)} m²</strong></div>
   </div>`;
 }
-
-function calcPed() {
+function calcPed(){
   const age = +document.getElementById('pedAge').value;
   let wt = +document.getElementById('pedWt').value;
+  const auto = !document.getElementById('pedWt').value;
   if (!wt) {
     if (age < 1) wt = 8;
-    else if (age <= 10) wt = (age + 4) * 2;
-    else wt = age * 3;
+    else if (age <= 10) wt = (age+4)*2;
+    else wt = age*3;
   }
   const hr = age < 1 ? '100–160' : age < 3 ? '90–150' : age < 6 ? '80–140' : '70–120';
   const rr = age < 1 ? '30–60' : age < 3 ? '24–40' : age < 6 ? '22–34' : '18–30';
   document.getElementById('pedOut').innerHTML = `<div class="result-box">
-    <div>Estimated weight: <strong>${wt.toFixed(1)} kg</strong> ${!document.getElementById('pedWt').value ? '(APLS formula)' : '(entered)'}</div>
+    <div>Weight: <strong>${wt.toFixed(1)} kg</strong> ${auto?'(APLS estimate)':'(entered)'}</div>
     <div>Normal HR: <strong>${hr} bpm</strong></div>
     <div>Normal RR: <strong>${rr} /min</strong></div>
-    <div style="margin-top:6px; font-size:.8rem;">Epi: <strong>${(wt * 0.01).toFixed(2)} mg</strong> (${(wt * 0.1).toFixed(2)} mL of 1:10,000)</div>
-    <div style="font-size:.8rem;">Defib 1st: <strong>${(wt * 2).toFixed(0)} J</strong> • 2nd: <strong>${(wt * 4).toFixed(0)} J</strong></div>
-    <div style="font-size:.8rem;">Fluid bolus: <strong>${(wt * 20).toFixed(0)} mL</strong> NS</div>
+    <div style="margin-top:6px;font-size:.8rem">Epi: <strong>${(wt*0.01).toFixed(2)} mg</strong> (${(wt*0.1).toFixed(2)} mL 1:10,000)</div>
+    <div style="font-size:.8rem">Defib: <strong>${(wt*2).toFixed(0)} J</strong> → ${(wt*4).toFixed(0)} J</div>
+    <div style="font-size:.8rem">Fluids: <strong>${(wt*20).toFixed(0)} mL</strong> NS</div>
   </div>`;
 }
-
-function calcInsulin() {
+function calcInsulin(){
   const bg = +document.getElementById('insBg').value;
   if (!bg) return;
   let units = 0, note = '';
-  if (bg < 70) { units = 0; note = '⚠️ Hypoglycemia — treat per protocol (15g carbs)'; }
-  else if (bg < 150) { units = 0; note = 'No correction'; }
-  else if (bg < 200) { units = 2; note = 'Low correction'; }
+  if (bg < 70) { note = '⚠️ Hypoglycemia — treat per protocol'; }
+  else if (bg < 150) { note = 'No correction'; }
+  else if (bg < 200) { units = 2; note = 'Low'; }
   else if (bg < 250) { units = 4; note = 'Moderate'; }
   else if (bg < 300) { units = 6; note = 'High'; }
   else if (bg < 350) { units = 8; note = 'Very high'; }
   else if (bg < 400) { units = 10; note = 'Severe'; }
-  else { units = 12; note = 'Critical — consider protocol escalation'; }
+  else { units = 12; note = 'Critical — escalate'; }
   document.getElementById('insOut').innerHTML = `<div class="result-box">
-    <div>Correction: <strong>${units} units</strong> rapid-acting insulin</div>
-    <div style="font-size:.8rem; color:var(--muted); margin-top:4px;">${note}</div>
+    <div>Correction: <strong>${units} units</strong> rapid-acting</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:4px">${note}</div>
   </div>`;
 }
-
-function calcAG() {
+function calcAG(){
   const na = +document.getElementById('agNa').value;
   const cl = +document.getElementById('agCl').value;
   const h = +document.getElementById('agHco3').value;
   if (!na || !cl || !h) return;
-  const ag = na - (cl + h);
+  const ag = na-(cl+h);
   let note = 'Normal (8–12)';
-  if (ag > 12) note = 'High anion gap — MUDPILES (methanol, uremia, DKA, propylene glycol, INH, lactic, ethylene glycol, salicylates)';
-  else if (ag < 8) note = 'Low anion gap (rare — consider lab error, hypoalbuminemia)';
+  if (ag > 12) note = 'High anion gap — MUDPILES';
+  else if (ag < 8) note = 'Low anion gap (rare)';
   document.getElementById('agOut').innerHTML = `<div class="result-box">
-    <div>Anion Gap: <strong>${ag.toFixed(1)} mEq/L</strong></div>
-    <div style="font-size:.8rem; margin-top:4px;">${note}</div>
-    <div style="font-size:.72rem; color:var(--muted); margin-top:4px;">Correct for albumin: AG + 2.5×(4 − albumin)</div>
+    <div>AG: <strong>${ag.toFixed(1)} mEq/L</strong></div>
+    <div style="font-size:.8rem;margin-top:4px">${note}</div>
   </div>`;
 }
-
-/* Unit converter */
-function updateUnitLabels() {
+function updateUnitLabels(){
   const t = document.getElementById('unitType').value;
-  const map = {
-    temp: ['°C', '°F'], weight: ['kg', 'lb'], length: ['cm', 'in'],
-    glucose: ['mg/dL', 'mmol/L'], creat: ['mg/dL', 'µmol/L'], pressure: ['mmHg', 'kPa']
-  };
+  const map = {temp:['°C','°F'],weight:['kg','lb'],length:['cm','in'],glucose:['mg/dL','mmol/L'],creat:['mg/dL','µmol/L'],pressure:['mmHg','kPa']};
   document.getElementById('unitFromLbl').textContent = map[t][0];
   document.getElementById('unitToLbl').textContent = map[t][1];
   convertUnit();
 }
-function convertUnit() {
+function convertUnit(){
   const t = document.getElementById('unitType').value;
   const v = +document.getElementById('unitFrom').value;
   if (isNaN(v)) { document.getElementById('unitTo').value = ''; return; }
   let out;
   switch (t) {
-    case 'temp': out = (v * 9 / 5) + 32; break;
-    case 'weight': out = v * 2.20462; break;
-    case 'length': out = v / 2.54; break;
-    case 'glucose': out = v / 18.016; break;
-    case 'creat': out = v * 88.4; break;
-    case 'pressure': out = v * 0.133322; break;
+    case 'temp': out = v*9/5+32; break;
+    case 'weight': out = v*2.20462; break;
+    case 'length': out = v/2.54; break;
+    case 'glucose': out = v/18.016; break;
+    case 'creat': out = v*88.4; break;
+    case 'pressure': out = v*0.133322; break;
   }
   document.getElementById('unitTo').value = out.toFixed(2);
-  document.getElementById('unitOut').innerHTML = `<div class="result-box" style="font-size:.82rem;">
-    ${v} → <strong>${out.toFixed(2)}</strong>
-  </div>`;
+  document.getElementById('unitOut').innerHTML = `<div class="result-box" style="font-size:.82rem">${v} → <strong>${out.toFixed(2)}</strong></div>`;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   FIRST AID DATA
-   ═══════════════════════════════════════════════════════════ */
+/* ═══ FIRST AID DATA — compact ═══ */
 const firstAidCases = [
-  {id:'arrest',title:'توقف القلب والتنفس',titleEn:'Cardiac Arrest',icon:'❤️‍🩹',level:'critical',levelText:'حرج جدًا',levelTextEn:'Critical',
-   desc:'فقدان الاستجابة مع غياب التنفس الطبيعي أو شهقات احتضارية.',descEn:'Unresponsive with no normal breathing or agonal gasps.',
-   steps:['تأكد من الأمان واستخدم PPE إن توفر.','افحص الاستجابة والتنفس بسرعة.','فعّل الطوارئ واطلب AED. في المستشفى: Code Blue.','ابدأ ضغطات الصدر في المنتصف 100–120/min وعمق 5–6 cm للبالغ.','إذا مدرّب: 30:2. إذا لا: chest compressions فقط.','شغّل AED واتبع التعليمات.'],
-   dont:['لا تؤخر CPR.','لا توقف الضغطات إلا للضرورة.'],
-   call:'اتصل 997 أو فعّل فريق الإنعاش فورًا.',
-   note:'خطوات BLS للبالغين. تختلف للأطفال والرضّع.',
-   source:'AHA 2025 BLS'},
-
-  {id:'choking',title:'الاختناق',titleEn:'Choking',icon:'🫁',level:'critical',levelText:'حرج جدًا',levelTextEn:'Critical',
+  {id:'arrest',title:'توقف القلب',titleEn:'Cardiac Arrest',icon:'❤️‍🩹',level:'critical',levelText:'حرج',levelTextEn:'Critical',
+   desc:'فقدان استجابة مع غياب تنفس طبيعي.',descEn:'Unresponsive, no normal breathing.',
+   steps:['أمّن المكان + PPE','افحص الاستجابة والتنفس','فعّل 997/Code Blue واطلب AED','ضغطات صدر 100-120/min عمق 5-6 cm','AED عند التوفر'],
+   dont:['لا تؤخر CPR','لا توقف الضغطات إلا للضرورة'],
+   call:'997 أو فريق الإنعاش فورًا',note:'للأطفال/الرضّع خطوات مختلفة',source:'AHA 2025 BLS'},
+  {id:'choking',title:'الاختناق',titleEn:'Choking',icon:'🫁',level:'critical',levelText:'حرج',levelTextEn:'Critical',
    desc:'عدم القدرة على الكلام أو السعال الفعال.',descEn:'Cannot speak or cough effectively.',
-   steps:['إذا يسعل بقوة، شجعه على السعال.','إذا انسداد شديد: 5 ضربات ظهر + 5 ضغطات بطنية.','كرر حتى الخروج أو فقدان الوعي.','إذا فقد الوعي: أنزله بأمان + CPR.'],
-   dont:['لا blind finger sweep.','لا تعطِ ماء أو طعام.'],
-   call:'اتصل 997 عند الانسداد الشديد.',
-   note:'يختلف للرضّع والحوامل.',
-   source:'AHA 2025 BLS'},
-
-  {id:'bleeding',title:'النزيف الشديد',titleEn:'Severe Bleeding',icon:'🩸',level:'critical',levelText:'حرج جدًا',levelTextEn:'Critical',
-   desc:'نزيف غزير أو مستمر أو علامات صدمة.',descEn:'Heavy or continuous bleeding or shock signs.',
-   steps:['أمان المكان + قفازات.','ضغط مباشر قوي بالشاش.','إذا تشبعت، أضف شاشًا فوقها بدون نزع.','عاصبة للطرف المهدد (إذا مدرب) مع تسجيل الوقت.','راقب التنفس والوعي.'],
-   dont:['لا تنزع شاشًا متشبعًا.','لا تنزع جسمًا مغروسًا.','لا تضع عاصبة على الرقبة/الجذع/فوق مفصل.'],
-   call:'اتصل 997 للنزيف الغزير أو علامات الصدمة.',
-   note:'العاصبة والحشو العميق يحتاجان تدريبًا.',
-   source:'AHA/Red Cross 2024'},
-
-  {id:'anaphylaxis',title:'الحساسية المفرطة',titleEn:'Anaphylaxis',icon:'⚠️',level:'critical',levelText:'حرج جدًا',levelTextEn:'Critical',
-   desc:'صعوبة تنفس/تورم/هبوط ضغط بعد تعرض لمسبب حساسية.',descEn:'Breathing difficulty / swelling / hypotension after allergen.',
-   steps:['اتصل 997 فورًا.','حاقن Epinephrine IM في منتصف الفخذ الخارجي.','استلقاء + رفع الساقين (إلا إذا صعوبة تنفس).','كرر الجرعة إذا لم يتحسن (وفق الطوارئ).','راقب التنفس.'],
-   dont:['لا تعتمد مضاد الهيستامين بدلًا من Epi.','لا تسمح بالوقوف/المشي.'],
-   call:'اتصل 997 فورًا حتى لو تحسن.',
-   note:'حاقن المريض فقط أو وفق توجيه الطوارئ.',
-   source:'AHA/Red Cross 2024'},
-
+   steps:['إذا يسعل بقوة، شجعه','5 ضربات ظهر + 5 ضغطات بطنية','كرر حتى خروج الجسم أو فقدان الوعي','إذا فقد الوعي: ابدأ CPR'],
+   dont:['لا blind finger sweep','لا تعطِ ماء أو طعام'],
+   call:'997 عند الانسداد الشديد',note:'يختلف للرضّع والحوامل',source:'AHA 2025 BLS'},
+  {id:'bleeding',title:'النزيف الشديد',titleEn:'Severe Bleeding',icon:'🩸',level:'critical',levelText:'حرج',levelTextEn:'Critical',
+   desc:'نزيف غزير أو مستمر أو علامات صدمة.',descEn:'Heavy or continuous bleeding or shock.',
+   steps:['أمان + قفازات','ضغط مباشر قوي بالشاش','إذا تشبعت أضف شاشًا فوقها','عاصبة للطرف (إذا مدرب) مع تسجيل الوقت','راقب التنفس والوعي'],
+   dont:['لا تنزع الشاش المتشبع','لا تنزع جسمًا مغروسًا','لا عاصبة على الرقبة/الجذع'],
+   call:'997 للنزيف الغزير أو علامات الصدمة',note:'العاصبة تحتاج تدريبًا',source:'AHA/Red Cross 2024'},
+  {id:'anaphylaxis',title:'الحساسية المفرطة',titleEn:'Anaphylaxis',icon:'⚠️',level:'critical',levelText:'حرج',levelTextEn:'Critical',
+   desc:'صعوبة تنفس/تورم/هبوط ضغط بعد مسبب حساسية.',descEn:'Breathing difficulty/swelling/hypotension after allergen.',
+   steps:['اتصل 997 فورًا','Epinephrine IM منتصف الفخذ','استلقاء + رفع الساقين (إذا لا صعوبة تنفس)','كرر Epi إذا لم يتحسن','راقب التنفس'],
+   dont:['مضاد الهيستامين ليس بديلًا عن Epi','لا تسمح بالوقوف'],
+   call:'997 فورًا حتى لو تحسن',note:'حاقن المريض فقط',source:'AHA/Red Cross 2024'},
   {id:'stroke',title:'السكتة الدماغية',titleEn:'Stroke',icon:'🧠',level:'high',levelText:'مرتفع',levelTextEn:'High',
-   desc:'ضعف مفاجئ وجه/ذراع، اضطراب كلام، فقدان توازن.',descEn:'Sudden face/arm weakness, speech difficulty, balance loss.',
-   steps:['FAST: Face, Arm, Speech, Time.','اتصل 997 فورًا.','سجّل وقت بداية الأعراض.','راقب مجرى الهواء والوعي.','وضعية الإفاقة إذا فاقد وعي ويتنفس.'],
-   dont:['لا تعطِ طعام/شراب/أسبرين.','لا تنتظر تحسن.'],
-   call:'اتصل 997 فورًا مع وقت البداية.',
-   note:'التأكيد يحتاج تصوير بالمستشفى.',
-   source:'AHA/Red Cross 2024'},
-
+   desc:'ضعف مفاجئ وجه/ذراع، اضطراب كلام، فقدان توازن.',descEn:'Sudden face/arm weakness, speech difficulty.',
+   steps:['FAST: Face, Arm, Speech, Time','اتصل 997 فورًا','سجّل وقت بداية الأعراض','راقب مجرى الهواء','وضعية الإفاقة إذا فاقد وعي'],
+   dont:['لا طعام/شراب/أسبرين','لا تنتظر تحسن'],
+   call:'997 فورًا + وقت البداية',note:'التأكيد يحتاج تصوير',source:'AHA/Red Cross 2024'},
   {id:'seizure',title:'التشنجات',titleEn:'Seizure',icon:'⚡',level:'high',levelText:'مرتفع',levelTextEn:'High',
-   desc:'حركات لا إرادية أو تيبّس مع اضطراب وعي مؤقت.',descEn:'Involuntary movements with temporary altered consciousness.',
-   steps:['أبعد الأشياء الصلبة + وسادة تحت الرأس.','خفف ما حول الرقبة + سجّل الوقت.','لا تمسك الأطراف بالقوة.','بعد النوبة: افحص التنفس + وضعية الإفاقة.'],
-   dont:['لا تضع شيئًا في الفم.','لا تقيّد الحركة.'],
-   call:'997 إذا >5 دقائق، متكررة، أول نوبة، إصابة، حامل، سكري.',
-   note:'اتبع خطة النوبات المعروفة.',
-   source:'AHA/Red Cross 2024'},
-
+   desc:'حركات لا إرادية مع اضطراب وعي.',descEn:'Involuntary movements with altered consciousness.',
+   steps:['أبعد الأشياء الصلبة + وسادة تحت الرأس','خفف ما حول الرقبة + سجّل الوقت','لا تمسك الأطراف بالقوة','بعد النوبة: افحص التنفس + وضعية الإفاقة'],
+   dont:['لا شيء في الفم','لا تقيّد الحركة'],
+   call:'997 إذا >5 دقائق، متكررة، إصابة، أول نوبة',note:'اتبع خطة المريض',source:'AHA/Red Cross 2024'},
   {id:'hypoglycemia',title:'هبوط السكر',titleEn:'Hypoglycemia',icon:'🍬',level:'high',levelText:'مرتفع',levelTextEn:'High',
-   desc:'تعرق، رجفة، جوع، دوخة، ارتباك.',descEn:'Sweating, tremors, hunger, dizziness, confusion.',
-   steps:['قيّم الوعي.','إذا واعٍ وقادر على البلع: 15–20 g سكر سريع.','أعد القياس بعد 15 دقيقة.','بعد التحسن: وجبة خفيفة.','إذا فاقد وعي: طوارئ + وضعية آمنة.'],
-   dont:['لا شيء بالفم إذا فاقد وعي/صعوبة بلع.','لا تتركه وحده.'],
-   call:'997 إذا فقد وعي/تشنج/عدم تحسن.',
-   note:'Glucagon فقط إذا موصوف ومدرب.',
-   source:'AHA/Red Cross 2024'},
-
+   desc:'تعرق، رجفة، جوع، دوخة، ارتباك.',descEn:'Sweating, tremors, hunger, confusion.',
+   steps:['قيّم الوعي','إذا واعٍ: 15-20 g سكر سريع','أعد القياس بعد 15 دقيقة','بعد التحسن: وجبة خفيفة','فاقد وعي: طوارئ + وضعية آمنة'],
+   dont:['لا شيء بالفم إذا فاقد وعي','لا تتركه وحده'],
+   call:'997 إذا فقد وعي/تشنج',note:'Glucagon فقط إذا موصوف',source:'AHA/Red Cross 2024'},
   {id:'burns',title:'الحروق',titleEn:'Burns',icon:'🔥',level:'moderate',levelText:'متوسط',levelTextEn:'Moderate',
-   desc:'إصابة بالحرارة أو السوائل الساخنة أو اللهب.',descEn:'Thermal injury from heat, hot liquids, or flames.',
-   steps:['أوقف مصدر الحرارة.','برّد بماء جارٍ فاتر 20 دقيقة.','أزل الخواتم والملابس غير الملتصقة.','غطّ بضماد نظيف غير لاصق.','قيّم المساحة والعمق.'],
-   dont:['لا ثلج أو زيوت أو معجون أسنان.','لا تفقأ الفقاعات.','لا تنزع الملابس الملتصقة.'],
-   call:'997 للحروق الواسعة/العميقة أو حروق الوجه/المجرى الهوائي.',
-   note:'الحروق الكيميائية/الكهربائية تحتاج إجراءً خاصًا.',
-   source:'AHA/Red Cross 2024'},
-
+   desc:'إصابة بالحرارة أو السوائل أو اللهب.',descEn:'Thermal injury from heat or flames.',
+   steps:['أوقف مصدر الحرارة','برّد بماء جارٍ فاتر 20 دقيقة','أزل الخواتم والملابس غير الملتصقة','غطّ بضماد نظيف','قيّم المساحة والعمق'],
+   dont:['لا ثلج/زيوت/معجون','لا تفقأ الفقاعات','لا تنزع الملابس الملتصقة'],
+   call:'997 للحروق الواسعة/الوجه/المجرى',note:'الكيميائية/الكهربائية خاصة',source:'AHA/Red Cross 2024'},
   {id:'shock',title:'الصدمة',titleEn:'Shock',icon:'🫀',level:'high',levelText:'مرتفع',levelTextEn:'High',
-   desc:'شحوب، برودة، تعرق، تنفس سريع، ضعف/دوخة.',descEn:'Pale, cool, sweaty, rapid breathing, weakness.',
-   steps:['اتصل 997.','عالج السبب الظاهر (نزيف، حساسية).','استلقاء (إذا لا يزيد صعوبة التنفس).','حافظ على الدفء.','راقب باستمرار.'],
-   dont:['لا طعام أو شراب.','لا ترفع الساقين عند إصابة/ألم.','لا تتركه.'],
-   call:'997 فورًا — حالة طارئة.',
-   note:'لا تشخّص النوع أو تعطِ سوائل/أدوية خارج التدريب.',
-   source:'AHA/Red Cross 2024'},
-
+   desc:'شحوب، برودة، تعرق، ضعف/دوخة.',descEn:'Pale, cool, sweaty, weakness.',
+   steps:['اتصل 997','عالج السبب (نزيف/حساسية)','استلقاء (إذا لا صعوبة تنفس)','حافظ على الدفء','راقب باستمرار'],
+   dont:['لا طعام/شراب','لا ترفع الساقين عند إصابة','لا تتركه'],
+   call:'997 فورًا',note:'لا تشخّص النوع',source:'AHA/Red Cross 2024'},
   {id:'fracture',title:'الكسور',titleEn:'Fractures',icon:'🦴',level:'moderate',levelText:'متوسط',levelTextEn:'Moderate',
-   desc:'ألم وتورم وتشوه أو عدم القدرة على الاستخدام.',descEn:'Pain, swelling, deformity, inability to use limb.',
-   steps:['لا تحرك الطرف.','ثبّته في وضعه بدعامة مبطنة.','غطّ أي جرح مفتوح.','تحقق من اللون/الحرارة/الإحساس قبل وبعد.','كمادة باردة ملفوفة بقماش.'],
-   dont:['لا تحاول إعادة العظم.','لا تدفع العظم البارز.'],
-   call:'997 إذا تشوه شديد/كسر مفتوح/فقدان إحساس/إصابة رأس.',
-   note:'التثبيت المتقدم يحتاج تدريبًا.',
-   source:'AHA/Red Cross 2024'},
-
+   desc:'ألم وتورم وتشوه.',descEn:'Pain, swelling, deformity.',
+   steps:['لا تحرك الطرف','ثبّته بدعامة مبطنة','غطّ الجرح المفتوح','تحقق من اللون/الإحساس','كمادة باردة ملفوفة'],
+   dont:['لا تحاول إعادة العظم','لا تدفع العظم البارز'],
+   call:'997 إذا تشوه/كسر مفتوح/فقدان إحساس',note:'التثبيت يحتاج تدريبًا',source:'AHA/Red Cross 2024'},
   {id:'faint',title:'الإغماء',titleEn:'Fainting',icon:'💫',level:'moderate',levelText:'متوسط',levelTextEn:'Moderate',
-   desc:'فقدان وعي قصير مع عودة تلقائية.',descEn:'Brief loss of consciousness, usually self-resolving.',
-   steps:['استلقاء على الظهر في مكان آمن.','رفع الساقين إذا لا يوجد إصابة/حمل.','تهوية + تخفيف الملابس.','اجلس تدريجيًا بعد الاستعادة.'],
-   dont:['لا رش ماء أو صفع.','لا شراب حتى استعادة الوعي الكامل.'],
-   call:'997 إذا لم يستعد الوعي سريعًا أو ألم صدر/ضيق نفس/إصابة.',
-   note:'التكرار يحتاج تقييمًا طبيًا.',
-   source:'AHA/Red Cross 2024'},
+   desc:'فقدان وعي قصير مع عودة.',descEn:'Brief loss of consciousness.',
+   steps:['استلقاء على الظهر','رفع الساقين (إذا لا إصابة/حمل)','تهوية + تخفيف الملابس','اجلس تدريجيًا بعد الاستعادة'],
+   dont:['لا رش ماء أو صفع','لا شراب حتى استعادة كاملة'],
+   call:'997 إذا لم يستعد أو ألم صدر/إصابة',note:'التكرار يحتاج تقييمًا',source:'AHA/Red Cross 2024'},
+  {id:'nosebleed',title:'الرعاف',titleEn:'Nosebleed',icon:'👃',level:'low',levelText:'أقل',levelTextEn:'Low',
+   desc:'نزيف من فتحة الأنف.',descEn:'Nosebleed.',
+   steps:['اجلس + رأس مائل للأمام','ضغط على الجزء الطري 10-15 دقيقة','تنفس من الفم','ابصق الدم'],
+   dont:['لا تُرجع الرأس للخلف','لا تحشو بعمق'],
+   call:'عاجل إذا غزير أو بعد إصابة أو لم يتوقف',note:'مميعات الدم → تقييم مبكر',source:'AHA/Red Cross 2024'},
+  {id:'poison',title:'التسمم',titleEn:'Poisoning',icon:'☠️',level:'high',levelText:'مرتفع',levelTextEn:'High',
+   desc:'اشتباه ابتلاع/استنشاق مادة ضارة.',descEn:'Suspected ingestion/inhalation of toxin.',
+   steps:['أمّن المكان + تجنب المادة','اتصل الطوارئ/السموم فورًا','جلد: انزع الملابس + اغسل','عين: اغسل بماء جارٍ','راقب التنفس'],
+   dont:['لا تحفّز القيء','لا تعطِ حليب/فحم إلا بتوجيه'],
+   call:'997 فورًا لصعوبة تنفس/فقدان وعي',note:'اتبع تعليمات مركز السموم',source:'AHA/Red Cross 2024'},
+  {id:'drowning',title:'الغرق',titleEn:'Drowning',icon:'🌊',level:'critical',levelText:'حرج',levelTextEn:'Critical',
+   desc:'ضيق تنفس أو فقدان وعي بعد الغمر.',descEn:'Respiratory distress after submersion.',
+   steps:['لا تدخل الماء بدون تدريب','استخدم وسيلة إنقاذ من مكان آمن','بعد الإخراج: قيّم الاستجابة والتنفس','CPR مع أنفاس إذا مدرب','AED بعد تجفيف الصدر'],
+   dont:['لا تعرّض نفسك للغرق','لا تحاول إخراج الماء من الرئتين'],
+   call:'997 لكل حالة غرق',note:'تختلف بحسب العمر',source:'AHA 2025 CPR'},
+  {id:'chestpain',title:'ألم الصدر',titleEn:'Chest Pain',icon:'💔',level:'high',levelText:'مرتفع',levelTextEn:'High',
+   desc:'ضغط/ألم بالصدر قد يمتد للذراع/الفك.',descEn:'Chest pain/pressure radiating to arm/jaw.',
+   steps:['أوقف المجهود + راحة','اتصل 997 فورًا','سجّل وقت البداية','راقب التنفس','CPR + AED إذا فقد وعي'],
+   dont:['لا تسمح بقيادة السيارة','لا تؤخر الاتصال'],
+   call:'997 فورًا',note:'أعراض غير نمطية شائعة',source:'AHA/Red Cross 2024'},
+  {id:'heatstroke',title:'ضربة الحرارة',titleEn:'Heat Stroke',icon:'🌡️',level:'critical',levelText:'حرج',levelTextEn:'Critical',
+   desc:'حرارة عالية + ارتباك/تشنج بعد تعرض للحرارة.',descEn:'High temp + confusion/seizure after heat exposure.',
+   steps:['انقل للظل + اتصل 997','بلّل الجلد + تهوية','كمادات ثلج ملفوفة على الرقبة/الإبط','أزل الملابس الزائدة','راقب التنفس والوعي'],
+   dont:['لا تنتظر قياس الحرارة','لا سوائل إذا مشوش/فاقد وعي'],
+   call:'997 فورًا',note:'فرق عن الإجهاد الحراري',source:'AHA/Red Cross 2024'}
+];
 
-  {id:'nosebleed',title:'الرعاف',titleEn:'Nosebleed',icon:'👃',level:'low',levelText:'أقل خطورة',levelTextEn:'Low',
-   desc:'نزيف من فتحة الأنف.',descEn:'B
+let faActiveLevel = 'all';
+function renderFirstAid(list){
+  const grid = document.getElementById('firstAidGrid');
+  if (!grid) return;
+  const arr = list || firstAidCases;
+  document.getElementById('faCount').textContent = `${arr.length} ${t('fa_stat_cases')}`;
+  if (!arr.length) { grid.innerHTML = '<div class="fa-empty">No results — جرّب كلمة أخرى</div>'; return; }
+  grid.innerHTML = arr.map(c => `
+    <button class="fa-case" onclick="openFirstAidDetail('${c.id}')">
+      <div class="fa-case-top">
+        <span class="fa-case-icon">${c.icon}</span>
+        <span class="fa-level ${c.level}">${LANG === 'ar' ? c.levelText : c.levelTextEn}</span>
+      </div>
+      <h4>${LANG === 'ar' ? c.title : c.titleEn}</h4>
+      <p>${LANG === 'ar' ? c.desc : c.descEn}</p>
+      <div class="fa-case-foot"><span>${LANG === 'ar' ? c.titleEn : c.title}</span><span>→</span></div>
+    </button>`).join('');
+}
+function filterFirstAid(){
+  const q = (document.getElementById('faSearch')?.value || '').trim().toLowerCase();
+  const list = firstAidCases.filter(c => {
+    const lvlOk = faActiveLevel === 'all' || c.level === faActiveLevel;
+    const text = [c.title,c.titleEn,c.desc,c.descEn].join(' ').toLowerCase();
+    return lvlOk && text.includes(q);
+  });
+  renderFirstAid(list);
+}
+function setFAFilter(level, el){
+  faActiveLevel = level;
+  document.querySelectorAll('.fa-filter').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  filterFirstAid();
+}
+function openFirstAidDetail(id){
+  const c = firstAidCases.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('faDetailLevel').className = `fa-level ${c.level}`;
+  document.getElementById('faDetailLevel').textContent = LANG === 'ar' ? c.levelText : c.levelTextEn;
+  document.getElementById('faDetailTitle').textContent = `${c.icon} ${LANG === 'ar' ? c.title : c.titleEn}`;
+  document.getElementById('faDetailSubtitle').textContent = `${LANG === 'ar' ? c.titleEn : c.title} • ${LANG === 'ar' ? c.desc : c.descEn}`;
+  const list = arr => `<ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  document.getElementById('faDetailBody').innerHTML = `
+    <div class="fa-detail-section"><h3>🔎 ${LANG==='ar'?'التعرف':'Recognize'}</h3><p style="font-size:.8rem;line-height:1.7;color:var(--muted);margin:0">${LANG==='ar'?c.desc:c.descEn}</p></div>
+    <div class="fa-detail-section"><h3>🧭 ${LANG==='ar'?'الخطوات':'Steps'}</h3>${list(c.steps)}</div>
+    <div class="fa-warning"><strong>⛔ ${LANG==='ar'?'تجنّب':'Avoid'}</strong>${list(c.dont)}</div>
+    <div class="fa-detail-section"><h3>📞 ${LANG==='ar'?'متى الطوارئ؟':'When to call?'}</h3><p style="font-size:.8rem;line-height:1.7;margin:0">${c.call}</p></div>
+    <div class="fa-detail-section"><h3>🩺 ${LANG==='ar'?'ملاحظة':'Note'}</h3><p style="font-size:.78rem;line-height:1.7;color:var(--muted);margin:0">${c.note}</p></div>
+    <div class="fa-detail-section"><h3>📚 ${LANG==='ar'?'المرجع':'Source'}</h3><p style="font-size:.75rem;color:var(--primary);margin:0">${c.source}</p></div>`;
+  document.getElementById('faDetailModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeFirstAidDetail(){
+  document.getElementById('faDetailModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeFirstAidDetail(); closeCodeBlue(); }
+});
+
+/* ═══ AUDIO ═══ */
+let audioCtx = null, soundTimer = null;
+const sounds = [
+  {id:'normal_heart', title:'نبض قلب طبيعي S1-S2', titleEn:'Normal Heart S1-S2', desc:'72/min منتظم', descEn:'72/min regular'},
+  {id:'wheeze', title:'أزيز Wheezing', titleEn:'Wheezing', desc:'أزيز عالي التردد بالزفير', descEn:'High-pitch expiratory'},
+  {id:'crackles', title:'خرخرة Crackles', titleEn:'Crackles', desc:'فرقعة متقطعة بالشهيق', descEn:'Intermittent inspiratory'},
+  {id:'stridor', title:'صرير Stridor', titleEn:'Stridor', desc:'صوت حاد بالشهيق — طوارئ', descEn:'Harsh inspiratory — emergency'}
+];
+function renderSounds(){
+  const el = document.getElementById('soundList');
+  if (!el) return;
+  el.innerHTML = sounds.map(s => `
+    <div class="result-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <strong>${LANG==='ar'?s.title:s.titleEn}</strong>
+        <div style="font-size:.8rem;color:var(--muted)">${LANG==='ar'?s.desc:s.descEn}</div>
+      </div>
+      <button class="btn btn-sm" onclick="playSound('${s.id}')">▶</button>
+    </div>`).join('');
+}
+function stopSound(){ if (soundTimer) clearInterval(soundTimer); soundTimer = null; }
+function playSound(type){
+  stopSound();
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); }
+  catch(e) { alert('Audio not supported'); return; }
+  const beat = () => {
+    const now = audioCtx.currentTime;
+    if (type === 'normal_heart') {
+      const o1 = audioCtx.createOscillator(), g1 = audioCtx.createGain();
+      o1.connect(g1); g1.connect(audioCtx.destination);
+      o1.frequency.setValueAtTime(65, now);
+      g1.gain.setValueAtTime(0.4, now);
+      g1.gain.exponentialRampToValueAtTime(0.001, now+0.14);
+      o1.start(now); o1.stop(now+0.15);
+      const o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+      o2.connect(g2); g2.connect(audioCtx.destination);
+      o2.frequency.setValueAtTime(85, now+0.26);
+      g2.gain.setValueAtTime(0.32, now+0.26);
+      g2.gain.exponentialRampToValueAtTime(0.001, now+0.38);
+      o2.start(now+0.26); o2.stop(now+0.4);
+    } else if (type === 'wheeze') {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(420, now);
+      o.frequency.linearRampToValueAtTime(520, now+0.6);
+      g.gain.setValueAtTime(0.08, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now+0.7);
+      o.start(now); o.stop(now+0.72);
+    } else if (type === 'crackles') {
+      for (let i = 0; i < 6; i++) {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.type = 'square';
+        o.frequency.setValueAtTime(900+Math.random()*600, now+i*0.08);
+        g.gain.setValueAtTime(0.08, now+i*0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now+i*0.08+0.03);
+        o.start(now+i*0.08); o.stop(now+i*0.08+0.035);
+      }
+    } else if (type === 'stridor') {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.connect(g); g.connect(audioCtx.destination);
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(680, now);
+      g.gain.setValueAtTime(0.18, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now+0.55);
+      o.start(now); o.stop(now+0.56);
+    }
+  };
+  beat();
+  soundTimer = setInterval(beat, type === 'normal_heart' ? 850 : 1400);
+}
+
+/* ═══ SBAR ═══ */
+const SBAR_KEYS = ['sbarPt','sbarVitals','sbarS','sbarB','sbarA','sbarR'];
+function saveSBAR(){
+  const data = {};
+  SBAR_KEYS.forEach(k => { const el = document.getElementById(k); if (el) data[k] = el.value; });
+  try { localStorage.setItem('pn_sbar', JSON.stringify(data)); } catch(e){}
+}
+function loadSBAR(){
+  try {
+    const raw = localStorage.getItem('pn_sbar');
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    SBAR_KEYS.forEach(k => { const el = document.getElementById(k); if (el && data[k]) el.value = data[k]; });
+  } catch(e){}
+}
+function clearSBAR(){
+  if (!confirm(LANG==='ar'?'مسح النموذج؟':'Clear form?')) return;
+  SBAR_KEYS.forEach(k => { const el = document.getElementById(k); if (el) el.value = ''; });
+  localStorage.removeItem('pn_sbar');
+}
+function copySBAR(){
+  const txt = `SBAR Handover
+Patient: ${document.getElementById('sbarPt').value}
+Vitals: ${document.getElementById('sbarVitals').value}
+S: ${document.getElementById('sbarS').value}
+B: ${document.getElementById('sbarB').value}
+A: ${document.getElementById('sbarA').value}
+R: ${document.getElementById('sbarR').value}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(
+      () => alert(LANG==='ar'?'تم النسخ':'Copied'),
+      () => fallbackCopy(txt)
+    );
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); alert(LANG==='ar'?'تم النسخ':'Copied'); }
+  catch(e) { alert('Copy failed'); }
+  document.body.removeChild(ta);
+}
+
+/* ═══ CODE BLUE ═══ */
+let cbStartedAt = null, cbInterval = null, metroInterval = null;
+function formatTime(sec){
+  const m = String(Math.floor(sec/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  return `${m}:${s}`;
+}
+function openCodeBlue(){ document.getElementById('codeBlueModal').classList.add('open'); }
+function closeCodeBlue(){ document.getElementById('codeBlueModal').classList.remove('open'); }
+function toggleCB(){
+  if (cbInterval) {
+    clearInterval(cbInterval); cbInterval = null;
+  } else {
+    if (!cbStartedAt) { cbStartedAt = Date.now(); logCB('🚨 Code Blue started'); }
+    cbInterval = setInterval(() => {
+      const sec = Math.floor((Date.now() - cbStartedAt)/1000);
+      document.getElementById('cbTimer').textContent = formatTime(sec);
+    }, 500);
+  }
+}
+function resetCB(){
+  clearInterval(cbInterval); cbInterval = null;
+  clearInterval(metroInterval); metroInterval = null;
+  cbStartedAt = null;
+  document.getElementById('cbTimer').textContent = '00:00';
+  document.getElementById('cbLog').innerHTML = 'سجل جاهز…';
+  const mb = document.getElementById('metroBtn'); if (mb) mb.style.background = '#f59e0b';
+}
+function logCB(msg){
+  const box = document.getElementById('cbLog');
+  if (box.textContent.includes('جاهز')) box.innerHTML = '';
+  const sec = cbStartedAt ? Math.floor((Date.now()-cbStartedAt)/1000) : 0;
+  box.innerHTML = `<div><strong>[${formatTime(sec)}]</strong> ${msg}</div>` + box.innerHTML;
+}
+function toggleMetronome(){
+  if (metroInterval) {
+    clearInterval(metroInterval); metroInterval = null;
+    const mb = document.getElementById('metroBtn'); if (mb) mb.style.background = '#f59e0b';
+    return;
+  }
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); }
+  catch(e) { return; }
+  const mb = document.getElementById('metroBtn'); if (mb) mb.style.background = '#10b981';
+  metroInterval = setInterval(() => {
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.setValueAtTime(880, now);
+    g.gain.setValueAtTime(0.25, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now+0.06);
+    o.start(now); o.stop(now+0.07);
+  }, 545);
+}
+function toggleACLS(){
+  const b = document.getElementById('aclsBody');
+  b.classList.toggle('open');
+  document.getElementById('aclsArrow').textContent = b.classList.contains('open') ? '▲' : '▼';
+}
+
+/* ═══ INIT ═══ */
+(function init(){
+  applyTheme();
+  applyLang();
+  renderSounds();
+  loadSBAR();
+  showDisclaimerIfNeeded();
+  // Hook language change to re-render sounds
+  const _origApply = applyLang;
+  window.applyLang = function(){
+    _origApply();
+    renderSounds();
+  };
+})();
+</script>
+</body>
+</html>
