@@ -523,10 +523,10 @@ function renderHome() {
 function renderAdhkar() {
   return `
     <div class="topbar"><h2>📿 الأذكار</h2></div>
-    ${state.adhkarData.map(cat => `
+    ${state.adhkarData.map((cat, ci) => `
       <div class="card">
         <h3 style="margin:0 0 10px;">${cat.title}</h3>
-        ${cat.items.map(it => {
+        ${cat.items.map((it, ii) => {
           const rem = state.adhkarRem[it.id] !== undefined ? state.adhkarRem[it.id] : it.count;
           const done = rem <= 0;
           return `
@@ -535,7 +535,7 @@ function renderAdhkar() {
               <small style="color:var(--muted);">${it.virtue || ''}</small>
               <div class="row" style="margin-top:8px;">
                 <button class="btn grow" ${done ? 'disabled' : ''} onclick="decDhikr('${it.id}',${it.count})">${done ? '✓' : rem}</button>
-                <button class="btn-outline" onclick="copyText('${it.text.replace(/'/g,"\\'")}')">📋</button>
+                <button class="btn-outline" onclick="copyText(state.adhkarData[${ci}].items[${ii}].text)">📋</button>
               </div>
             </div>
           `;
