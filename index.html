@@ -55,7 +55,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:.25s;ove
 .npill{background:var(--card);border:1px solid var(--border);padding:5px 11px;border-radius:50px;color:var(--muted)}
 .npill b{color:var(--primary);direction:ltr}
 
-/* ويدجت البث كما كان بشكله */
+/* ويدجت البث بدون زر الكل */
 .live-widget{margin:0 15px 12px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);padding:12px 14px}
 .live-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .live-pill{flex:1;min-width:95px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;text-align:center}
@@ -112,7 +112,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:.25s;ove
 .counter.done{background:#10B981}
 .icon-action{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);display:grid;place-items:center;cursor:pointer;font-size:15px}
 
-/* المصحف على غرار الصورة المرفقة */
+/* المصحف */
 .mushaf-sheet{background:#0B0E0D;color:#F3F4F6;border-radius:22px;padding:14px 14px 16px;border:1px solid rgba(255,255,255,.12);touch-action:pan-y;user-select:none}
 .mushaf-sheet.paper{background:#FCF7EB;color:#1F1A10;border-color:#E5D7B8}
 .mushaf-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#D1D5DB;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
@@ -197,12 +197,9 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:.25s;ove
 </div>
 <div class="nightinfo"><div class="npill">منتصف الليل: <b id="midnight">--:--</b></div><div class="npill">الثلث الأخير: <b id="lastThird">--:--</b></div></div>
 
-<!-- ويدجت الإذاعة والبث بشكله المعتاد -->
+<!-- ويدجت البث بدون زر الكل -->
 <div class="live-widget" id="liveWidget">
-<div style="display:flex;justify-content:space-between;align-items:center">
 <div style="font-size:13px;font-weight:700"><span class="live-dot"></span>إذاعة القرآن وبث مكة والمدينة</div>
-<span style="font-size:11px;color:var(--primary);cursor:pointer" onclick="openBroadcastPage('radio')">الكل ◀</span>
-</div>
 <div class="live-row">
 <div class="live-pill" onclick="openBroadcastPage('radio')">📻 إذاعة القرآن</div>
 <div class="live-pill" onclick="openBroadcastPage('makkah')">🕋 قناة مكة</div>
@@ -259,7 +256,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:.25s;ove
 </div>
 </section>
 
-<!-- المصحف (مطابق للشكل المرفق + صفحات يمين ويسار + حفظ آخر نقطة) -->
+<!-- المصحف -->
 <section id="s-quran" class="screen">
 <div class="sub">
 <div class="phead" style="justify-content:space-between">
@@ -414,10 +411,10 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:.25s;ove
 <!-- المجتمع / الإشعارات / الدعم / حسابي -->
 <section id="s-community" class="screen"><div class="sub"><div class="phead"><h2 style="font-size:18px">👥 مجتمع سكينة</h2></div><div id="communityOffline" class="offline-banner" style="display:none">⚠️ يتطلب إنترنت</div><div style="display:flex;gap:8px;margin-bottom:10px"><button class="outline" onclick="loadCommunity()">↻ تحديث</button><button class="outline" onclick="window.open('https://t.me/Ski_nah','_blank')">فتح القناة</button></div><div id="communityList"><div class="loading">جاري التحميل...</div></div></div></section>
 <section id="s-notifications" class="screen"><div class="sub"><div class="phead"><button class="back" onclick="goBack()">➜</button><h2 style="font-size:18px">🔔 الإشعارات</h2></div><div class="note-box">إشعارات الويب تعمل أثناء فتح التطبيق؛ الإشعارات الكاملة في الخلفية تتطلب طبقة تطبيق أصلي.</div><div id="notifList"><div class="loading">لا توجد إشعارات جديدة</div></div></div></section>
-<section id="s-support" class="screen"><div class="sub"><div class="phead"><button class="back" onclick="goBack()">➜</button><h2 style="font-size:18px">💝 دعم سكينة</h2></div><div class="card"><p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">ربط إعلانات AdMob يتم عبر SDK أصلي عند تغليف التطبيق.</p><button class="primary" onclick="window.open('https://www.paypal.com/donate','_blank')">تبرع مباشر</button></div></div></section>
-<section id="s-account" class="screen"><div class="sub"><div class="phead"><button class="back" onclick="goBack()">➜</button><h2 style="font-size:18px">👤 حسابي</h2></div><div class="card"><div class="input"><label>الاسم</label><input id="accName" placeholder="اسمك" onchange="saveAccount()"/></div></div></div></section>
+<section id="s-support" class="screen"><div class="sub"><div class="phead"><button class="back" onclick="goBack()">➜</button><h2 style="font-size:18px">💝 دعم سكينة</h2></div><div class="card"><p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:10px">تطبيق سكينة مجاني بالكامل. ربط إعلانات Google AdMob يتم عبر SDK أصلي عند تغليف التطبيق في Flutter أو Capacitor.</p><button class="primary" onclick="window.open('https://www.paypal.com/donate','_blank')">تبرع مباشر</button><button class="outline" style="width:100%;margin-top:8px" onclick="copyText('https://t.me/Ski_nah')">نسخ رابط القناة</button></div></div></section>
+<section id="s-account" class="screen"><div class="sub"><div class="phead"><button class="back" onclick="goBack()">➜</button><h2 style="font-size:18px">👤 حسابي</h2></div><div class="card"><div class="input"><label>الاسم</label><input id="accName" placeholder="اسمك" onchange="saveAccount()"/></div><p style="font-size:11.5px;color:var(--muted)">البيانات محفوظة محلياً على جهازك فقط.</p></div></div></section>
 
-<!-- الإعدادات الشاملة (تضم المظهر والمصادر وإعادة المصنع) -->
+<!-- الإعدادات الشاملة -->
 <section id="s-settings" class="screen">
 <div class="sub">
 <div class="phead"><button class="back" onclick="goBack()">➜</button><h2 style="font-size:18px">⚙️ الإعدادات</h2></div>
@@ -478,7 +475,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;transition:.25s;ove
 </div>
 </section>
 
-<!-- المزيد (شامل كل الأقسام المرجعة) -->
+<!-- المزيد (بدون صفحة الأطفال) -->
 <section id="s-more" class="screen">
 <div class="sub">
 <div class="phead"><h2 style="font-size:18px">⋯ المزيد</h2></div>
@@ -535,11 +532,18 @@ const ADHKAR=[
 {id:'morning',title:'أذكار الصباح',icon:'🌅',grad:'linear-gradient(135deg,#F59E0B,#D97706)',items:[
 {id:'m1',text:'اللهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ...',virtue:'من قالها حين يصبح أجير من الجن حتى يمسي',count:1},
 {id:'m2',text:'قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ...',virtue:'تكفيه من كل شيء',count:3},
-{id:'m3',text:'رَضِيتُ بِاللهِ رَبَّاً وَبِالإِسْلامِ دِيناً وَبِمُحَمَّدٍ ﷺ نَبِيّاً.',virtue:'كان حقاً على الله أن يرضيه',count:3}
+{id:'m3',text:'رَضِيتُ بِاللهِ رَبَّاً وَبِالإِسْلامِ دِيناً وَبِمُحَمَّدٍ ﷺ نَبِيّاً.',virtue:'كان حقاً على الله أن يرضيه',count:3},
+{id:'m4',text:'بِسْمِ اللهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ.',virtue:'لم يضره شيء',count:3},
+{id:'m5',text:'سُبْحَانَ اللهِ وَبِحَمْدِهِ.',virtue:'حُطّت خطاياه',count:100}
 ]},
 {id:'evening',title:'أذكار المساء',icon:'🌙',grad:'linear-gradient(135deg,#6366F1,#4F46E5)',items:[
 {id:'e1',text:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ...',virtue:'ذكر المساء',count:1},
-{id:'e2',text:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.',virtue:'لم يضره شيء',count:3}
+{id:'e2',text:'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ.',virtue:'ذكر المساء',count:1},
+{id:'e3',text:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.',virtue:'لم يضره شيء',count:3}
+]},
+{id:'sleep',title:'أذكار النوم',icon:'🛏️',grad:'linear-gradient(135deg,#0F766E,#115E59)',items:[
+{id:'s1',text:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',virtue:'دعاء النوم',count:1},
+{id:'s2',text:'سُبْحَانَ اللَّهِ (33) الْحَمْدُ لِلَّهِ (33) اللَّهُ أَكْبَرُ (34).',virtue:'خير من خادم',count:1}
 ]}
 ];
 
@@ -574,7 +578,7 @@ let hifzHidden=false,hifzDone=JSON.parse(lsGet('sakina_hifz_done','{}'));
 let tasbeeh=JSON.parse(lsGet('sakina_tasbeeh','{"cur":0,"target":33,"today":0,"total":0,"idx":0,"custom":[]}'));
 const baseDhikrs=['سُبْحَانَ اللَّهِ','الْحَمْدُ لِلَّهِ','اللَّهُ أَكْبَرُ','لَا إِلَهَ إِلَّا اللَّهُ','أَسْتَغْفِرُ اللَّهَ'];
 let kins=JSON.parse(lsGet('sakina_kins','[]'));
-let oriBound=false,liveAudio=new Audio();
+let oriBound=false,liveAudio=new Audio(),activeRadioIdx=0;
 
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2000)}
 function copyText(txt){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>showToast('تم النسخ'));else showToast('تم')}
@@ -639,10 +643,22 @@ box.innerHTML=`<div class="card"><p style="font-size:12.5px;color:var(--muted);m
 return;
 }
 document.getElementById('liveTitle').textContent='📻 الإذاعات القرآنية';
-box.innerHTML=RADIOS.map((r,i)=>`<div class="card"><div style="font-weight:700;margin-bottom:8px">${r.name}</div><div style="display:flex;gap:8px"><button class="primary" onclick="playRadio(${i})">▶ تشغيل</button><button class="outline" onclick="stopRadio()">⏹ إيقاف</button></div></div>`).join('');
+box.innerHTML=`
+<div class="card">
+<div style="font-weight:700;margin-bottom:6px" id="radioActiveLbl">${RADIOS[activeRadioIdx].name}</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:10px" id="radioStatusLbl">جاهز للتشغيل</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="primary" style="flex:1" onclick="playRadio(activeRadioIdx)">▶ تشغيل</button>
+<button class="outline" onclick="stopRadio()">⏹ إيقاف</button>
+<button class="outline" onclick="switchRadio(-1)">⏮</button>
+<button class="outline" onclick="switchRadio(1)">⏭</button>
+</div>
+</div>
+` + RADIOS.map((r,i)=>`<div class="kin-card"><div><b>${r.name}</b></div><button class="outline" onclick="playRadio(${i})">${i===activeRadioIdx&&!liveAudio.paused?'يعمل':'تشغيل'}</button></div>`).join('');
 }
-function playRadio(i){if(!navigator.onLine){showToast('لا يوجد إنترنت');return}liveAudio.src=RADIOS[i].url;liveAudio.play().then(()=>showToast('جاري تشغيل '+RADIOS[i].name)).catch(()=>showToast('تعذر تشغيل الإذاعة'))}
-function stopRadio(){liveAudio.pause();liveAudio.src='';showToast('تم إيقاف البث')}
+function playRadio(i){if(!navigator.onLine){showToast('لا يوجد إنترنت');return}activeRadioIdx=i;liveAudio.src=RADIOS[i].url;const lbl=document.getElementById('radioActiveLbl');const st=document.getElementById('radioStatusLbl');if(lbl)lbl.textContent=RADIOS[i].name;if(st)st.textContent='جاري الاتصال...';liveAudio.play().then(()=>{if(st)st.textContent='يعمل الآن';showToast('تشغيل '+RADIOS[i].name)}).catch(()=>{if(st)st.textContent='تعذر تشغيل البث'})}
+function stopRadio(){liveAudio.pause();liveAudio.src='';const st=document.getElementById('radioStatusLbl');if(st)st.textContent='متوقف';showToast('تم إيقاف البث')}
+function switchRadio(d){activeRadioIdx=(activeRadioIdx+d+RADIOS.length)%RADIOS.length;playRadio(activeRadioIdx)}
 function updateOnlineUI(){const on=navigator.onLine;document.getElementById('liveWidget').style.display=on?'block':'none';['liveOfflineMsg','communityOffline','mosquesOffline'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=on?'none':'block'});if(!on){liveAudio.pause();liveAudio.src=''}}
 
 function calcQibla(lat,lng){const kl=21.4225,kg=39.8262,dL=(kg-lng)*Math.PI/180,lR=lat*Math.PI/180,kLR=kl*Math.PI/180;return(Math.atan2(Math.sin(dL),Math.cos(lR)*Math.tan(kLR)-Math.sin(lR)*Math.cos(dL))*180/Math.PI+360)%360}
@@ -663,7 +679,7 @@ function renderMushaf(){
 const sel=document.getElementById('surahSelect');if(sel.options.length===0)sel.innerHTML=PAGES.map((p,i)=>`<option value="${i}">سورة ${p.surah} — ص ${p.num}</option>`).join('');
 sel.value=pageIdx;const p=PAGES[pageIdx];
 document.getElementById('mSurah').textContent=p.surah;document.getElementById('mJuz').textContent=p.juz;document.getElementById('mPage').textContent=p.num;
-document.getElementById('mBody').innerHTML=p.ayahs.map((a,i)=>`<span class="ayah-seg ${i===activeAyah?'active-ayah':''}" onclick="activeAyah=${i};renderMushaf()">${a} <span class="ayah-num">${a.n}</span></span>`).join(' ');
+document.getElementById('mBody').innerHTML=p.ayahs.map((a,i)=>`<span class="ayah-seg ${i===activeAyah?'active-ayah':''}" onclick="activeAyah=${i};renderMushaf()">${a.t} <span class="ayah-num">${a.n}</span></span>`).join(' ');
 lsSet('sakina_mushaf_idx',pageIdx);
 }
 function turnPage(d){const n=pageIdx+d;if(n>=0&&n<PAGES.length){pageIdx=n;activeAyah=0;renderMushaf()}else showToast('نهاية الصفحات المدمجة')}
@@ -694,13 +710,13 @@ function renderKins(){document.getElementById('kinList').innerHTML=kins.length?k
 
 function renderExtras(id){
 const data={
-prophets:[['آدم عليه السلام','أبو البشر وخليفة الله في الأرض.'],['نوح عليه السلام','دعا قومه ألف سنة إلا خمسين عاماً.'],['إبراهيم عليه السلام','خليل الرحمن وباني الكعبة.']],
-names:[['الرحمن','واسع الرحمة بجميع خلقه.'],['الرحيم','الرحيم بالمؤمنين.'],['السلام','السالم من كل نقص وعيب.']],
-fawaid:[['النية','إنما الأعمال بالنيات.'],['الرفق','ما كان الرفق في شيء إلا زانه.']],
-duaa:[['ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.','دعاء جامع.'],['اللهم إني أسألك العفو والعافية.','دعاء مبارك.']],
-taati:[['الصلوات الخمس','متابعة الالتزام اليومي.'],['ورد القرآن','قراءة صفحة يومياً.']],
-ask:[['هل يعمل التطبيق بدون نت؟','نعم، المواقيت والأذكار والمصحف تعمل محلياً.']],
-alarms:[['تنبيه الفجر','مرتبط بمواقيت الصلاة.'],['تنبيه الوتر','قبل الفجر بثلث ساعة.']]
+prophets:[['آدم عليه السلام','أبو البشر وخليفة الله في الأرض.'],['نوح عليه السلام','دعا قومه ألف سنة إلا خمسين عاماً.'],['إبراهيم عليه السلام','خليل الرحمن وباني الكعبة.'],['موسى عليه السلام','كليم الله ورسوله إلى فرعون.'],['عيسى عليه السلام','روح الله وكلمته.'],['محمد ﷺ','خاتم الأنبياء والمرسلين.']],
+names:[['الرحمن','واسع الرحمة بجميع خلقه.'],['الرحيم','الرحيم بالمؤمنين.'],['الملك','المالك لكل شيء.'],['القدوس','المنزه عن كل نقص.'],['السلام','السالم من كل عيب.'],['العليم','المحيط بكل شيء علماً.']],
+fawaid:[['النية','إنما الأعمال بالنيات.'],['الرفق','ما كان الرفق في شيء إلا زانه.'],['الكلمة الطيبة','والكلمة الطيبة صدقة.']],
+duaa:[['ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.','دعاء جامع.'],['اللهم إني أسألك العفو والعافية.','دعاء مبارك.'],['اللهم اغفر لي وارحمني واهدني وارزقني.','دعاء جامع.']],
+taati:[['الصلوات الخمس','متابعة الالتزام اليومي.'],['ورد القرآن','قراءة صفحة أو أكثر يومياً.'],['الأذكار','أذكار الصباح والمساء والنوم.']],
+ask:[['هل يعمل التطبيق بدون نت؟','نعم، المواقيت والأذكار والمصحف تعمل محلياً.'],['كيف أغير طريقة الحساب؟','من الإعدادات ← مواقيت الصلاة والتنسيق.']],
+alarms:[['تنبيه الفجر','مرتبط بمواقيت الصلاة.'],['تنبيه الوتر','قبل الفجر بثلث ساعة.'],['تذكير صلة الرحم','متابعة أسبوعية للأقارب.']]
 };
 document.getElementById(id+'List').innerHTML=(data[id]||[]).map(([t,b])=>`<div class="card"><b>${t}</b><p style="font-size:12.5px;color:var(--muted);margin-top:6px">${b}</p></div>`).join('');
 }
