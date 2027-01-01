@@ -1,0 +1,1 @@
+export function initializeApp(c,name){return {name:name||"default"}}
