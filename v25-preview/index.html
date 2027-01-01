@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none';">
+<script>window.previewStorage={getItem:k=>sessionStorage.getItem('nabd-v25-preview:'+k),setItem:(k,v)=>sessionStorage.setItem('nabd-v25-preview:'+k,v),removeItem:k=>sessionStorage.removeItem('nabd-v25-preview:'+k)};</script>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#103d60"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>نبض الصحة للحياة | Pulse of Health for Life</title>
+  <!-- Tailwind CSS -->
+<script src="./asset-1.js"></script>
+  <!-- Google Fonts: Cairo, Tajawal & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+<script src="./asset-2.js"></script>
+  <!-- QRCode.js for real printable Token-only QR codes -->
+<script src="./asset-3.js"></script>
+  <!-- HTML5 QR Code Scanner -->
+<script src="./asset-4.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0f3d5e', dark: '#09253b', light: '#1e5b88' },
+            emerald: { DEFAULT: '#10b981', dark: '#059669' },
+            emergency: { DEFAULT: '#dc2626', dark: '#b91c1c', soft: '#fee2e2' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-col: #e2e8f0;
+      --primary: #0f3d5e;
+      --primary-hover: #09253b;
+      --accent: #10b981;
+    }
+    html[data-theme="dark"] {
+      --bg-app: #0b1220;
+      --bg-card: #131e33;
+      --bg-subtle: #1a2842;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-col: #243656;
+      --primary: #1e5b88;
+      --primary-hover: #154366;
+      --accent: #10b981;
+    }
+    html[data-theme="blue"] {
+      --bg-app: #eaf2fb;
+      --bg-card: #f7fbff;
+      --bg-subtle: #e0eefb;
+      --text-main: #0c2b47;
+      --text-muted: #4b6b88;
+      --border-col: #c5dcf2;
+      --primary: #0b4f82;
+      --primary-hover: #08395e;
+      --accent: #0ea5e9;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', 'Inter', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Tajawal', sans-serif;
+    }
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-col);
+      color: var(--text-main);
+    }
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-col);
+      color: var(--text-main);
+    }
+    .theme-muted { color: var(--text-muted); }
+    .theme-primary-bg { background-color: var(--primary); color: #ffffff; }
+    .theme-primary-bg:hover { background-color: var(--primary-hover); }
+    .theme-input {
+      background-color: var(--bg-card);
+      border-color: var(--border-col);
+      color: var(--text-main);
+    }
+
+    @keyframes emergencyPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      50% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+    }
+    .emergency-pulse { animation: emergencyPulse 1.4s infinite; }
+    .view-section { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hold-fill { transition: width 0.05s linear; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+<style>
+html,body{max-width:100%;overflow-x:clip;min-height:100%;overscroll-behavior-x:none}body{touch-action:manipulation}button,input,select,textarea{max-width:100%;box-sizing:border-box}main,.view-section,.theme-card,.theme-subtle{min-width:0}button{min-height:38px}input:not([type=checkbox]),select,textarea{font-size:16px!important}textarea{resize:vertical}#app-shell header{padding-top:env(safe-area-inset-top)}#screen-login{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));justify-content:flex-start}nav.fixed{padding-bottom:max(9px,env(safe-area-inset-bottom));padding-top:8px}#app-shell main{padding-bottom:calc(94px + env(safe-area-inset-bottom))}.nav-btn-mobile{font-size:11px!important;min-height:53px;justify-content:center;color:var(--text-main);transition:background .18s,color .18s}.nav-btn-mobile.selected{background:#d6eee5!important;color:#08745b!important}.nav-btn-mobile.selected[data-nav=codeblue]{background:#fee2e2!important;color:#b91c1c!important}.nav-btn-desktop.selected{background:#ffffff25!important;color:white!important}.account-chip{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border-color,#dbe3ea);border-radius:12px;background:var(--bg-card);font-weight:800;font-size:12px;position:relative}.account-chip span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bell-count{background:#b91c1c;color:white;padding:0 5px;border-radius:9px;position:absolute;top:0;inset-inline-end:0;font-size:10px}.remember-line{display:flex!important;align-items:center;gap:8px;flex-direction:row!important}.remember-line input{width:19px!important;margin:0!important;accent-color:#047857}#bedTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#handover-info label{display:block;margin-top:10px}#handover-info p{margin:4px 0;overflow-wrap:anywhere}#view-sbar .theme-primary-bg>div{min-width:0}#sbar-meta{overflow-wrap:anywhere}#view-calculators .calc-tab{white-space:normal;padding:13px 5px;font-size:12px}#view-calculators .fields{gap:12px}.official-source{padding:12px;border:1px solid #059669;border-radius:12px;color:#047857;background:#e5f7ef;font-weight:700;display:block;text-decoration:none}.result-box{padding:20px;text-align:center;font-weight:800;font-size:20px;border:1px solid #a5d6c4;border-radius:16px;color:#047857}.central-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.central-card{padding:16px;border:1px solid var(--border-color,#dce3eb);border-radius:18px;background:var(--bg-card)}#notice{position:relative;z-index:2;font-weight:900}.locked #app-shell{visibility:hidden;pointer-events:none}.locked #global-cb-banner{visibility:hidden}.locked #screen-lock{visibility:visible}#profile-info{overflow-wrap:anywhere}#view-beds input{min-width:0}#view-staff table{min-width:520px}#view-staff .overflow-x-auto{max-width:100%;overflow-x:auto}#view-calculators #warning{color:#991b1b;background:#fee2e2;padding:12px;border:1px solid #fca5a5;border-radius:12px;font-weight:800}#view-calculators #warning[hidden]{display:none}[hidden]{display:none!important}#conn-notice{font-size:11px}#view-profile button{min-height:48px}.central-session nav,.central-session aside,.central-session #bell{display:none!important}@media(max-width:640px){#app-shell header>div:last-child{gap:8px;padding:10px}#app-shell header .account-chip{max-width:150px}#app-shell header select{font-size:14px!important}#view-calculators #calc-iv .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-card{overflow-wrap:anywhere}#view-sbar .theme-primary-bg{padding:16px}#screen-login .w-full.max-w-md{margin-top:auto;margin-bottom:auto}#view-home .grid{min-width:0}}
+</style>
+
+<style>
+#conn-notice{display:none!important}
+#app-header .nabd-header-row{display:flex!important;align-items:center;justify-content:space-between;gap:7px;padding:10px 12px;flex-wrap:nowrap!important}
+.nabd-account{display:flex;align-items:center;text-align:start;gap:8px;min-width:0;flex:1;border:0;background:none;color:var(--text-main)}
+.nabd-emblem{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:white}
+.nabd-emblem svg{width:23px;height:23px}
+.nabd-account-text{display:flex;flex-direction:column;min-width:0;gap:2px}
+#account-name{font-size:14px;line-height:1.25;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#role-badge-header.header-role{color:var(--text-muted);font-size:11px;line-height:1.25;font-weight:700;white-space:normal;overflow-wrap:normal}
+.nabd-header-actions{display:flex;align-items:center;gap:5px;flex:none}
+#app-header .nabd-header-icon,#app-header #header-theme-select{height:36px;border:1px solid var(--border-col);border-radius:10px;background:var(--bg-subtle);color:var(--text-main);font-size:12px!important;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 7px;position:relative}
+#app-header .nabd-header-icon{width:36px;padding:0}
+#app-header .nabd-header-icon svg{width:19px;height:19px}
+#app-header #header-theme-select{max-width:67px;min-width:53px;padding-inline:4px}
+#app-header #bell-count{position:absolute;top:-5px;inset-inline-end:-5px;font-size:10px;min-width:17px;height:17px;border-radius:20px;background:#b91c1c;color:white;display:grid;place-items:center}
+#app-header #bell-count[hidden],#app-header #header-offline[hidden]{display:none!important}
+.nabd-offline{padding:4px 12px;color:#fff;background:#991b1b;font-size:11px;font-weight:700;text-align:center}
+@media(max-width:350px){#app-header .nabd-header-row{padding:8px;gap:4px}.nabd-emblem{width:30px;height:30px}.nabd-account{gap:5px}.nabd-header-actions{gap:3px}#app-header .nabd-header-icon{width:31px;height:33px}#app-header #header-theme-select{min-width:48px;height:33px}#role-badge-header.header-role{font-size:10px}}
+</style>
+<style>
+#screen-login{justify-content:flex-start!important;align-items:center;padding-block:18px;min-height:0}
+#screen-login>div{flex:none;margin-block:auto;width:min(100%,460px)}
+#modal-badge-login{align-items:flex-start!important}
+#modal-badge-login>div{margin-block:auto;max-height:calc(100dvh - 32px);overflow-y:auto;width:min(100%,480px)}
+.login-action-widget{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:5px;border:1px solid var(--border-col);border-radius:16px;background:var(--bg-subtle)}
+.login-action-widget .act{margin:0!important;min-width:0;min-height:48px;font-size:.9rem;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:9px}
+.login-action-widget #scanBadge svg{width:19px;height:19px;flex:none}
+.nafath-option{display:grid;gap:4px}.nafath-option .act{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0!important}.nafath-option .act:disabled{opacity:.72;cursor:not-allowed}.nafath-option small{display:block;text-align:center;font-size:.75rem;color:var(--text-muted,#64748b)}.nafath-option svg{width:20px;height:20px;flex:none}
+.scan-options{display:grid;gap:8px;min-width:0}.scan-options select{width:100%;border:1px solid var(--border-col);border-radius:10px;padding:9px}
+.scan-options [hidden],.scan-options input[type=file]{display:none!important}
+.scan-file-label{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}.scan-file-label svg{height:18px;width:18px}
+.scan-options small{color:var(--text-muted);font-size:.8rem;overflow-wrap:anywhere}
+.nabd-search-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border-col);border-radius:13px;background:var(--bg-subtle);padding:8px 12px}
+.nabd-search-row input{min-width:0;background:transparent;border:none;outline:none;padding:4px}.nabd-search-row svg{width:19px;height:19px;color:var(--text-muted);flex:none}
+.profile-setting{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#modal-badge-login #badge-token-input{min-width:0}
+@media(max-width:350px){.login-action-widget .act{font-size:.78rem;padding:7px 4px}.login-action-widget #scanBadge svg{width:15px;height:15px}}
+</style><style>
+#view-calculators{max-width:960px}
+#clinical-library{display:grid;gap:14px;color:var(--text-main);font-size:.94rem}
+#clinical-library [hidden],#clinical-patient-profile [hidden],#mp-profile-required [hidden]{display:none!important}
+.c23-hero{background:linear-gradient(120deg,#123b57,#087c69);color:#fff;border-radius:24px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.c23-hero h2,.c23-detail-head h2{font-size:1.4rem;font-weight:800;line-height:1.3}.c23-hero p{font-size:.82rem;color:#e1f7f3;margin-top:5px}.c23-hero svg{width:28px;height:28px;margin-bottom:8px}
+.c23-total{font-size:2rem;font-weight:800;background:#ffffff20;border-radius:18px;padding:10px 18px;font-variant-numeric:tabular-nums}
+.c23-search,.c23-item,.c23-category,.c23-form,.c23-guard,.c23-ref-card,.c23-detail-head,.c23-short{border:1px solid var(--border-col,#d9e2ec);background:var(--bg-card);border-radius:18px;padding:14px;min-width:0}
+.c23-search{display:flex;align-items:center;gap:10px}.c23-search svg{flex:none;color:#0d9488}.c23-search input{min-width:0;width:100%;border:none;background:transparent;color:var(--text-main);outline:none;padding:6px}
+#c23-list-body,.c23-fields,.c23-form,.c23-guard,.c23-short{display:grid;gap:12px}
+.c23-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.c23-short h3,.c23-category h3,.c23-guard h3{font-weight:800;font-size:1rem}.c23-item{padding:10px;display:flex;gap:4px;align-items:flex-start}.c23-open{text-align:start;flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:stretch;background:none;color:inherit;border:none;overflow-wrap:anywhere}.c23-name{font-weight:800}.c23-desc,.c23-muted{font-size:.78rem;color:var(--text-muted,#66758a);line-height:1.5}.c23-star{font-size:1.35rem;width:32px;flex:none;color:var(--text-muted,#64748b);background:transparent;border:0}.c23-star.chosen{color:#d49a17}.c23-tabs{display:flex;gap:6px;flex-wrap:wrap}.c23-tabs button{border:1px solid var(--border-col,#d9e2ec);background:var(--bg-card);border-radius:100px;padding:8px 12px;font-size:.78rem;font-weight:700;color:var(--text-main)}.c23-tabs .selected{background:#087d6a;color:white;border-color:#087d6a}
+.c23-cat-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}.c23-cat-title svg{width:24px;height:24px}.c23-count{margin-inline-start:auto;color:var(--text-muted,#64748b);font-weight:700;font-size:.82rem}.c23-ref-card{display:grid;gap:6px}.c23-link{color:#008c78;text-decoration:underline;text-underline-offset:3px;display:inline-block;overflow-wrap:anywhere;font-size:.84rem}.c23-fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.c23-field{display:flex;flex-direction:column;min-width:0;font-size:.83rem;font-weight:700;gap:5px}.c23-field small{font-size:.75rem;color:var(--text-muted,#64748b)}.c23-field input,.c23-field select,.c23-field textarea{color:var(--text-main);background:var(--bg-subtle,var(--bg-card));border:1px solid var(--border-col,#d9e2ec);border-radius:12px;width:100%;padding:11px;font-weight:500;min-height:44px}.c23-field select{white-space:normal}.c23-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#087d69;color:white;border-radius:12px;font-weight:800;padding:11px 15px;min-height:44px}.c23-btn.outline{background:transparent;color:var(--text-main);border:1px solid var(--border-col,#d9e2ec)}.c23-btn:disabled{opacity:.45;cursor:not-allowed}.c23-detail-head{display:grid;gap:10px}.c23-detail-head .c23-btn{justify-self:start;font-size:.8rem}.c23-detail-head p{color:var(--text-muted,#64748b);font-size:.86rem}.c23-output{border:1px solid #0d9488;background:rgba(13,148,136,.08);border-radius:16px;padding:15px;display:grid;gap:5px;text-align:center;overflow-wrap:anywhere}.c23-output strong{font-size:1.65rem;color:#0d9488;font-variant-numeric:tabular-nums}.c23-output.c23-danger{border-color:#dc2626;background:rgba(220,38,38,.08)}.c23-output.c23-danger strong{color:#dc2626}.c23-band{font-weight:700}.c23-note,.c23-source,.c23-warning{padding:12px;border-radius:12px;background:rgba(100,116,139,.09);font-size:.82rem;overflow-wrap:anywhere}.c23-source{display:grid;gap:7px}.c23-source small{font-size:.72rem}.c23-guard h3{display:flex;gap:8px;align-items:center}.c23-guard svg{color:#dc2626}.c23-warning{border:1px solid #ef4444;color:#b91c1c;background:#fef2f2;font-weight:800;line-height:1.6;direction:ltr}.c23-check{display:flex;gap:9px;align-items:flex-start;font-size:.84rem}.c23-check input{width:20px;height:20px;min-width:20px}.c23-product{display:block;border:1px solid var(--border-col,#d9e2ec);padding:8px;color:var(--text-main);border-radius:8px;text-align:start;width:100%;font-size:.82rem}.c23-field [aria-invalid=true],input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{border:2px solid #dc2626!important}
+#shift-auto-note{font-size:.72rem;display:block;line-height:1.4;margin-top:5px}
+@media(max-width:480px){.c23-fields,.c23-grid{grid-template-columns:1fr}.c23-hero{padding:16px}.c23-hero h2{font-size:1.15rem}.c23-item{padding:10px}.c23-category{padding:11px}.c23-fields .c23-field input,.c23-fields .c23-field select{min-height:45px}.c23-short .c23-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.c23-cat-row{display:flex;align-items:center;gap:11px;text-align:start;width:100%;padding:12px;border:1px solid var(--border-col,#d9e2ec);border-radius:13px;margin:7px 0;background:var(--bg-subtle);color:var(--text-main);font-weight:800}
+.c23-cat-row span:nth-child(2){flex:1}.c23-cat-row svg{width:22px;height:22px}.c23-cat-row small{font-weight:700;color:var(--text-muted)}.c23-category>.c23-btn{width:100%;margin-top:10px}
+
+</style>
+<style>
+.o24-card{border:1px solid var(--border-col,#d9e2ec);background:var(--bg-card);color:var(--text-main);padding:16px;border-radius:20px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.o24-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.o24-head h2{font-size:1.12rem;font-weight:800}.o24-head p,.o24-card small,.o24-def{font-size:.78rem;line-height:1.5}
+.o24-period,.o24-filter,.o24-quick,.o24-progress-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.o24-period button,.o24-tab,.o24-quick button{border:1px solid var(--border-col,#d9e2ec);background:var(--bg-subtle);border-radius:12px;padding:8px 12px;font-weight:700;min-height:43px;font-size:.85rem;color:var(--text-main)}
+.o24-period .chosen,.o24-tab.chosen{background:#087d69;color:#fff;border-color:#087d69}.o24-quick button{background:rgba(13,148,136,.09);font-weight:800}
+.o24-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.o24-metric{display:grid;gap:4px;padding:12px;border:1px solid var(--border-col,#d9e2ec);background:var(--bg-subtle);border-radius:14px;min-width:0}
+.o24-metric span{font-size:.78rem;font-weight:700;color:var(--text-muted,#64748b)}.o24-metric strong{font-size:1.35rem;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;justify-self:start}.o24-metric small{font-size:.72rem;color:var(--text-muted,#64748b)}.o24-metric.o24-warn{border-color:#dc2626}.o24-metric.o24-warn strong{color:#dc2626}
+.o24-depts,.o24-readiness{display:grid;gap:8px}.o24-dept,.o24-def{background:var(--bg-subtle);padding:10px;border:1px solid var(--border-col,#d9e2ec);border-radius:12px}.o24-dept summary,.o24-def summary{cursor:pointer;font-weight:700;min-height:28px}.o24-dept summary span{float:inline-end}.o24-dept-body{display:grid;gap:8px;padding-top:8px}.o24-subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.o24-bar{height:9px;background:rgba(100,116,139,.2);border-radius:99px;overflow:hidden}.o24-bar>div{height:100%;background:#0d9488;border-radius:99px}
+.o24-statusrow{display:flex;gap:12px;align-items:start;justify-content:space-between;border-bottom:1px solid var(--border-col,#d9e2ec);padding:10px 0}.o24-statusrow p{font-size:.79rem;color:var(--text-muted,#64748b);margin:5px 0}.o24-pill{flex:none;max-width:40%;font-size:.72rem;font-weight:700;background:rgba(202,138,4,.12);color:var(--text-main);padding:6px 8px;border-radius:10px}
+.o24-timeline{display:grid;gap:10px;border-inline-start:2px solid #0d9488;margin:10px 5px;padding-inline-start:12px}.o24-event{background:var(--bg-subtle);border:1px solid var(--border-col,#d9e2ec);padding:11px;border-radius:14px;position:relative;min-width:0}.o24-event:before{content:'';position:absolute;inset-inline-start:-20px;top:16px;width:12px;height:12px;background:#0d9488;border:2px solid var(--bg-card);border-radius:50%}.o24-event-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}.o24-event-title small{font-size:.71rem;color:var(--text-muted,#64748b)}.o24-event p{font-size:.82rem;margin:5px 0}.o24-result{font-weight:800;color:var(--text-main)}.o24-event details{margin-top:8px}.o24-event summary{font-size:.85rem;font-weight:700;cursor:pointer}.o24-event dl{display:grid;gap:4px;margin-top:6px;font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere}.o24-event dt{font-weight:800}.o24-event dd{padding:6px;background:var(--bg-card);border-radius:6px}
+#o24-handover-progress{padding:12px}#o24-handover-progress[hidden],#o24-timeline-content[hidden],#profile-ops-panel[hidden]{display:none!important}.o24-progress-links button{flex:1;min-width:0}.o24-review-status{font-size:.8rem;background:rgba(202,138,4,.1);border-radius:10px;padding:10px}.o24-calc-actions{display:grid;grid-template-columns:1fr auto;gap:8px}.o24-component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;text-align:start}.o24-component{display:flex;justify-content:space-between;gap:5px;padding:7px;border:1px solid var(--border-col,#d9e2ec);border-radius:8px;font-size:.78rem}.o24-component.red{border:1px solid #dc2626;font-weight:700}
+@media(min-width:800px){.o24-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.o24-subgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.o24-depts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.o24-card{padding:11px}.o24-metric{padding:9px}.o24-metric strong{font-size:1.12rem}.o24-statusrow{flex-wrap:wrap}.o24-pill{max-width:100%}}
+
+</style>
+<meta name="referrer" content="no-referrer"><style>/* Portrait CR80 — concept 01. Real uploaded transparent logo, not AI-redrawn. */
+.pass.badge-v25{position:relative;display:inline-flex;flex-direction:column;justify-content:flex-start;gap:0;padding:0;width:53.98mm;height:85.6mm;border:.2mm dashed #8d9bab;border-radius:2mm;color:#122c43;background:#fff;direction:ltr}
+.badge-v25 .badge-head{width:100%;height:21mm;flex:none;background:#103451;border-bottom:1.4mm solid var(--tone);border-radius:0 0 56% 8%;display:flex;align-items:center;justify-content:center;gap:1.1mm;padding:2mm;box-sizing:border-box}
+.badge-v25 .badge-head img{max-width:29mm;max-height:14mm;object-fit:contain;filter:brightness(0) invert(1)}
+.badge-v25 .badge-brand{font-size:10pt;font-weight:900;line-height:1.1;color:#fff;text-align:left;flex:1}
+.badge-v25 .badge-brand small{display:block;font-size:5.4pt;color:#dfedf5;margin-top:1mm}
+.badge-v25 .badge-body{height:39mm;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8mm;padding:2mm;box-sizing:border-box}
+.badge-v25 .face{height:20mm;width:18mm;border-radius:1.5mm;border:0.45mm solid var(--tone);object-fit:cover;flex:none}
+.badge-v25 .badge-name{font-size:9pt;line-height:1.1;overflow-wrap:anywhere;max-width:100%;max-height:7mm;overflow:hidden}
+.badge-v25 .badge-role{color:white;background:var(--tone);font-size:6.4pt;font-weight:bold;padding:.7mm 1.4mm;border-radius:1mm;max-width:100%;line-height:1.15;text-align:center}
+.badge-v25 .badge-meta{font-weight:700;font-size:6.8pt;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.badge-v25 .badge-footer{flex:1;min-height:24mm;width:100%;padding:2mm;display:flex;align-items:center;justify-content:space-around;gap:2mm;background:var(--tone);color:#fff;border-radius:14% 0 0 0;box-sizing:border-box}
+.badge-v25 .matrix{background:#fff;padding:1mm;border-radius:1mm;flex:none}
+.badge-v25 .matrix img,.badge-v25 .matrix canvas{width:17mm;height:17mm;display:block}
+.badge-v25 .badge-note{font-size:6pt;font-weight:700;line-height:1.35;text-align:center;color:white;max-width:18mm}
+.avatar-placeholder{position:relative;overflow:hidden;display:inline-block;background:#e8eff4;vertical-align:middle;flex:none}
+.avatar-placeholder::before{content:'';position:absolute;left:31%;top:15%;width:38%;height:38%;background:#60798c;border-radius:48%;z-index:2}
+.avatar-placeholder::after{content:'';position:absolute;left:10%;top:58%;width:80%;height:54%;background:#60798c;border-radius:35% 35% 0 0}
+.avatar-placeholder.female .avatar-hair{position:absolute;left:24%;top:9%;width:52%;height:62%;background:#405e77;border-radius:48% 48% 15% 15%;z-index:1}
+.avatar-placeholder.male .avatar-hair{position:absolute;left:31%;top:12%;width:38%;height:16%;background:#405e77;border-radius:60% 60% 0 0;z-index:3}
+#invite-dialog,#invite-delivery{width:min(94vw,440px);max-height:90dvh;overflow:auto;border:0;border-radius:18px;padding:20px;color:#10283d;background:#fff}
+#invite-dialog::backdrop,#invite-delivery::backdrop{background:rgba(7,24,45,.72)}
+#invite-dialog label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700;margin-top:10px}
+#invite-dialog input,#invite-delivery input{width:100%;border:1px solid #a3b4c5;padding:11px;border-radius:9px;background:#fff;color:#132d43}
+#invite-dialog [hidden]{display:none!important}
+#invite-msg{font-size:13px;line-height:1.5;color:#a62020}
+#invite-dialog form,#invite-delivery{display:flex;flex-direction:column;gap:9px}
+#invite-delivery:not([open]),#invite-dialog:not([open]){display:none}
+#invite-share-pin{font-family:monospace;font-size:22px;font-weight:bold;text-align:center;letter-spacing:.12em}
+@media print{#invite-dialog,#invite-delivery{display:none!important}.badge-v25{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.badge-v25 .badge-body{flex-direction:row;justify-content:space-between;text-align:left}
+.badge-v25 .badge-info{display:flex;flex-direction:column;gap:1.5mm;flex:1;min-width:0;align-items:flex-start}
+.badge-v25 .badge-body .face{width:18mm;height:23mm}
+.badge-v25 .badge-role{max-width:100%;text-align:left}
+</style></head>
+<body class="min-h-screen flex flex-col antialiased">
+<div class="no-print" style="position:relative;z-index:40;background:#fff2cc;color:#6f4800;padding:10px;text-align:center;font:600 13px system-ui;line-height:1.6">V2.5 PREVIEW · نسخة تجريبية ببيانات وهمية فقط — لا تدخل بيانات حقيقية<br>Demo IDs / الأرقام التجريبية: 100001 · 100002 · 100003 · ADMIN · SUPPORT<br>Password / كلمة السر: demo-pass &nbsp; <button style="text-decoration:underline" onclick="Object.keys(sessionStorage).filter(k=>k.startsWith('nabd-v25-preview:')).forEach(k=>sessionStorage.removeItem(k));location.reload()">Reset demo / تصفير التجربة</button></div>
+
+  <!-- Toast Notification Container (No browser alert/confirm) -->
+  <div id="toast-container" class="no-print fixed top-4 inset-x-4 sm:inset-x-auto sm:end-6 sm:w-96 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Global Live Code Blue Banner -->
+  <div id="global-cb-banner" class="no-print hidden fixed top-0 inset-x-0 z-[80] bg-emergency text-white shadow-xl border-b-2 border-red-300">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="siren" class="w-5 h-5 animate-bounce"></i>
+        <span class="font-extrabold text-sm sm:text-base">
+          <span data-i18n="cb_banner_title">تنبيه طوارئ كود بلو نشط:</span>
+          <span id="banner-cb-location" class="underline mx-1"></span>
+        </span>
+        <span id="banner-cb-timer" class="font-mono font-extrabold bg-black/25 px-2.5 py-0.5 rounded-lg text-sm">00:00</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="app.toggleMute()" id="banner-mute-btn" class="px-2.5 py-1 rounded-lg bg-black/20 hover:bg-black/30 text-xs font-bold flex items-center gap-1">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button onclick="app.navigate('codeblue')" class="px-3.5 py-1.5 rounded-xl bg-white text-emergency font-extrabold text-xs hover:bg-red-50 transition" data-i18n="cb_open_screen">
+          فتح شاشة الطوارئ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1. LOGIN SCREEN + USER GUIDE LINK UNDERNEATH              -->
+  <!-- ========================================================= -->
+  <div id="screen-login" class="fixed inset-0 z-50 overflow-y-auto flex flex-col items-center justify-center p-4" style="background-color: var(--bg-app);">
+    <div class="w-full max-w-md my-auto space-y-4">
+      <!-- Top Controls on Login: Language & Theme -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="app.toggleLanguage()" class="theme-card border px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:opacity-90 transition">
+          <i data-lucide="languages" class="w-4 h-4 text-emerald"></i>
+          <span id="login-lang-label">English</span>
+        </button>
+        <select onchange="app.setTheme(this.value)" id="login-theme-select" class="theme-card border px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm focus:outline-none">
+          <option value="light" data-i18n="theme_light">فاتح طبي</option>
+          <option value="dark" data-i18n="theme_dark">ليلي (الشفت الليلي)</option>
+          <option value="blue" data-i18n="theme_blue">أزرق طبي هادئ</option>
+        </select>
+      </div>
+
+      <!-- Login Card -->
+      <div class="theme-card border rounded-3xl shadow-2xl overflow-hidden">
+        <div class="theme-subtle border-b px-6 pt-7 pb-5 text-center">
+          <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-navy to-emerald flex items-center justify-center shadow-lg mb-3">
+            <i data-lucide="heart-pulse" class="w-10 h-10 text-white"></i>
+          </div>
+          <h1 class="text-2xl font-extrabold" data-i18n="app_name">نبض الصحة للحياة</h1>
+          <p class="text-xs theme-muted mt-1" data-i18n="app_tagline">المنصة الرقمية لتسليم الشفت وإدارة الطوارئ التمريضية</p>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <span id="login-cloud-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              <span data-i18n="cloud_connecting">جاري الاتصال...</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full theme-card border">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald"></i>
+              <span data-i18n="auto_lock_badge">قفل تلقائي (2 د)</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-4">
+<form id="access" class="fields">
+<div id="setup"><strong><span data-ui="إنشاء حساب مشرف القسم الأول">إنشاء حساب مشرف القسم الأول</span></strong>
+<label><span data-ui="اسم المشرف">اسم المشرف</span><input id="first" maxlength="36"></label><label><span data-ui="القسم">القسم</span><input id="unit" maxlength="24" value="Ward 4B"></label></div>
+<label><span data-i18n="health">الرقم الصحي</span><input required id="login-id" autocomplete="username" dir="ltr" maxlength="32"></label>
+<label><span data-i18n="secret">كلمة السر</span><input id="password" type="password" required autocomplete="current-password"></label>
+<label class="remember-line"><input id="remember" type="checkbox"> <span data-i18n="remember">تذكّر دخولي على جهاز شخصي</span></label><small data-i18n="remember_hint">الأجهزة المشتركة: اترك الخيار مغلقاً. يبقى القفل التلقائي مفعّلاً.</small><div class="login-action-widget"><button class="act" id="enter"></button><button type="button" class="act soft" id="scanBadge" onclick="app.openBadgeLoginModal()"><i data-lucide="scan-line"></i><span data-i18n="btn_badge_login">مسح البطاقة الصحية</span></button></div><button id="activate-account" type="button" class="act soft w-full">تفعيل حساب جديد</button><div class="nafath-option"><button type="button" class="act soft" id="nafath-login" disabled aria-describedby="nafath-status"><i data-lucide="shield-check"></i><span data-i18n="nafath_login">الدخول عبر نفاذ</span></button><small id="nafath-status" role="status" data-i18n="nafath_pending">بانتظار الربط الرسمي — غير مفعّل حالياً</small></div>
+<button type="button" class="act soft" onclick="app.loginHelp()" data-i18n="forgot">نسيت كلمة السر؟</button><small id="loginNote" role="status"></small></form>
+        </div>
+      </div>
+
+      <!-- PROMINENT USER GUIDE BUTTON DIRECTLY UNDER LOGIN CARD -->
+      <button onclick="app.openGuide()" class="w-full theme-card border-2 border-emerald/40 hover:border-emerald rounded-2xl p-4 shadow-md flex items-center justify-between gap-3 transition active:scale-[0.99]">
+        <div class="flex items-center gap-3 text-start">
+          <div class="w-11 h-11 rounded-xl bg-emerald/15 text-emerald flex items-center justify-center shrink-0">
+            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="font-extrabold text-sm" data-i18n="guide_btn_title">شرح استخدام الموقع وأقسامه</p>
+            <p class="text-[11px] theme-muted" data-i18n="guide_btn_sub">دليل شامل للمشرف والمناوب وطالب الامتياز</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-left" class="w-5 h-5 text-emerald shrink-0"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DEDICATED FULL-PAGE USER GUIDE                            -->
+  <!-- ========================================================= -->
+  <div id="screen-guide" class="hidden fixed inset-0 z-[60] overflow-y-auto p-4 sm:p-6" style="background-color: var(--bg-app);">
+    <div class="max-w-4xl mx-auto space-y-5 pb-12">
+      <div class="theme-primary-bg rounded-3xl p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="book-open" class="w-7 h-7 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold" data-i18n="guide_page_title">دليل استخدام «نبض الصحة للحياة»</h1>
+            <p class="text-xs text-slate-200 mt-1" data-i18n="guide_page_sub">شرح متكامل للأقسام، الصلاحيات، وآلية العمل السريري</p>
+          </div>
+        </div>
+        <button onclick="app.closeGuide()" class="px-4 py-2.5 rounded-xl bg-white text-navy font-extrabold text-xs sm:text-sm hover:bg-slate-100 transition flex items-center gap-2">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <span data-i18n="guide_back_login">العودة لتسجيل الدخول</span>
+        </button>
+      </div>
+
+      <!-- Problem & Solution -->
+      <div class="theme-card border rounded-3xl p-5 shadow-sm space-y-2">
+        <h2 class="text-base font-extrabold text-emerald flex items-center gap-2">
+          <i data-lucide="target" class="w-5 h-5"></i>
+          <span data-i18n="guide_sec1_title">فكرة المنصة والمشكلة التي تحلها</span>
+        </h2>
+        <p class="text-sm leading-relaxed theme-muted" data-i18n="guide_sec1_body">
+          تستبدل منصة «نبض الصحة للحياة» تسليم الشفت الورقي البطيء بنظام رقمي سريع وآمن يعتمد على رموز QR مشفّرة (Token-only) بدون تخزين بيانات شخصية داخل الكود، مع دمج بروتوكول SBAR، إبلاغ كود بلو لحظياً للقسم، حاسبات سريرية دقيقة، وسجل تدقيق كامل لحوكمة الخصوصية.
+        </p>
+      </div>
+
+      <!-- Roles Guide -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="theme-card border rounded-2xl p-4 shadow-sm space-y-2 border-t-4 border-t-navy">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-navy text-white text-[11px] font-bold" data-i18n="role_charge">مشرف القسم (Charge Nurse)</span>
+          <ul class="text-xs theme-muted space-y-1.5 list-disc list-inside" data-i18n="guide_role_charge_list">
+            <li data-ui="الوصول الحصري لصفحة معلومات المناوبين">الوصول الحصري لصفحة معلومات المناوبين</li>
+            <li data-ui="إضافة وتعديل وحذف المرضى وتوليد QR">إضافة وتعديل وحذف المرضى وتوليد QR</li>
+            <li data-ui="إدارة حالة كود بلو وإنهائها رسمياً">إدارة حالة كود بلو وإنهائها رسمياً</li>
+            <li data-ui="عرض كامل سجل التدقيق للقسم وطباعته">عرض كامل سجل التدقيق للقسم وطباعته</li>
+          </ul>
+        </div>
+        <div class="theme-card border rounded-2xl p-4 shadow-sm space-y-2 border-t-4 border-t-emerald">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald text-white text-[11px] font-bold" data-i18n="role_rn">ممرض مناوب (RN)</span>
+          <ul class="text-xs theme-muted space-y-1.5 list-disc list-inside" data-i18n="guide_role_rn_list">
+            <li data-ui="مسح QR وإضافة/تحديث SBAR والعلامات الحيوية">مسح QR وإضافة/تحديث SBAR والعلامات الحيوية</li>
+            <li data-ui="تسجيل بدء وإنهاء الشفت الخاص به">تسجيل بدء وإنهاء الشفت الخاص به</li>
+            <li data-ui="تفعيل كود بلو (ضغطة مطوّلة 1.5 ثانية)">تفعيل كود بلو (ضغطة مطوّلة 1.5 ثانية)</li>
+            <li data-ui="استخدام الحاسبات وعرض سجل عملياته فقط">استخدام الحاسبات وعرض سجل عملياته فقط</li>
+          </ul>
+        </div>
+        <div class="theme-card border rounded-2xl p-4 shadow-sm space-y-2 border-t-4 border-t-amber-500">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold" data-i18n="role_intern">طالب امتياز (Intern)</span>
+          <ul class="text-xs theme-muted space-y-1.5 list-disc list-inside" data-i18n="guide_role_intern_list">
+            <li data-ui="وضع قراءة فقط لحماية بيانات المرضى">وضع قراءة فقط لحماية بيانات المرضى</li>
+            <li data-ui="قراءة بطاقات SBAR دون إمكانية التعديل">قراءة بطاقات SBAR دون إمكانية التعديل</li>
+            <li data-ui="استخدام الحاسبات الطبية للتدريب والتعلّم">استخدام الحاسبات الطبية للتدريب والتعلّم</li>
+            <li data-ui="تصفح بنك المعلومات الدوائية">تصفح بنك المعلومات الدوائية</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sections Explanation -->
+      <div class="theme-card border rounded-3xl p-5 shadow-sm space-y-4">
+        <h2 class="text-base font-extrabold flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-emerald"></i>
+          <span data-i18n="guide_sections_title">شرح أقسام التطبيق وطريقة استخدامها</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="theme-subtle border rounded-2xl p-3.5"><p class="font-extrabold mb-1" data-i18n="g_qr_t">1. مسح وتوليد QR المشفّر</p><p class="theme-muted" data-i18n="g_qr_d">يحتوي الرمز على معرّف عشوائي (Token) فقط؛ عند تصويره من خارج النظام لا يظهر اسم المريض.</p></div>
+          <div class="theme-subtle border rounded-2xl p-3.5"><p class="font-extrabold mb-1" data-i18n="g_sbar_t">2. تسليم الشفت (SBAR)</p><p class="theme-muted" data-i18n="g_sbar_d">بطاقات واضحة للوضع الحالي والخلفية والحساسية والتقييم والتوصيات مع قوالب ملاحظات سريعة.</p></div>
+          <div class="theme-subtle border rounded-2xl p-3.5"><p class="font-extrabold mb-1" data-i18n="g_cb_t">3. طوارئ كود بلو وإبلاغ القسم</p><p class="theme-muted" data-i18n="g_cb_d">تفعيل بضغطة مطوّلة مع صوت تنبيه ومؤقت حي ومزامنة فورية بين الأجهزة وتتبع وصول الفريق.</p></div>
+          <div class="theme-subtle border rounded-2xl p-3.5"><p class="font-extrabold mb-1" data-i18n="g_calc_t">4. الحاسبات الطبية وبنك الدواء</p><p class="theme-muted" data-i18n="g_calc_d">حاسبة الجرعات، معدل المحاليل IV، مقياس الوعي GCS، ومؤشر NEWS2 مع تحقق من صحة المدخلات.</p></div>
+          <div class="theme-subtle border rounded-2xl p-3.5"><p class="font-extrabold mb-1" data-i18n="g_audit_t">5. سجل التدقيق (Audit Log)</p><p class="theme-muted" data-i18n="g_audit_d">توثيق تلقائي لكل عملية مسح أو تسليم أو بلاغ طوارئ أو حفظ حاسبة بالوقت واسم الممارس.</p></div>
+          <div class="theme-subtle border rounded-2xl p-3.5"><p class="font-extrabold mb-1" data-i18n="g_off_t">6. العمل المتزامن والوضع الاحتياطي</p><p class="theme-muted" data-i18n="g_off_d">يتطلب النظام اتصالاً بقاعدة Firebase، وتُوقف عمليات التعديل عند انقطاع الاتصال. هذه نسخة تجريبية.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- BADGE QR LOGIN MODAL (2FA: Badge Token + 4-digit PIN)     -->
+  <!-- ========================================================= -->
+  <div id="modal-badge-login" class="hidden fixed inset-0 z-[82] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card border rounded-3xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div class="theme-primary-bg px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="id-card" class="w-5 h-5 text-emerald"></i>
+          <h3 class="font-extrabold text-base" data-i18n="badge_modal_title">الدخول بالبطاقة الصحية QR</h3>
+        </div>
+        <button onclick="app.closeBadgeLoginModal()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <!-- Step 1: Scan or Select/Enter Badge Token -->
+        <div id="badge-step-1" class="space-y-3">
+          <p class="text-xs theme-muted leading-relaxed" data-i18n="badge_step1_desc">امسح رمز البطاقة بالكاميرا أو اقرأ صورة QR لتعبئة رقمك الصحي. أكمل الدخول بكلمة السر.</p>
+          <div id="badge-qr-reader" class="hidden rounded-2xl overflow-hidden border-2 border-emerald mx-auto"></div><div class="scan-options"><select id="badge-camera-select" class="theme-input" hidden aria-label="Camera"></select><label class="act soft scan-file-label"><i data-lucide="image"></i><span data-i18n="scan_image">قراءة صورة QR</span><input type="file" id="badge-scan-file" accept="image/*"></label><small id="badge-scan-status" role="status"></small></div>
+          <button onclick="app.startBadgeCameraScanner()" class="w-full py-2.5 rounded-xl bg-emerald hover:bg-emerald-dark text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span data-i18n="btn_scan_badge_cam">فتح الكاميرا لمسح البطاقة</span>
+          </button>
+          <div class="flex gap-2">
+            <input id="badge-token-input" type="text" autocomplete="off" placeholder="100001 / QR" class="theme-input flex-1 rounded-xl border px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-emerald" />
+            <button onclick="app.verifyBadgeToken()" class="theme-primary-bg px-4 py-2 rounded-xl font-bold text-xs" data-i18n="badge_use">استخدام الرقم</button>
+          </div>
+</div></div></div></div>
+
+  <!-- ========================================================= -->
+  <!-- AUTO-LOCK OVERLAY                                         -->
+  <!-- ========================================================= -->
+  <div id="screen-lock" class="hidden fixed inset-0 z-[85] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="theme-card border rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl space-y-4">
+      <div class="mx-auto w-16 h-16 rounded-2xl bg-emergency-soft text-emergency flex items-center justify-center">
+        <i data-lucide="lock" class="w-8 h-8"></i>
+      </div>
+      <h2 class="text-lg font-extrabold" data-i18n="lock_title">تم قفل الجلسة لحماية الخصوصية</h2>
+<label data-i18n="secret">كلمة السر</label><input id="unlock-pin" type="password" class="theme-input w-full rounded-lg border p-3">
+<button class="act" onclick="app.unlockSession()" data-i18n="btn_unlock">فتح القفل</button>
+<button class="act soft" onclick="app.logout()"><span data-ui="خروج">خروج</span></button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ADD / EDIT PATIENT MODAL                                  -->
+  <!-- ========================================================= -->
+  <div id="modal-patient" class="hidden fixed inset-0 z-[75] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card border rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto">
+      <div class="theme-primary-bg px-5 py-4 flex items-center justify-between">
+        <h3 id="modal-patient-title" class="font-extrabold text-base" data-i18n="modal_add_patient">إضافة مريض جديد</h3>
+        <button onclick="app.closePatientModal()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div><label class="block text-xs font-bold theme-muted mb-1" data-i18n="p_bed">رقم السرير *</label><input id="mp-bed" type="text" placeholder="14B" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+          <div><label class="block text-xs font-bold theme-muted mb-1" data-i18n="p_ward">الجناح / الغرفة</label><input id="mp-ward" type="text" value="Ward 4B - 412" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+          <div><label class="block text-xs font-bold theme-muted mb-1" data-i18n="p_initials">الأحرف الأولى *</label><input id="mp-initials" type="text" placeholder="س. ف." class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" / data-ui-placeholder="س. ف."></div>
+          <div><label class="block text-xs font-bold theme-muted mb-1" data-i18n="p_age">العمر</label><input id="mp-age" type="number" min="0" placeholder="45" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <div class="sm:col-span-2"><label class="block text-xs font-bold theme-muted mb-1" data-i18n="p_allergy">الحساسية الدوائية</label><input id="mp-allergy" type="text" placeholder="مثال: بنسلين أو NKA" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" / data-ui-placeholder="مثال: بنسلين أو NKA"></div>
+          <div hidden style="display:none!important" class="flex flex-wrap gap-3 pt-4">
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-emergency cursor-pointer"><input id="mp-critical" type="checkbox" class="rounded" /> <span data-i18n="filter_critical">حالة حرجة</span></label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-600 cursor-pointer"><input id="mp-isolation" type="checkbox" class="rounded" /> <span data-i18n="filter_isolation">عزل</span></label>
+          </div>
+        </div>
+        <div id="mp-profile-required" class="c23-fields"></div><p class="text-xs theme-muted" data-i18n="clinical_entry_hint">المدخلات السريرية بالإنجليزية. اكتب سبب عدم القياس بالإنجليزية بدلاً من التخمين.</p><div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div><label class="text-[10px] font-bold theme-muted">HR</label><input id="mp-hr" type="text" placeholder="80" class="theme-input w-full rounded-lg border px-2 py-1.5 text-xs font-bold text-center" /></div>
+          <div><label class="text-[10px] font-bold theme-muted">BP</label><input id="mp-bp" type="text" placeholder="120/80" class="theme-input w-full rounded-lg border px-2 py-1.5 text-xs font-bold text-center" /></div>
+          <div><label class="text-[10px] font-bold theme-muted">SpO2</label><input id="mp-spo2" type="text" placeholder="98%" class="theme-input w-full rounded-lg border px-2 py-1.5 text-xs font-bold text-center" /></div>
+          <div><label class="text-[10px] font-bold theme-muted"><span data-ui="Temp">Temp</span></label><input id="mp-temp" type="text" placeholder="37.0" class="theme-input w-full rounded-lg border px-2 py-1.5 text-xs font-bold text-center" /></div>
+          <div><label class="text-[10px] font-bold theme-muted">Pain</label><input id="mp-pain" type="text" placeholder="0/10" class="theme-input w-full rounded-lg border px-2 py-1.5 text-xs font-bold text-center" /></div>
+        </div>
+        <div class="space-y-2.5">
+          <div><label class="block text-xs font-bold text-emerald mb-1">S - Situation</label><textarea id="mp-s" rows="2" class="theme-input w-full rounded-xl border p-2 text-xs"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">B - Background</label><textarea id="mp-b" rows="2" class="theme-input w-full rounded-xl border p-2 text-xs"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">A - Assessment</label><textarea id="mp-a" rows="2" class="theme-input w-full rounded-xl border p-2 text-xs"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">R - Recommendation</label><textarea id="mp-r" rows="2" class="theme-input w-full rounded-xl border p-2 text-xs"></textarea></div>
+        </div>
+      </div>
+      <div class="theme-subtle border-t px-5 py-3 flex items-center justify-end gap-2">
+        <button onclick="app.closePatientModal()" class="px-4 py-2 rounded-xl theme-card border text-xs font-bold" data-i18n="btn_cancel">إلغاء</button>
+        <button onclick="app.savePatientModal()" class="px-5 py-2 rounded-xl bg-emerald hover:bg-emerald-dark text-white text-xs font-extrabold" data-i18n="btn_save_patient">حفظ وتوليد رمز QR مشفّر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APPLICATION SHELL                                    -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="hidden flex-col lg:flex-row min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside class="no-print hidden lg:flex lg:flex-col lg:w-64 theme-primary-bg shrink-0 sticky top-0 h-screen shadow-xl z-30">
+      <div class="p-5 border-b border-white/10 flex items-center gap-3 cursor-pointer" onclick="app.navigate('home')">
+        <div class="w-10 h-10 rounded-xl bg-emerald flex items-center justify-center shadow">
+          <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="font-extrabold text-sm leading-tight truncate" data-i18n="app_name">نبض الصحة للحياة</h2>
+          <p class="text-[10px] text-slate-300 mt-0.5 truncate" id="sidebar-ward-label">Ward 4B</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+        <button data-nav="home" onclick="app.navigate('home')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="home" class="w-5 h-5"></i> <span data-i18n="nav_home">الرئيسية</span></button>
+        <button data-nav="staff" id="sidebar-nav-staff" onclick="app.navigate('staff')" class="nav-btn-desktop hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 transition"><i data-lucide="users" class="w-5 h-5"></i> <span data-i18n="nav_staff">معلومات المناوبين</span></button>
+        <button data-nav="beds" onclick="app.navigate('beds')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold"><i data-lucide="bed-double" class="w-5 h-5"></i><span data-i18n="beds">الأسرة</span></button>
+        <button data-nav="scanner" onclick="app.navigate('scanner')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="qr-code" class="w-5 h-5"></i> <span data-i18n="nav_qr">مسح وتوليد QR</span></button>
+        <button data-nav="calculators" onclick="app.navigate('calculators')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="calculator" class="w-5 h-5"></i> <span data-i18n="nav_calc">الحاسبات الطبية</span></button>
+        <button data-nav="codeblue" onclick="app.navigate('codeblue')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-red-200 hover:bg-emergency/30 transition"><i data-lucide="siren" class="w-5 h-5"></i> <span data-i18n="nav_cb">كود بلو</span></button>
+      </nav>
+
+      <div class="p-4 border-t border-white/10 space-y-2.5 bg-black/15">
+        <div class="flex items-center gap-2.5">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-extrabold text-xs">أ</div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-nurse-name" class="text-xs font-bold truncate"></p>
+            <p id="sidebar-nurse-role" class="text-[10px] text-emerald-300 truncate"></p>
+          </div>
+        </div>
+        <div class="flex gap-1.5">
+          <button onclick="app.lockSessionNow()" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold flex items-center justify-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> <span id="lock-timer-text">02:00</span></button>
+          <button onclick="app.logout()" class="px-3 py-2 rounded-xl bg-emergency/70 hover:bg-emergency text-[11px] font-bold" title="Logout" data-ui-title="Logout"><i data-lucide="log-out" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header id="app-header" class="no-print sticky top-0 z-20 theme-card border-b shadow-sm">
+        <div id="notice" hidden></div><div id="conn-notice" hidden></div>
+        <div class="nabd-header-row max-w-6xl mx-auto">
+          <button class="nabd-account" onclick="app.navigate('profile')" data-ui-aria="Account">
+            <span class="nabd-emblem theme-primary-bg"><i data-lucide="heart-pulse"></i></span>
+            <span class="nabd-account-text"><span id="account-name"><span data-ui="حسابي">حسابي</span></span><span id="role-badge-header" class="header-role"></span></span>
+          </button>
+          <div class="nabd-header-actions">
+            <button id="bell" class="nabd-header-icon" onclick="app.navigate('notifications')" data-ui-aria="Notifications"><i data-lucide="bell"></i><span id="bell-count" hidden>0</span></button>
+            <select id="header-theme-select" onchange="app.setTheme(this.value)" data-ui-aria="Theme">
+              <option value="light" data-i18n="theme_light_short">فاتح</option>
+              <option value="dark" data-i18n="theme_dark_short">ليلي</option>
+              <option value="blue" data-i18n="theme_blue_short">أزرق</option>
+            </select>
+            <button onclick="app.toggleLanguage()" class="nabd-header-icon nabd-language" data-ui-aria="Language"><span id="header-lang-label">EN</span></button>
+            <button onclick="app.openGuide()" class="nabd-header-icon" data-ui-aria="Guide"><i data-lucide="help-circle"></i></button>
+          </div>
+        </div>
+        <div id="header-offline" class="nabd-offline" hidden role="status"></div>
+      </header>
+
+      <!-- Views -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 pt-5 pb-24 lg:pb-10">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view-section space-y-5">
+          <!-- Shift Banner -->
+          <div class="theme-primary-bg rounded-3xl p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold" id="home-welcome"></h2>
+              <p class="text-xs text-slate-200 mt-1"><span data-i18n="shift_elapsed_lbl">مدة الشفت الحالي:</span> <span id="shift-elapsed" class="font-mono font-bold text-emerald-300 text-sm">00:00:00</span><small id="shift-auto-note" class="text-slate-200"></small></p>
+            </div>
+            <button id="btn-shift-toggle" onclick="app.toggleShiftClock()" class="px-5 py-2.5 rounded-2xl bg-emerald hover:bg-emerald-dark text-white font-extrabold text-sm shadow flex items-center justify-center gap-2 transition">
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+              <span data-i18n="btn_start_shift">تسجيل بدء الشفت</span>
+            </button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="theme-card border rounded-2xl p-4 text-center shadow-sm">
+              <p class="text-xs font-bold theme-muted" data-i18n="kpi_patients">المرضى</p>
+              <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold mt-1">0</p>
+            </div>
+            <div class="theme-card border rounded-2xl p-4 text-center shadow-sm">
+              <p class="text-xs font-bold theme-muted" data-i18n="kpi_ready">جاهزية SBAR</p>
+              <p id="stat-ready" class="text-2xl sm:text-3xl font-extrabold text-emerald mt-1">0%</p>
+            </div>
+            <div class="theme-card border border-red-200 rounded-2xl p-4 text-center shadow-sm">
+              <p class="text-xs font-bold text-emergency" data-i18n="kpi_critical">حالات حرجة</p>
+              <p id="stat-critical" class="text-2xl sm:text-3xl font-extrabold text-emergency mt-1">0</p>
+            </div>
+          </div>
+
+          <div id="home-search-card" class="theme-card border rounded-2xl p-4 space-y-2"><label for="home-search" class="font-bold" data-i18n="search_all">البحث عن مريض أو سرير</label><div class="nabd-search-row"><i data-lucide="search"></i><input id="home-search" type="search" class="theme-input w-full" autocomplete="off" data-i18n-placeholder="search_hint"></div><div id="home-search-results" hidden class="space-y-2" aria-live="polite"></div></div><div id="dash"></div><div id="today-tasks"></div><button class="act soft w-full" onclick="app.navigate('beds')" data-i18n="open_beds">عرض الأسرة والمرضى</button>
+        </section><section id="view-beds" class="view-section hidden space-y-4"><div class="theme-card border rounded-2xl p-4"><label for="bed-search" data-i18n="search_bed">ابحث برقم السرير أو الأحرف الأولى</label><input id="bed-search" class="theme-input w-full border rounded-xl p-3 mt-2" autocomplete="off" type="search"></div><div id="bed-map"></div><div id="bed-no-match" hidden class="theme-muted text-sm" data-i18n="search_none">لا توجد نتائج</div>
+          <!-- Patients List + Real Empty State -->
+          <div class="theme-card border rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-emerald"></i> <span data-i18n="patients_title">قائمة المرضى</span></h3>
+                <p class="text-[11px] theme-muted" data-i18n="patients_sub">تُعرض الأحرف الأولى ورقم السرير فقط</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-add-patient-top" onclick="app.openPatientModal()" class="px-3.5 py-2 rounded-xl bg-emerald hover:bg-emerald-dark text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                  <i data-lucide="plus" class="w-4 h-4"></i> <span data-i18n="btn_add_patient">إضافة مريض جديد</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="patient-filters">
+              <button onclick="app.setPatientFilter('all')" data-filter="all" class="pfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy text-white" data-i18n="filter_all">الكل</button>
+              <button onclick="app.setPatientFilter('critical')" data-filter="critical" class="pfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold theme-subtle border" data-i18n="filter_critical">حالة حرجة</button>
+              <button onclick="app.setPatientFilter('isolation')" data-filter="isolation" class="pfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold theme-subtle border" data-i18n="filter_isolation">عزل</button>
+              <button onclick="app.setPatientFilter('pending')" data-filter="pending" class="pfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold theme-subtle border" data-i18n="filter_pending">بانتظار التسليم</button>
+            </div>
+
+            <div id="patient-list-container" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- CHARGE NURSE EXCLUSIVE: ON-DUTY STAFF VIEW -->
+        <section id="view-staff" class="view-section hidden space-y-4">
+<div id="people" class="theme-card border rounded-3xl p-5"></div><div id="reports"></div><div id="employee-detail"></div>          <div class="theme-card border rounded-3xl overflow-hidden shadow-md">
+            <div class="bg-amber-600 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-extrabold text-lg flex items-center gap-2"><i data-lucide="users" class="w-5 h-5"></i> <span data-i18n="staff_title">معلومات المناوبين (خاص بمشرف القسم فقط)</span></h2>
+                <p class="text-xs text-amber-100" data-i18n="staff_sub">متابعة الممرضين النشطين وأوقات الشفت والأقسام المخصصة</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="app.cards()" class="px-3 py-1.5 rounded-xl bg-white text-amber-700 text-xs font-extrabold flex items-center gap-1.5 shadow-sm hover:bg-amber-50">
+                  <i data-lucide="id-card" class="w-4 h-4"></i> <span data-i18n="btn_print_badges_short">طباعة بطاقات QR</span>
+                </button>
+                <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold" data-i18n="badge_charge_only">Charge Nurse Only</span>
+              </div>
+            </div>
+            <div class="p-4 sm:p-5 overflow-x-auto">
+              <table class="w-full text-sm text-start border-collapse">
+                <thead>
+                  <tr class="theme-subtle border-b text-xs">
+                    <th class="p-3 text-start" data-i18n="th_name">الاسم</th>
+                    <th class="p-3 text-start" data-i18n="th_id">الرقم الوظيفي</th>
+                    <th class="p-3 text-start" data-i18n="th_role">الدور</th>
+                    <th class="p-3 text-start" data-i18n="th_ward">القسم</th>
+                    <th class="p-3 text-start" data-i18n="th_start">بدء الشفت</th>
+                    <th class="p-3 text-start" data-i18n="th_status">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-table-body" class="divide-y" style="border-color: var(--border-col);"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- QR SCANNER & GENERATOR VIEW -->
+        <section id="view-scanner" class="view-section hidden space-y-4 max-w-3xl mx-auto">
+          <div class="theme-card border rounded-3xl overflow-hidden shadow-md">
+            <div class="theme-primary-bg px-5 py-4 flex items-center justify-between">
+              <div>
+                <h2 class="font-extrabold text-lg" data-i18n="nav_qr">مسح وتوليد QR</h2>
+                <p class="text-xs text-slate-300"><span data-ui="Token-Only Architecture">Token-Only Architecture</span></p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="app.startCameraScanner()" class="px-3 py-1.5 rounded-xl bg-emerald text-white text-xs font-bold flex items-center gap-1"><i data-lucide="camera" class="w-4 h-4"></i> <span data-i18n="btn_camera">كاميرا</span></button>
+                <button onclick="window.print()" class="no-print px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold flex items-center gap-1"><i data-lucide="printer" class="w-4 h-4"></i> <span data-i18n="btn_print">طباعة</span></button>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <div id="qr-reader" class="hidden rounded-2xl overflow-hidden border border-emerald max-w-sm mx-auto"></div><div class="scan-options"><select id="bed-camera-select" class="theme-input" hidden aria-label="Camera"></select><label class="act soft scan-file-label"><i data-lucide="image"></i><span data-i18n="scan_image">قراءة صورة QR</span><input type="file" id="bed-scan-file" accept="image/*"></label><small id="bed-scan-status" role="status"></small></div>
+              <div class="flex gap-2">
+                <input id="manual-token-input" type="text" autocomplete="off" placeholder="NL-TOK-XXXX" class="theme-input flex-1 rounded-xl border px-3 py-2.5 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald" />
+                <button onclick="app.scanManualToken()" class="theme-primary-bg px-5 py-2.5 rounded-xl font-bold text-sm" data-i18n="btn_verify">تحقق</button>
+              </div>
+              <div id="qr-generator-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SBAR VIEW -->
+        <section id="view-sbar" class="view-section hidden space-y-4 max-w-3xl mx-auto">
+          <div class="theme-primary-bg rounded-3xl p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button onclick="app.navigate('home')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25"><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
+              <div>
+                <h2 id="sbar-title" class="font-extrabold text-lg">SBAR</h2>
+                <p id="sbar-meta" class="text-xs text-slate-300 font-mono"></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="sbar-allergy-badge" class="px-3 py-1 rounded-full bg-emergency text-white text-xs font-bold"></span>
+              <button id="btn-delete-patient" onclick="app.deleteCurrentPatient()" class="hidden p-2 rounded-xl bg-red-600/80 hover:bg-red-700 text-white" title="Delete" data-ui-title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <div id="o24-handover-progress" class="o24-card" hidden></div><div id="bedTools"></div><div id="patient-timeline"></div><div id="clinical-patient-profile"></div><div id="handover-info" class="w-full"></div><div id="draft-status" class="theme-muted text-xs" role="status"></div>
+          <div class="space-y-3">
+            <div class="theme-card border rounded-2xl p-4 border-s-4 border-s-emerald">
+              <label class="block text-xs font-extrabold text-emerald mb-1.5"><span data-ui="S - Situation / الوضع الحالي">S - Situation / الوضع الحالي</span></label>
+              <textarea id="sbar-s" rows="2" class="theme-input w-full rounded-xl border p-2.5 text-sm"></textarea>
+            </div>
+            <div class="theme-card border rounded-2xl p-4 border-s-4 border-s-navy">
+              <label class="block text-xs font-extrabold mb-1.5"><span data-ui="B - Background / الخلفية الطبية">B - Background / الخلفية الطبية</span></label>
+              <textarea id="sbar-b" rows="2" class="theme-input w-full rounded-xl border p-2.5 text-sm"></textarea>
+            </div>
+            <div class="theme-card border rounded-2xl p-4 border-s-4 border-s-blue-500 space-y-2.5">
+              <label class="block text-xs font-extrabold text-blue-500"><span data-ui="A - Assessment / التقييم والعلامات الحيوية">A - Assessment / التقييم والعلامات الحيوية</span></label>
+              <div class="grid grid-cols-5 gap-2">
+                <div><label class="text-[10px] font-bold theme-muted">HR</label><input id="sbar-hr" type="text" class="theme-input w-full rounded-lg border px-2 py-1 text-xs font-bold text-center" /></div>
+                <div><label class="text-[10px] font-bold theme-muted">BP</label><input id="sbar-bp" type="text" class="theme-input w-full rounded-lg border px-2 py-1 text-xs font-bold text-center" /></div>
+                <div><label class="text-[10px] font-bold theme-muted">SpO2</label><input id="sbar-spo2" type="text" class="theme-input w-full rounded-lg border px-2 py-1 text-xs font-bold text-center" /></div>
+                <div><label class="text-[10px] font-bold theme-muted"><span data-ui="Temp">Temp</span></label><input id="sbar-temp" type="text" class="theme-input w-full rounded-lg border px-2 py-1 text-xs font-bold text-center" /></div>
+                <div><label class="text-[10px] font-bold theme-muted">Pain</label><input id="sbar-pain" type="text" class="theme-input w-full rounded-lg border px-2 py-1 text-xs font-bold text-center" /></div>
+              </div>
+              <textarea id="sbar-a" rows="2" class="theme-input w-full rounded-xl border p-2.5 text-sm"></textarea>
+            </div>
+            <div class="theme-card border rounded-2xl p-4 border-s-4 border-s-purple-500">
+              <label class="block text-xs font-extrabold text-purple-500 mb-1.5"><span data-ui="R - Recommendation / التوصيات">R - Recommendation / التوصيات</span></label>
+              <textarea id="sbar-r" rows="2" class="theme-input w-full rounded-xl border p-2.5 text-sm"></textarea>
+            </div>
+          </div>
+
+          <button id="btn-confirm-sbar" onclick="app.confirmHandover()" class="w-full py-4 rounded-2xl bg-gradient-to-l from-navy to-emerald text-white font-extrabold shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span data-i18n="btn_confirm_sbar">تأكيد استلام المريض وتوثيق SBAR</span>
+          </button>
+        </section>
+
+        <!-- CODE BLUE VIEW -->
+        <section id="view-codeblue" class="view-section hidden space-y-4 max-w-2xl mx-auto"><div class="theme-card border rounded-xl p-3 text-xs" id="codeblue-disclaimer"></div><div class="theme-card border rounded-xl p-3 space-y-2"><b><span data-ui="تقارير البلاغات السابقة">تقارير البلاغات السابقة</span></b><div id="incident-history" class="space-y-2"></div></div>
+          <div class="theme-card border border-red-300 rounded-3xl overflow-hidden shadow-md">
+            <div class="bg-emergency text-white px-5 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i data-lucide="siren" class="w-7 h-7"></i>
+                <div>
+                  <h2 class="font-extrabold text-lg" data-i18n="nav_cb">كود بلو</h2>
+                  <p class="text-xs text-red-100" data-i18n="cb_sub">تنبيه فوري للقسم متزامن لحظياً مع جميع الأجهزة</p>
+                </div>
+              </div>
+              <button onclick="app.toggleMute()" id="cb-mute-btn" class="p-2 rounded-xl bg-white/20 hover:bg-white/30"><i data-lucide="volume-2" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <button id="cb-hold-btn"
+                onmousedown="app.startHoldCB()" onmouseup="app.cancelHoldCB()" onmouseleave="app.cancelHoldCB()"
+                ontouchstart="app.startHoldCB(event)" ontouchend="app.cancelHoldCB()"
+                class="relative w-full py-4 rounded-2xl bg-emergency hover:bg-emergency-dark text-white font-extrabold overflow-hidden shadow-md select-none">
+                <div id="cb-hold-fill" class="hold-fill absolute inset-y-0 start-0 bg-black/25 w-0"></div>
+                <span id="cb-hold-label" class="relative z-10" data-i18n="cb_hold">اضغط مطوّلاً للتفعيل (1.5 ثانية)</span>
+              </button>
+
+              <div id="cb-timer-card" class="rounded-2xl border border-red-200 bg-red-50/70 p-4 text-center">
+                <span id="cb-timer" class="text-4xl font-extrabold font-mono text-emergency">00:00</span>
+                <p id="cb-location-display" class="text-xs font-bold text-slate-600 mt-1"></p>
+              </div>
+
+              <div class="flex gap-2">
+                <input id="cb-location-input" type="text" placeholder="Ward 4B - Bed 14B" class="theme-input flex-1 rounded-xl border px-3 py-2 text-xs font-bold" />
+              </div>
+
+              <div class="grid grid-cols-4 gap-2">
+                <button onclick="app.updateCBStep(0)" class="cb-step-btn p-2.5 rounded-xl border text-[11px] font-bold" data-i18n="cb_s0">تم الإبلاغ</button>
+                <button onclick="app.updateCBStep(1)" class="cb-step-btn p-2.5 rounded-xl border text-[11px] font-bold" data-i18n="cb_s1">في الطريق</button>
+                <button onclick="app.updateCBStep(2)" class="cb-step-btn p-2.5 rounded-xl border text-[11px] font-bold" data-i18n="cb_s2">وصل الفريق</button>
+                <button onclick="app.updateCBStep(3)" class="cb-step-btn p-2.5 rounded-xl border text-[11px] font-bold" data-i18n="cb_s3">تم الإنهاء</button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="app.logCB('بدء CPR')" class="py-2.5 rounded-xl bg-red-50 border border-red-200 text-emergency font-bold text-xs">+ CPR</button>
+                <button onclick="app.logCB('إعطاء Epinephrine 1mg')" class="py-2.5 rounded-xl bg-red-50 border border-red-200 text-emergency font-bold text-xs">+ Epinephrine</button>
+                <button onclick="app.logCB('صدمة كهربائية Shock')" class="py-2.5 rounded-xl bg-red-50 border border-red-200 text-emergency font-bold text-xs">+ Shock</button>
+              </div>
+
+              <ul id="cb-interventions-list" class="theme-subtle border rounded-2xl p-3 space-y-1.5 text-xs max-h-36 overflow-y-auto"></ul>
+
+              <div id="cb-close-box" class="flex gap-2">
+                <input id="cb-end-reason" type="text" placeholder="سبب الإنهاء..." class="theme-input flex-1 rounded-xl border px-3 py-2 text-xs font-bold" / data-ui-placeholder="سبب الإنهاء...">
+                <button onclick="app.endCodeBlue()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold" data-i18n="cb_end">إنهاء البلاغ</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALCULATORS VIEW -->
+        <section id="view-calculators" class="view-section hidden space-y-4 max-w-2xl mx-auto"><div id="clinical-library"></div><div hidden inert style="display:none!important" aria-hidden="true" id="legacy-calculators">
+          <div class="theme-card border rounded-3xl overflow-hidden shadow-md">
+            <div class="theme-primary-bg px-5 py-4"><h2 class="font-extrabold text-lg" data-i18n="nav_calc">الحاسبات الطبية</h2></div>
+            <div class="grid grid-cols-3 border-b text-xs font-bold theme-subtle">
+              <button onclick="app.switchCalc('dosage')" id="tab-dosage" class="calc-tab py-3 border-b-2 border-emerald text-emerald" data-i18n="calc_dose">جرعة بالوزن</button>
+              <button onclick="app.switchCalc('iv')" id="tab-iv" class="calc-tab py-3 border-b-2 border-transparent theme-muted" data-i18n="calc_iv">السوائل</button>
+              <button onclick="app.switchCalc('scales')" id="tab-scales" class="calc-tab py-3 border-b-2 border-transparent theme-muted" data-i18n="calc_unit">تحويل وحدات</button>
+            </div>
+            <div id="calc-dosage" class="p-5 space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs font-bold theme-muted">Weight (kg)</label><input id="dose-w" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Dose (mcg/kg/min)</label><input id="dose-d" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Drug (mg)</label><input id="dose-mg" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Volume (mL)</label><input id="dose-ml" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+              </div>
+              <div class="theme-subtle border rounded-2xl p-4 text-center"><p class="text-xs theme-muted mb-2" data-i18n="calc_formula">معدل الضخ</p><p id="dose-res" class="text-2xl font-extrabold text-emerald">—</p></div>
+              
+            </div>
+            <div id="calc-iv" class="p-5 space-y-3 hidden">
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-xs font-bold theme-muted">Volume (mL)</label><input id="iv-v" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcIV()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Hours</label><input id="iv-h" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcIV()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Drop Factor</label><select id="iv-f" onchange="app.calcIV()" class="theme-input w-full rounded-xl border px-2 py-2 text-sm font-bold"><option value="20">20</option><option value="15">15</option><option value="60">60</option></select></div>
+              </div>
+              <div class="theme-subtle border rounded-2xl p-4 text-center"><p class="text-xs theme-muted mb-2" data-i18n="iv_formula">معدل السوائل</p><p id="iv-res" class="text-xl font-extrabold text-emerald">—</p></div>
+              
+            </div>
+            <div id="calc-scales" class="p-5 space-y-4 hidden"><label data-i18n="conversion">تحويل كتلة الدواء (ليس وصفة)</label><input id="unit-value" type="number" min="0" step="any" inputmode="decimal" class="theme-input border rounded-xl p-3 w-full" oninput="app.convertUnits()"><select id="unit-from" class="theme-input border rounded-xl p-3 w-full" onchange="app.convertUnits()"><option>g</option><option selected>mg</option><option>mcg</option></select><div id="unit-result" class="result-box">—</div></div><div class="fields p-5" id="guard"><strong data-i18n="allergy_guard">حارس الحساسية</strong><a class="official-source" href="https://sdi.sfda.gov.sa/" target="_blank" rel="noopener noreferrer" data-i18n="sfda">مرجع الدواء الرسمي — الهيئة العامة للغذاء والدواء (SFDA)</a>
+<label><span data-i18n="patient">المريض</span><select id="case"></select></label>
+<label><span data-i18n="drug">الدواء أو المحلول</span><input id="med" list="meds" maxlength="80"></label><datalist id="meds"></datalist>
+<label><span id="limitLabel"></span><input type="number" step="any" min="0" id="limit"></label>
+<small data-i18n="disclaimer">للعرض فقط</small>
+<div role="alert" id="warning" hidden></div>
+<label id="because" hidden><span data-i18n="reason">سبب التجاوز السريري</span><textarea id="reason" maxlength="500"></textarea></label><button onclick="app.guardedCurrent()" class="act" data-i18n="btn_save_calc">توثيق في سجل التدقيق</button></div>
+          </div>
+        </div></section>
+
+        <!-- AUDIT LOG VIEW -->
+        <section id="view-audit" class="view-section hidden space-y-4 max-w-4xl mx-auto">
+          <div class="theme-card border rounded-3xl overflow-hidden shadow-md">
+            <div class="theme-primary-bg px-5 py-4 flex items-center justify-between">
+              <div>
+                <h2 class="font-extrabold text-lg" data-i18n="nav_audit">سجل التدقيق</h2>
+                <p id="audit-scope-label" class="text-xs text-slate-300"></p>
+              </div>
+              <button onclick="window.print()" class="no-print px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold flex items-center gap-1"><i data-lucide="printer" class="w-4 h-4"></i> <span data-i18n="btn_print">طباعة</span></button>
+            </div>
+            <div id="audit-log-list" class="p-4 sm:p-5 space-y-2.5 max-h-[65vh] overflow-y-auto"></div>
+          </div>
+        </section>
+
+        <!-- IMPACT & DRUG BANK VIEW -->
+        <div id="drug-bank-list" hidden></div>
+
+      <section id="view-profile" class="view-section hidden space-y-4 max-w-2xl mx-auto">
+<div class="theme-primary-bg rounded-3xl p-5"><h2 class="text-xl font-extrabold" data-i18n="account">حسابي الصحي</h2><p id="profile-info" class="mt-2"></p></div>
+<div class="theme-card border rounded-3xl p-4 grid gap-3">
+<button class="act soft" id="profile-central" hidden onclick="app.navigate('central')" data-i18n="central">لوحة الإدارة</button>
+<button class="act soft" id="profile-staff" hidden onclick="app.navigate('staff')" data-i18n="nav_staff">إدارة الموظفين</button>
+<button type="button" class="act soft" id="profile-ops" hidden data-i18n="ops_title">إحصائيات القسم</button><div id="profile-ops-panel" hidden></div><button class="act soft" id="profile-transfers" hidden onclick="app.navigate('transfers')" data-i18n="history_title">سجل انتقالات المرضى</button><div class="profile-setting theme-subtle border rounded-xl p-3"><label for="font-size-pref" data-i18n="font_size">حجم الخط</label><select id="font-size-pref" class="theme-input border rounded-lg p-2"><option value="100" data-i18n="font_normal">عادي</option><option value="112" data-i18n="font_large">كبير</option><option value="125" data-i18n="font_larger">أكبر</option></select></div><button class="act soft" id="notification-setting" onclick="app.toggleDeviceNotifications()" data-i18n="notice_enable">تنبيهات الجهاز</button><button class="act soft" onclick="app.about()" data-i18n="about_title">عن التطبيق</button><button class="act soft" id="profile-audit" onclick="app.navigate('audit')" data-i18n="nav_audit">سجل التدقيق</button>
+<button class="act soft" id="summary" data-i18n="summary">ملخص الشفت PDF</button>
+<button class="act soft" onclick="app.changePassword()" data-i18n="change_password">تغيير كلمة السر</button>
+<button class="act soft" onclick="app.supportRequest()" data-i18n="support">الدعم الفني</button>
+<button class="act soft" onclick="app.installApp()" data-i18n="install">تثبيت التطبيق</button>
+<button class="act soft" onclick="app.lockSessionNow()" data-i18n="lock_now">قفل الشاشة</button>
+<button class="act" onclick="app.logout()" data-i18n="out">خروج</button></div></section>
+<section id="view-notifications" class="view-section hidden space-y-4"><div id="notifications"></div><div id="transfer-list"></div></section>
+<section id="view-transfers" class="view-section hidden space-y-4"><div id="transfer-history"></div></section><section id="view-central" class="view-section hidden space-y-4"><div id="central-panel"></div></section>
+</main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 theme-card border-t px-1 py-1.5 shadow-lg">
+      <div class="grid grid-cols-5 gap-1">
+        <button data-nav="home" onclick="app.navigate('home')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="home" class="w-5 h-5"></i><span data-i18n="nav_home">الرئيسية</span></button>
+        <button data-nav="staff" id="mobile-nav-staff" onclick="app.navigate('staff')" class="nav-btn-mobile hidden flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold text-amber-600"><i data-lucide="users" class="w-5 h-5"></i><span data-i18n="nav_staff_short">المناوبين</span></button>
+        <button data-nav="beds" onclick="app.navigate('beds')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="bed-double" class="w-5 h-5"></i><span data-i18n="beds">الأسرة</span></button>
+        <button data-nav="scanner" id="mobile-nav-qr" onclick="app.navigate('scanner')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="qr-code" class="w-5 h-5"></i><span>QR</span></button>
+        <button data-nav="codeblue" onclick="app.navigate('codeblue')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold text-emergency"><i data-lucide="siren" class="w-5 h-5"></i><span data-i18n="nav_cb">كود بلو</span></button>
+        <button data-nav="calculators" onclick="app.navigate('calculators')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="calculator" class="w-5 h-5"></i><span data-i18n="nav_calc_short">حاسبة</span></button>
+      </div>
+    </nav>
+  </div>
+
+<dialog id="dialog" class="theme-card"><form id="sheet" class="fields"></form></dialog>
+<div id="paper"></div>
+<style>
+[hidden],#paper{display:none!important}
+.fields{display:grid;gap:12px;font-size:14px;font-weight:700}
+.fields :is(input,select,textarea){display:block;width:100%;padding:10px;border-radius:10px;border:1px solid var(--border-col);background:var(--bg-subtle);color:inherit;margin-top:4px}
+.act{background:var(--primary);color:white;padding:9px 13px;border-radius:11px;font-size:13px;font-weight:800}
+.soft{background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-col)}
+.act:hover{filter:brightness(.92)}button:disabled{opacity:.5;cursor:default}
+#notice,#warning,.danger{background:#b91c1c;color:white;padding:12px;text-align:center;font-weight:800}
+#notice{background:#633096}#warning{border-radius:12px}
+#dialog{margin:auto;padding:22px;width:min(92vw,430px);border-radius:22px}
+#dialog::backdrop{background:#061e39aa}
+.person,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.person{padding:16px 0;border-bottom:1px solid var(--border-col);font-size:13px;overflow-wrap:anywhere}
+.face{width:46px;height:46px;object-fit:cover;border-radius:50%}
+#toast-container{z-index:110}#screen-lock{z-index:105;background:var(--bg-app)}
+#setup strong{color:var(--accent)}#setup label{display:block;margin-top:10px}
+@page{size:A4;margin:10mm}
+@media print{
+body.printing{display:block!important;background:white!important}
+body.printing>:not(#paper){display:none!important}
+body.printing #paper{display:block!important;color:#102d44;font-size:11pt}
+ .pass{box-sizing:border-box;border:.2mm dashed #8797a0;width:53.98mm;height:85.6mm;display:inline-flex;vertical-align:top;margin:1.5mm;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;break-inside:avoid;padding:2mm;background:#fff;color:#15283b;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow:hidden}
+.pass .institution{width:100%;background:#f1f5f9;border-bottom:1mm solid var(--tone);padding:1.5mm 0;font-size:8pt;font-weight:bold;line-height:1.3}
+.pass .roleline{color:var(--tone);font-weight:bold;font-size:9pt;line-height:1.2}
+.pass .face{width:17mm;height:17mm;border-radius:2mm;object-fit:cover;border:.35mm solid var(--tone)}
+.pass strong,.pass small{overflow-wrap:anywhere;line-height:1.15;max-width:100%;font-size:8pt}
+.pass .details{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1mm;text-align:start;font-size:8pt}.pass .details span{color:#64748b;font-size:7pt}.pass .details b{display:block;color:#15283b;overflow-wrap:anywhere}
+.pass .matrix{padding:2mm;background:white}.matrix img,.matrix canvas{width:22mm;height:22mm}
+.pass .foot{width:100%;border-top:.4mm solid var(--tone);font-size:7pt;color:var(--tone)}
+#paper article{break-inside:avoid;border:1px solid #ccd4dd;padding:4mm;margin:4mm 0;overflow-wrap:anywhere}
+#paper h1{font-size:18pt;font-weight:bold}
+}
+</style>
+  <!-- Firebase + App Logic -->
+  <dialog id="invite-dialog"><form id="invite-form" autocomplete="off"><h2 id="invite-heading" class="text-lg font-extrabold"></h2><p id="invite-info" class="text-sm"></p><label id="invite-secret-label"><span id="invite-token-label"></span><input id="invite-token" name="token" dir="ltr" required autocomplete="off" autocapitalize="none" spellcheck="false"></label><label><span id="invite-id-label"></span><input name="id" dir="ltr" required maxlength="32" autocomplete="off"></label><label><span id="invite-pin-label"></span><input name="pin" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required autocomplete="one-time-code" dir="ltr"></label><label><span id="invite-pw-label"></span><input id="invite-pw" name="pw" type="password" minlength="12" maxlength="128" required autocomplete="new-password"></label><label><span id="invite-confirm-label"></span><input id="invite-confirm" name="confirm" type="password" minlength="12" maxlength="128" required autocomplete="new-password"></label><p id="invite-msg" role="status"></p><button id="invite-submit" class="act" type="submit"></button><button id="invite-cancel" class="act soft" type="button"></button></form></dialog>
+<dialog id="invite-delivery"><h2 id="invite-delivery-title" class="text-lg font-extrabold"></h2><p id="invite-delivery-note" class="text-sm"></p><input id="invite-share-link" readonly dir="ltr" autocomplete="off" aria-label="Invitation link"><button id="invite-copy" class="act" type="button"></button><div id="invite-share-pin" dir="ltr" aria-label="Verification PIN"></div><button id="invite-delivery-close" class="act soft" type="button"></button></dialog>
+<script type="module" src="./asset-5.js"></script>
+</body>
+</html>
