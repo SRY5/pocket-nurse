@@ -241,7 +241,7 @@ html,body{max-width:100%;overflow-x:clip;min-height:100%;overscroll-behavior-x:n
 #screen-login>div{flex:none;margin-block:auto;width:min(100%,460px)}
 #modal-badge-login{align-items:flex-start!important}
 #modal-badge-login>div{margin-block:auto;max-height:calc(100dvh - 32px);overflow-y:auto;width:min(100%,480px)}
-.login-action-widget{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:5px;border:1px solid var(--border-col);border-radius:16px;background:var(--bg-subtle)}
+.login-action-widget{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:5px;border:1px solid var(--border-col);border-radius:16px;background:var(--bg-subtle)}
 .login-action-widget .act{margin:0!important;min-width:0;min-height:48px;font-size:.9rem;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:9px}
 .login-action-widget #scanBadge svg{width:19px;height:19px;flex:none}
 .scan-options{display:grid;gap:8px;min-width:0}.scan-options select{width:100%;border:1px solid var(--border-col);border-radius:10px;padding:9px}
@@ -253,7 +253,7 @@ html,body{max-width:100%;overflow-x:clip;min-height:100%;overscroll-behavior-x:n
 .profile-setting{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #modal-badge-login #badge-token-input{min-width:0}
 @media(max-width:350px){.login-action-widget .act{font-size:.78rem;padding:7px 4px}.login-action-widget #scanBadge svg{width:15px;height:15px}}
-</style></head>
+</style><style>#nafath-login.act{background:#087449!important;border:1px solid #087449!important;color:#fff!important;opacity:1!important;min-height:48px;cursor:not-allowed}.nafath-option{display:grid;gap:4px}.nafath-option small{display:block;text-align:center;font-size:.75rem;color:var(--text-muted,#64748b)}</style></head>
 <body class="min-h-screen flex flex-col antialiased">
 
   <!-- Toast Notification Container (No browser alert/confirm) -->
@@ -314,7 +314,7 @@ html,body{max-width:100%;overflow-x:clip;min-height:100%;overscroll-behavior-x:n
             </span>
             <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full theme-card border">
               <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald"></i>
-              <span data-i18n="auto_lock_badge">قفل تلقائي (2 د)</span>
+              <span data-i18n="auto_lock_badge">قفل تلقائي (3 د)</span>
             </span>
           </div>
         </div>
@@ -325,7 +325,7 @@ html,body{max-width:100%;overflow-x:clip;min-height:100%;overscroll-behavior-x:n
 <label><span data-ui="اسم المشرف">اسم المشرف</span><input id="first" maxlength="36"></label><label><span data-ui="القسم">القسم</span><input id="unit" maxlength="24" value="Ward 4B"></label></div>
 <label><span data-i18n="health">الرقم الصحي</span><input required id="login-id" autocomplete="username" dir="ltr" maxlength="32"></label>
 <label><span data-i18n="secret">كلمة السر</span><input id="password" type="password" required autocomplete="current-password"></label>
-<label class="remember-line"><input id="remember" type="checkbox"> <span data-i18n="remember">تذكّر دخولي على جهاز شخصي</span></label><small data-i18n="remember_hint">الأجهزة المشتركة: اترك الخيار مغلقاً. يبقى القفل التلقائي مفعّلاً.</small><div class="login-action-widget"><button class="act" id="enter"></button><button type="button" class="act soft" id="scanBadge" onclick="app.openBadgeLoginModal()"><i data-lucide="scan-line"></i><span data-i18n="btn_badge_login">مسح البطاقة الصحية</span></button></div><button type="button" class="act soft" id="passkey-login" onclick="app.passkeyLogin()" data-i18n="passkey_login">دخول بالبصمة أو Face ID</button>
+<label class="remember-line"><input id="remember" type="checkbox"> <span data-i18n="remember">تذكّر دخولي على جهاز شخصي</span></label><small data-i18n="remember_hint">الأجهزة المشتركة: اترك الخيار مغلقاً. يبقى القفل التلقائي مفعّلاً.</small><button class="act w-full" id="enter"></button><div class="nafath-option"><button type="button" class="act w-full" id="nafath-login" disabled aria-describedby="nafath-status"><span data-i18n="nafath_login">الدخول عبر نفاذ</span></button><small id="nafath-status" role="status" data-i18n="nafath_pending">بانتظار الربط الرسمي — غير مفعّل حالياً</small></div><div class="login-action-widget"><button type="button" class="act soft w-full" id="scanBadge" onclick="app.openBadgeLoginModal()"><i data-lucide="scan-line"></i><span data-i18n="btn_badge_login">مسح البطاقة الصحية</span></button></div><button type="button" class="act soft" id="passkey-login" onclick="app.passkeyLogin()" data-i18n="passkey_login">دخول بالبصمة أو Face ID</button>
 <button type="button" class="act soft" onclick="app.loginHelp()" data-i18n="forgot">نسيت كلمة السر؟</button><small id="loginNote" role="status"></small></form>
         </div>
       </div>
@@ -930,7 +930,8 @@ let initializeApp,getAuth,signInAnonymously,signInWithCustomToken,getFirestore,d
         cloud_connecting: 'جاري الاتصال...',
         cloud_live: 'متصل بقاعدة Firebase',
         cloud_local: 'وضع محلي متزامن',
-        auto_lock_badge: 'قفل تلقائي (2 د)',
+        auto_lock_badge: 'قفل تلقائي (3 د)',
+        nafath_login: 'الدخول عبر نفاذ', nafath_pending: 'بانتظار الربط الرسمي — غير مفعّل حالياً',
         lbl_name: 'اسم الممارس',
         lbl_id: 'الرقم الوظيفي (ID)',
         lbl_role: 'الدور والصلاحية',
@@ -1009,7 +1010,8 @@ let initializeApp,getAuth,signInAnonymously,signInWithCustomToken,getFirestore,d
         cloud_connecting: 'Connecting...',
         cloud_live: 'Cloud Live (Firebase)',
         cloud_local: 'Local Sync Mode',
-        auto_lock_badge: 'Auto-Lock (2m)',
+        auto_lock_badge: 'Auto-Lock (3m)',
+        nafath_login: 'Sign in with Nafath', nafath_pending: 'Awaiting official integration — currently unavailable',
         lbl_name: 'Nurse Name',
         lbl_id: 'Staff ID',
         lbl_role: 'Role & Access',
@@ -1108,7 +1110,7 @@ let initializeApp,getAuth,signInAnonymously,signInWithCustomToken,getFirestore,d
       muted: false
     };
 
-    let lockSec = 120, lockInt = null, shiftActive = false, shiftStart = 0, shiftInt = null;
+    let lockSec = 180, lockInt = null, shiftActive = false, shiftStart = 0, shiftInt = null;
     let cbTimerInt = null, cbHoldT = null, cbHoldP = null, beepInt = null, html5Qr = null, badgeQrScanner = null, pendingBadge = null;
 
     function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || key; }
@@ -1326,8 +1328,9 @@ refresh();
     }
 
     function startLockTimer() {
+      lastActivity=Date.now();
       clearInterval(lockInt);
-      lockSec = 120;
+      lockSec = 180;
       lockInt = setInterval(() => {
         if (!state.loggedIn) return;
         lockSec--;
@@ -1382,7 +1385,7 @@ verifyBadgeToken(){return badgeInput()},
 async signIn(e,method){return signedIn(e,method)},
 logout(){return leave()},
 lockSessionNow(){ $('screen-lock').classList.remove('hidden');if($('dialog').open)$('dialog').close() },
-async unlockSession(){if(await verify(current(),$('unlock-pin').value)){ $('screen-lock').classList.add('hidden');lockSec=120 }else fail('كلمة السر غير صحيحة');$('unlock-pin').value=''},
+async unlockSession(){if(await verify(current(),$('unlock-pin').value)){ $('screen-lock').classList.add('hidden');lockSec=180 }else fail('كلمة السر غير صحيحة');$('unlock-pin').value=''},
       navigate(v) {
         if (v === 'staff' && state.profile.role !== 'charge_nurse') return showToast('Charge Nurse Only', 'error');
 if(v==='calculators'){ $('reason').value='';$('limit').value='';cases();}
@@ -1995,7 +1998,7 @@ async function alertEnd(){
 function renderIncidents(){
  const el=$('incident-history');if(!el)return
  const c=state.cb
- $('codeblue-disclaimer').textContent=ar('محاكاة فقط — استخدم قناة الطوارئ الرسمية في الحالات الحقيقية.','Simulation only — use official emergency channels for real events.')
+ $('codeblue-disclaimer').textContent=ar('أداة مساندة للتنسيق والتوثيق — استخدم قناة الطوارئ الرسمية في الحالات الحقيقية.','Coordination and documentation aid — use official emergency channels for real events.')
  if(c.active&&lastCode!==c.id){lastCode=c.id;playAlertBeep()}
  el.replaceChildren()
  for(const i of rows(incidents).sort((a,b)=>b.startedAt-a.startedAt).slice(0,20)){
@@ -2049,10 +2052,10 @@ const lockOriginal=app.lockSessionNow.bind(app),unlockOriginal=app.unlockSession
 app.lockSessionNow=()=>{if(!state.loggedIn)return;lockOriginal();document.body.classList.add('locked');$('app-shell').inert=true;clearTimeout(draftTimer);};
 app.unlockSession=async()=>{await unlockOriginal();if($('screen-lock').classList.contains('hidden')){document.body.classList.remove('locked');$('app-shell').inert=false;touchActivity();if(centralRole()&&activeView==='central')loadCentral();}};
 let lastActivity=Date.now();
-function touchActivity(){if(state.loggedIn&&$('screen-lock').classList.contains('hidden')){lastActivity=Date.now();lockSec=120}}
+function touchActivity(){if(state.loggedIn&&$('screen-lock').classList.contains('hidden')){lastActivity=Date.now();lockSec=180}}
 document.addEventListener('pointerdown',touchActivity,{passive:true});document.addEventListener('keydown',touchActivity,{passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.loggedIn&&Date.now()-lastActivity>=120000)app.lockSessionNow()});
-setInterval(()=>{if(state.loggedIn&&Date.now()-lastActivity>=120000&&!document.body.classList.contains('locked'))app.lockSessionNow()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.loggedIn&&Date.now()-lastActivity>=180000)app.lockSessionNow()});
+setInterval(()=>{if(state.loggedIn&&Date.now()-lastActivity>=180000&&!document.body.classList.contains('locked'))app.lockSessionNow()},1000);
 const rootGet=async path=>{try{return (await dbSdk.get(dbSdk.ref(db,path))).val()}catch{return null}};
 async function findCentral(uid){const p=await rootGet('centralRoles/'+uid);return p?.enabled===true&&['hospital_admin','tech_support'].includes(p.role)?{...p,uid}:null}
 async function loadDepartments(){const d=await rootGet('departmentDirectory');for(const [k,v] of Object.entries(d||{})){if(v.enabled&&valid(k))DEPTS[k]=v.name;else if(v.enabled===false)delete DEPTS[k]}}
@@ -2092,7 +2095,7 @@ const originalApply=applyI18n;applyI18n=function(){
   if(activeView==='staff'&&selectedStaffUid&&employees[selectedStaffUid]&&$('employee-detail').textContent.trim())staffDetail(employees[selectedStaffUid]);
  }
 };
-const labels={'خريطة الأسرة':'Bed map','إضافة سرير':'Add bed','لم تُضف أسرة للقسم بعد.':'No beds have been added.','متاح':'Available','حرج':'Critical','عزل':'Isolation','بانتظار التسليم':'Pending handover','مستقر':'Stable','توزيع':'Assign','غير موزّع':'Unassigned','الإشعارات':'Notifications','لا توجد إشعارات حالياً.':'No notifications.','المناوبون':'On duty','الإشغال':'Occupancy','حرجة':'Critical','تسليم الشفت الثنائي':'Two-way handover','المسؤول عن السرير:':'Assigned nurse:','لم يحدد':'Not assigned','تم التسليم والاستلام':'Handover accepted','تسليم متأخر':'Overdue handover','بانتظار تأكيد المستلم':'Awaiting receiver','الممرض المستلم':'Receiving nurse','اختر المستلم':'Select receiver','الأدوية والمتابعة':'Medication and follow-up','المهام المعلقة':'Pending tasks','موعد التسليم المتوقع (اختياري)':'Handover deadline (optional)','موعد المهمة (اختياري)':'Task due (optional)','إتمام المهام المعلقة':'Complete pending tasks','تأكيد استلام الشفت':'Accept handover','إرسال التسليم للمستلم':'Send to receiver','تجديد رمز السرير':'Renew bed QR','إبطال رمز السرير':'Revoke bed QR','تقارير البلاغات السابقة':'Previous incidents','محاكاة فقط — استخدم قناة الطوارئ الرسمية في الحالات الحقيقية.':'Simulation only — use official emergency channels for real events.','Weight (kg)':'الوزن (kg)','Dose (mcg/kg/min)':'الجرعة (mcg/kg/min)','Drug (mg)':'كمية الدواء (mg)','Volume (mL)':'الحجم (mL)','Hours':'الزمن (ساعة)','Drop Factor':'عامل التقطير','Full Department Audit Log':'سجل القسم الكامل','My Activity Audit Log':'سجل نشاطي','SBAR OK':'تم التسليم','Pending':'قيد الانتظار','Isolation':'عزل','Critical':'حرج','Active':'نشط'};
+const labels={'خريطة الأسرة':'Bed map','إضافة سرير':'Add bed','لم تُضف أسرة للقسم بعد.':'No beds have been added.','متاح':'Available','حرج':'Critical','عزل':'Isolation','بانتظار التسليم':'Pending handover','مستقر':'Stable','توزيع':'Assign','غير موزّع':'Unassigned','الإشعارات':'Notifications','لا توجد إشعارات حالياً.':'No notifications.','المناوبون':'On duty','الإشغال':'Occupancy','حرجة':'Critical','تسليم الشفت الثنائي':'Two-way handover','المسؤول عن السرير:':'Assigned nurse:','لم يحدد':'Not assigned','تم التسليم والاستلام':'Handover accepted','تسليم متأخر':'Overdue handover','بانتظار تأكيد المستلم':'Awaiting receiver','الممرض المستلم':'Receiving nurse','اختر المستلم':'Select receiver','الأدوية والمتابعة':'Medication and follow-up','المهام المعلقة':'Pending tasks','موعد التسليم المتوقع (اختياري)':'Handover deadline (optional)','موعد المهمة (اختياري)':'Task due (optional)','إتمام المهام المعلقة':'Complete pending tasks','تأكيد استلام الشفت':'Accept handover','إرسال التسليم للمستلم':'Send to receiver','تجديد رمز السرير':'Renew bed QR','إبطال رمز السرير':'Revoke bed QR','تقارير البلاغات السابقة':'Previous incidents','أداة مساندة للتنسيق والتوثيق — استخدم قناة الطوارئ الرسمية في الحالات الحقيقية.':'Coordination and documentation aid — use official emergency channels for real events.','Weight (kg)':'الوزن (kg)','Dose (mcg/kg/min)':'الجرعة (mcg/kg/min)','Drug (mg)':'كمية الدواء (mg)','Volume (mL)':'الحجم (mL)','Hours':'الزمن (ساعة)','Drop Factor':'عامل التقطير','Full Department Audit Log':'سجل القسم الكامل','My Activity Audit Log':'سجل نشاطي','SBAR OK':'تم التسليم','Pending':'قيد الانتظار','Isolation':'عزل','Critical':'حرج','Active':'نشط'};
  const UI_PHRASES=Object.assign({},labels,{"إنشاء حساب مشرف القسم الأول": "Create the first department supervisor account", "اسم المشرف": "Supervisor name", "القسم": "Department", "الوصول الحصري لصفحة معلومات المناوبين": "Exclusive access to staff information", "إضافة وتعديل وحذف المرضى وتوليد QR": "Add, edit and delete patients and generate QR codes", "إدارة حالة كود بلو وإنهائها رسمياً": "Manage and formally close Code Blue incidents", "عرض كامل سجل التدقيق للقسم وطباعته": "View and print the full department audit log", "مسح QR وإضافة/تحديث SBAR والعلامات الحيوية": "Scan QR and add or update SBAR and vital signs", "تسجيل بدء وإنهاء الشفت الخاص به": "Record the start and end of your shift", "تفعيل كود بلو (ضغطة مطوّلة 1.5 ثانية)": "Activate Code Blue (hold for 1.5 seconds)", "استخدام الحاسبات وعرض سجل عملياته فقط": "Use calculators and view your own activity log", "وضع قراءة فقط لحماية بيانات المرضى": "Read-only mode to protect patient records", "قراءة بطاقات SBAR دون إمكانية التعديل": "View SBAR cards without editing", "استخدام الحاسبات الطبية للتدريب والتعلّم": "Use clinical calculators for learning", "تصفح بنك المعلومات الدوائية": "Browse drug reference information", "خروج": "Sign out", "S - Situation / الوضع الحالي": "S - Situation", "B - Background / الخلفية الطبية": "B - Background", "A - Assessment / التقييم والعلامات الحيوية": "A - Assessment and vital signs", "R - Recommendation / التوصيات": "R - Recommendation", "تقارير البلاغات السابقة": "Previous incidents", "س. ف.": "A. B.", "مثال: بنسلين أو NKA": "e.g. penicillin or NKA", "سبب الإنهاء...": "Reason for closing…", "حسابي": "My account", "إضافة": "Add", "حفظ": "Save", "تأكيد": "Confirm", "إلغاء": "Cancel", "متابعة": "Continue", "إغلاق": "Close", "الاسم": "Name", "الرقم الصحي": "Health ID", "الدور": "Role", "كلمة السر": "Password", "كلمة السر • إعادة التعيين من إدارة الموظفين": "Password • Reset from staff management", "انتهاء البطاقة (اختياري)": "Card expiration (optional)", "صورة الموظف": "Employee photo", "رقم السرير": "Bed number", "الممرض": "Nurse", "بدون توزيع": "Unassigned", "مسح بطاقة موظف": "Scan staff card", "فتح الكاميرا": "Open camera", "رمز البطاقة": "Card token", "عرض الملف": "View profile", "إضافة موظف": "Add employee", "تعديل موظف": "Edit employee", "مسح / إدخال رمز موظف": "Scan / enter employee token", "تعطيل الحساب": "Disable account", "تفعيل الحساب": "Enable account", "ملف الموظف": "Employee profile", "تقارير القسم": "Department reports", "آخر 24 ساعة": "Last 24 hours", "آخر 7 أيام": "Last 7 days", "آخر 30 يوماً": "Last 30 days", "طباعة التقرير / PDF": "Print report / PDF", "نشطة": "Active", "غير نشطة": "Inactive", "منتهية": "Expired", "قرب الانتهاء": "Expiring soon", "تسليم معلق": "Pending handover", "مهمة متأخرة": "Overdue task", "متابعة مهمة": "Task follow-up", "مرضى": "Patients", "تسليم": "Handover", "أسرة": "Beds", "عملية": "Action", "أمان": "Security", "موظفون": "Staff", "حسابات": "Accounts", "حاسبة": "Calculator", "طوارئ": "Emergency", "تقرير": "Report", "تفعيل": "Enable", "تعطيل": "Disable", "تعديل": "Edit", "حذف": "Delete", "تجديد": "Renew", "إبطال": "Revoke", "تم التوثيق": "Recorded", "تحقق من القيم": "Check the values", "تحقق من القيم ودقة الناتج": "Check the values and result precision", "سبب التجاوز السريري إلزامي": "A clinical override reason is required", "كلمة السر غير صحيحة": "Incorrect password", "تحقق من البيانات وتفرّد الرقم الصحي": "Check the details and ensure the health ID is unique", "تعذّر حفظ البيانات أو ضغط الصورة": "Could not save details or compress the photo", "عدّل تاريخ صلاحية البطاقة أولاً": "Update the card expiration date first", "لا توجد بطاقات فعالة": "No active cards", "أضف السرير من خريطة الأسرة أولاً": "Add the bed from the bed map first", "أضف سريراً متاحاً أولاً": "Add an available bed first", "رمز البطاقة غير صالح": "Invalid card token", "قاعدة البيانات غير متصلة": "Database is offline", "انتظر قليلاً قبل المحاولة التالية": "Please wait before retrying", "تحقق من الرقم الصحي وكلمة السر": "Check your health ID and password", "تعذّر توثيق العملية": "Could not record the action", "العملية غير متاحة أو جاري الحفظ": "Action unavailable or save in progress", "لم يتم الحفظ في Firebase — تحقق من الاتصال والصلاحيات": "Not saved in Firebase — check connectivity and permissions", "المشرف الأساسي محمي": "The primary supervisor is protected", "إنشاء المشرفين الأساسيين من Firebase فقط": "Primary supervisors must be created in Firebase", "تغيّرت بيانات الموظف": "Employee details have changed", "تحقق من الرقم وكلمة السر": "Check the health ID and password", "حساب غير مرتبط؛ راجع Authentication": "Unlinked account; check Authentication", "تم حفظ الموظف": "Employee saved", "الرقم الصحي موجود مسبقاً في Firebase": "Health ID already exists in Firebase", "تعذّر إنشاء الحساب": "Account creation failed", "جاري تحميل المناوبة": "Loading shift", "اختر مستلماً صالحاً": "Select a valid receiver", "تم الإرسال بانتظار المستلم": "Sent; awaiting receiver", "رقم السرير غير صالح أو موجود": "Bed number is invalid or already exists", "الموظف غير متاح": "Employee unavailable", "بطاقة غير صالحة أو خارج القسم": "Invalid card or outside department", "الكاميرا غير متاحة": "Camera unavailable", "إنهاء البلاغ من زر المشرف": "Use the supervisor button to close the incident", "لا يوجد بلاغ نشط": "No active incident", "سبب الإنهاء إلزامي": "Closure reason is required", "Account": "الحساب", "Notifications": "الإشعارات", "Guide": "دليل الاستخدام", "Theme": "المظهر", "Language": "اللغة", "Logout": "خروج", "Delete": "حذف", "REVOKED": "مُبطل", "ACTIVE": "فعال", "EXPIRED": "منتهي الصلاحية", "DISABLED": "معطل", "REVOKED / EXPIRED": "مُبطل / منتهي", "Open SBAR": "فتح SBAR", "No active staff logged in yet.": "لا يوجد مناوبون نشطون حالياً.", "No logs yet.": "لا توجد سجلات بعد.", "Token not found": "لم يتم العثور على الرمز", "Camera unavailable — use manual token": "الكاميرا غير متاحة — أدخل الرمز يدوياً", "Camera unavailable": "الكاميرا غير متاحة", "Audio Muted": "الصوت مكتوم", "Audio On": "الصوت مفعل", "charge_nurse": "مشرف القسم", "rn": "ممرض مناوب", "intern": "طالب امتياز", "Token-Only Architecture": "بنية قائمة على الرموز فقط", "HR": "HR", "BP": "BP", "SpO2": "SpO2", "Temp": "Temperature", "Pain": "Pain", "غير موثّقة": "Not recorded"});
  Object.assign(UI_PHRASES,{
  'تم حفظ المسودة في حسابك':'Draft saved to your account','تعذر حفظ المسودة — تحقق من الاتصال':'Draft not saved — check connection','جاري حفظ المسودة…':'Saving draft…','تم استعادة المسودة':'Your draft was restored','أدخل كلمة السر للتحقق من البطاقة':'Enter password to verify card','إغلاق كود بلو':'Close Code Blue','بدء المناوبة':'Start shift','إنهاء المناوبة':'End shift','الموظفون':'Employees','مناوبة':'Shift','رفض بطاقة الدخول • رمز أو صلاحية غير صحيحة':'Card login rejected • invalid token or expiration','Code Blue':'كود بلو','open':'مفتوح','closed':'مغلق','pending':'معلق','accepted':'مقبول','login':'الدخول','device':'الجهاز أو المتصفح','sync':'المزامنة','other':'أخرى'
@@ -2428,7 +2431,7 @@ app.passkeyLogin=async()=>{
 };
 app.about=()=>ask(ar('عن التطبيق','About the app'),'<div class="text-center space-y-2"><h3 class="font-extrabold">'+t('app_name')+'</h3><p>'+ar('الإصدار','Version')+' '+V22+'</p><p>'+ar('منصة رقمية لتسليم الشفت وإدارة مهام التمريض.','Digital nursing handover and shift task platform.')+'</p><p class="theme-muted text-sm">'+ar('نسخة تجريبية. لا تُستخدم بديلاً عن قنوات الطوارئ المعتمدة أو القرار السريري.','Pilot version. Not a substitute for official emergency channels or clinical judgment.')+'</p></div>',ar('إغلاق','Close'));
 
-    ['click','touchstart','keydown'].forEach(e => document.addEventListener(e, () => { if (state.loggedIn) lockSec = 120; }, { passive: true }));
+    ['click','touchstart','keydown'].forEach(e => document.addEventListener(e, () => { if (state.loggedIn) lockSec = 180; }, { passive: true }));
 
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('drug-bank-list').innerHTML = DRUG_BANK.map(d => `<div class="theme-subtle border rounded-2xl p-3"><p class="font-extrabold">${d.name}</p><p class="theme-muted">Dilution: ${d.dilution}</p><p class="text-emerald font-bold">Reversal: ${d.reversal}</p></div>`).join('');
